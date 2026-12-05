@@ -19,9 +19,7 @@ def main():
 
     proxy_parser = subparsers.add_parser("proxy", help="Start the OpenAI-compatible proxy")
     proxy_parser.add_argument("--project-id", required=True, help="Project ID")
-    proxy_parser.add_argument(
-        "--astra-url", default="http://localhost:8000", help="Astra API URL"
-    )
+    proxy_parser.add_argument("--astra-url", default="http://localhost:8000", help="Astra API URL")
     proxy_parser.add_argument("--upstream-url", required=True, help="Upstream LLM API URL")
     proxy_parser.add_argument("--upstream-key", help="Upstream API key")
     proxy_parser.add_argument("--port", type=int, default=8001, help="Proxy port")

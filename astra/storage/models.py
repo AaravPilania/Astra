@@ -26,7 +26,7 @@ class InferenceRecordORM(Base):
     cost_usd = Column(Float, nullable=True)
     tokens_prompt = Column(Integer, nullable=True)
     tokens_completion = Column(Integer, nullable=True)
-    metadata = Column(JSON, default={})
+    extra_metadata = Column("metadata", JSON, default={})
 
 
 class TestSuiteORM(Base):
@@ -53,7 +53,7 @@ class TestCaseORM(Base):
     suite_id = Column(PG_UUID(as_uuid=True), ForeignKey("test_suites.id"), nullable=False)
     prompt = Column(Text, nullable=False)
     expected_response = Column(Text, nullable=True)
-    metadata = Column(JSON, default={})
+    extra_metadata = Column("metadata", JSON, default={})
     created_at = Column(DateTime, default=datetime.utcnow)
 
     suite = relationship("TestSuiteORM", back_populates="test_cases")
@@ -73,4 +73,4 @@ class RegressionReportORM(Base):
     checks = Column(JSON, nullable=False)
     overall_passed = Column(Integer, nullable=False)
     summary = Column(Text, nullable=False)
-    metadata = Column(JSON, default={})
+    extra_metadata = Column("metadata", JSON, default={})

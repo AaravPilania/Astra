@@ -30,9 +30,7 @@ class OllamaProvider(LLMProvider):
 
             self.client = ollama
         except ImportError:
-            raise ImportError(
-                "ollama package not installed. Install with: pip install ollama"
-            )
+            raise ImportError("ollama package not installed. Install with: pip install ollama")
 
     def generate(
         self,
