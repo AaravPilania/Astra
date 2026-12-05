@@ -1,0 +1,404 @@
+{
+  "name": "public_qa",
+  "description": "Public extractive QA items used as a golden suite for RAG/QA apps.",
+  "source": "huggingface:squad/validation sample n=36 seed=0",
+  "version": "1",
+  "cases": [
+    {
+      "id": "squad-56e0c0c7231d4119001ac375",
+      "question": "What was Tesla's brother's name?",
+      "context": "Tesla was the fourth of five children. He had an older brother named Dane and three sisters, Milka, Angelina and Marica. Dane was killed in a horse-riding accident when Nikola was five. In 1861, Tesla attended the \"Lower\" or \"Primary\" School in Smiljan where he studied German, arithmetic, and religion. In 1862, the Tesla family moved to Gospi\u0107, Austrian Empire, where Tesla's father worked as a pastor. Nikola completed \"Lower\" or \"Primary\" School, followed by the \"Lower Real Gymnasium\" or \"Normal School.\"",
+      "reference": "Dane",
+      "slice": "qa",
+      "metadata": {
+        "dataset": "squad",
+        "title": "Nikola_Tesla"
+      }
+    },
+    {
+      "id": "squad-572ffabf04bcaa1900d76f9f",
+      "question": "What term do Islamists think should be applied to them?",
+      "context": "Islamists have asked the question, \"If Islam is a way of life, how can we say that those who want to live by its principles in legal, social, political, economic, and political spheres of life are not Muslims, but Islamists and believe in Islamism, not [just] Islam?\" Similarly, a writer for the International Crisis Group maintains that \"the conception of 'political Islam'\" is a creation of Americans to explain the Iranian Islamic Revolution and apolitical Islam was a historical fluke of the \"short-lived era of the heyday of secular Arab nationalism between 1945 and 1970\", and it is quietist/no\u2026",
+      "reference": "Muslims",
+      "slice": "qa",
+      "metadata": {
+        "dataset": "squad",
+        "title": "Islamism"
+      }
+    },
+    {
+      "id": "squad-5730a0778ab72b1400f9c60e",
+      "question": "What were the two forms of environmental determinism?",
+      "context": "The concept environmental determinism served as a moral justification for domination of certain territories and peoples. It was believed that a certain person's behaviours were determined by the environment in which they lived and thus validated their domination. For example, people living in tropical environments were seen as \"less civilized\" therefore justifying colonial control as a civilizing mission. Across the three waves of European colonialism (first in the Americas, second in Asia and lastly in Africa), environmental determinism was used to categorically place indigenous people in a r\u2026",
+      "reference": "orientalism and tropicality",
+      "slice": "qa",
+      "metadata": {
+        "dataset": "squad",
+        "title": "Imperialism"
+      }
+    },
+    {
+      "id": "squad-56e748a200c9c71400d76f38",
+      "question": "What is similar to literacy that a teacher would teach?",
+      "context": "A teacher's role may vary among cultures. Teachers may provide instruction in literacy and numeracy, craftsmanship or vocational training, the arts, religion, civics, community roles, or life skills.",
+      "reference": "numeracy",
+      "slice": "qa",
+      "metadata": {
+        "dataset": "squad",
+        "title": "Teacher"
+      }
+    },
+    {
+      "id": "squad-572fdb17b2c2fd1400568521",
+      "question": "What act sets the term for judging the boundaries of sanity to which individuals wishing to sit on the SP must adhere?",
+      "context": "As in the House of Commons, a number of qualifications apply to being an MSP. Such qualifications were introduced under the House of Commons Disqualification Act 1975 and the British Nationality Act 1981. Specifically, members must be over the age of 18 and must be a citizen of the United Kingdom, the Republic of Ireland, one of the countries in the Commonwealth of Nations, a citizen of a British overseas territory, or a European Union citizen resident in the UK. Members of the police and the armed forces are disqualified from sitting in the Scottish Parliament as elected MSPs, and similarly, \u2026",
+      "reference": "Mental Health (Care and Treatment) (Scotland) Act 2003",
+      "slice": "qa",
+      "metadata": {
+        "dataset": "squad",
+        "title": "Scottish_Parliament"
+      }
+    },
+    {
+      "id": "squad-5725e36f89a1e219009ac038",
+      "question": "From what project did the Apollo 11 crew consist entirely of?",
+      "context": "The G mission was achieved on Apollo 11 in July 1969 by an all-Gemini veteran crew consisting of Neil Armstrong, Michael Collins and Buzz Aldrin. Armstrong and Aldrin performed the first landing at the Sea of Tranquility at 20:17:40 UTC on July 20, 1969. They spent a total of 21 hours, 36 minutes on the surface, and spent 2 hours, 31 minutes outside the spacecraft, walking on the surface, taking photographs, collecting material samples, and deploying automated scientific instruments, while continuously sending black-and-white television back to Earth. The astronauts returned safely on July 24.",
+      "reference": "Gemini",
+      "slice": "qa",
+      "metadata": {
+        "dataset": "squad",
+        "title": "Apollo_program"
+      }
+    },
+    {
+      "id": "squad-5730ab288ab72b1400f9c657",
+      "question": "Who is largely considered the first United Methodist theologian?",
+      "context": "While many United Methodist congregations operate in the evangelical tradition, others reflect the mainline Protestant traditions. Although United Methodist practices and interpretation of beliefs have evolved over time, these practices and beliefs can be traced to the writings of the church's founders, especially John Wesley and Charles Wesley (Anglicans), but also Philip William Otterbein and Martin Boehm (United Brethren), and Jacob Albright (Evangelical Association). With the formation of The United Methodist Church in 1968, theologian Albert C. Outler led the team which systematized denom\u2026",
+      "reference": "Albert C. Outler",
+      "slice": "qa",
+      "metadata": {
+        "dataset": "squad",
+        "title": "United_Methodist_Church"
+      }
+    },
+    {
+      "id": "squad-572648ed5951b619008f6f04",
+      "question": "Which country was the last to receive the disease?",
+      "context": "From Italy, the disease spread northwest across Europe, striking France, Spain, Portugal and England by June 1348, then turned and spread east through Germany and Scandinavia from 1348 to 1350. It was introduced in Norway in 1349 when a ship landed at Ask\u00f8y, then spread to Bj\u00f8rgvin (modern Bergen) and Iceland. Finally it spread to northwestern Russia in 1351. The plague was somewhat less common in parts of Europe that had smaller trade relations with their neighbours, including the Kingdom of Poland, the majority of the Basque Country, isolated parts of Belgium and the Netherlands, and isolate\u2026",
+      "reference": "northwestern Russia",
+      "slice": "qa",
+      "metadata": {
+        "dataset": "squad",
+        "title": "Black_Death"
+      }
+    },
+    {
+      "id": "squad-5733a32bd058e614000b5f34",
+      "question": "How many times has Polonia won the cup?",
+      "context": "Their local rivals, Polonia Warsaw, have significantly fewer supporters, yet they managed to win Ekstraklasa Championship in 2000. They also won the country\u2019s championship in 1946, and won the cup twice as well. Polonia's home venue is located at Konwiktorska Street, a ten-minute walk north from the Old Town. Polonia was relegated from the country's top flight in 2013 because of their disastrous financial situation. They are now playing in the 4th league (5th tier in Poland) -the bottom professional league in the National \u2013 Polish Football Association (PZPN) structure.",
+      "reference": "twice",
+      "slice": "qa",
+      "metadata": {
+        "dataset": "squad",
+        "title": "Warsaw"
+      }
+    },
+    {
+      "id": "squad-57293f353f37b3190047819c",
+      "question": "What did Lindzen criticize about the Summary for Policymakers?",
+      "context": "IPCC author Richard Lindzen has made a number of criticisms of the TAR. Among his criticisms, Lindzen has stated that the WGI Summary for Policymakers (SPM) does not faithfully summarize the full WGI report. For example, Lindzen states that the SPM understates the uncertainty associated with climate models. John Houghton, who was a co-chair of TAR WGI, has responded to Lindzen's criticisms of the SPM. Houghton has stressed that the SPM is agreed upon by delegates from many of the world's governments, and that any changes to the SPM must be supported by scientific evidence.",
+      "reference": "does not faithfully summarize the full WGI report",
+      "slice": "qa",
+      "metadata": {
+        "dataset": "squad",
+        "title": "Intergovernmental_Panel_on_Climate_Change"
+      }
+    },
+    {
+      "id": "squad-56d6f2960d65d21400198289",
+      "question": "How many touchdowns did Newton have in 2015?",
+      "context": "The Panthers offense, which led the NFL in scoring (500 points), was loaded with talent, boasting six Pro Bowl selections. Pro Bowl quarterback Cam Newton had one of his best seasons, throwing for 3,837 yards and rushing for 636, while recording a career-high and league-leading 45 total touchdowns (35 passing, 10 rushing), a career-low 10 interceptions, and a career-best quarterback rating of 99.4. Newton's leading receivers were tight end Greg Olsen, who caught a career-high 77 passes for 1,104 yards and seven touchdowns, and wide receiver Ted Ginn, Jr., who caught 44 passes for 739 yards and\u2026",
+      "reference": "45",
+      "slice": "qa",
+      "metadata": {
+        "dataset": "squad",
+        "title": "Super_Bowl_50"
+      }
+    },
+    {
+      "id": "squad-5728e07e3acd2414000e00e9",
+      "question": "What is a simple form of civil disobedience?",
+      "context": "Non-revolutionary civil disobedience is a simple disobedience of laws on the grounds that they are judged \"wrong\" by an individual conscience, or as part of an effort to render certain laws ineffective, to cause their repeal, or to exert pressure to get one's political wishes on some other issue. Revolutionary civil disobedience is more of an active attempt to overthrow a government (or to change cultural traditions, social customs, religious beliefs, etc...revolution doesn't have to be political, i.e. \"cultural revolution\", it simply implies sweeping and widespread change to a section of the \u2026",
+      "reference": "disobedience of laws",
+      "slice": "qa",
+      "metadata": {
+        "dataset": "squad",
+        "title": "Civil_disobedience"
+      }
+    },
+    {
+      "id": "squad-5710e9f8a58dae1900cd6b33",
+      "question": "Which army attacked and destroyed this colony?",
+      "context": "In 1564 a group of Norman Huguenots under the leadership of Jean Ribault established the small colony of Fort Caroline on the banks of the St. Johns River in what is today Jacksonville, Florida. The effort was the first at any permanent European settlement in the present-day continental United States, but survived only a short time. A September 1565 French naval attack against the new Spanish colony at St. Augustine failed when its ships were hit by a hurricane on their way to the Spanish encampment at Fort Matanzas. Hundreds of French soldiers were stranded and surrendered to the numerically \u2026",
+      "reference": "Spanish",
+      "slice": "qa",
+      "metadata": {
+        "dataset": "squad",
+        "title": "Huguenot"
+      }
+    },
+    {
+      "id": "squad-572fe1d404bcaa1900d76e3b",
+      "question": "How long is the Rhine? ",
+      "context": "The Rhine (Romansh: Rein, German: Rhein, French: le Rhin, Dutch: Rijn) is a European river that begins in the Swiss canton of Graub\u00fcnden in the southeastern Swiss Alps, forms part of the Swiss-Austrian, Swiss-Liechtenstein border, Swiss-German and then the Franco-German border, then flows through the Rhineland and eventually empties into the North Sea in the Netherlands. The biggest city on the river Rhine is Cologne, Germany with a population of more than 1,050,000 people. It is the second-longest river in Central and Western Europe (after the Danube), at about 1,230 km (760 mi),[note 2][note\u2026",
+      "reference": "1,230 km",
+      "slice": "qa",
+      "metadata": {
+        "dataset": "squad",
+        "title": "Rhine"
+      }
+    },
+    {
+      "id": "squad-56f88025aef237190062611e",
+      "question": "Where were Luther's hymns included?",
+      "context": "Luther's hymns were included in early Lutheran hymnals and spread the ideas of the Reformation. He supplied four of eight songs of the First Lutheran hymnal Achtliederbuch, 18 of 26 songs of the Erfurt Enchiridion, and 24 of the 32 songs in the first choral hymnal with settings by Johann Walter, Eyn geystlich Gesangk Buchleyn, all published in 1524.",
+      "reference": "early Lutheran hymnals",
+      "slice": "qa",
+      "metadata": {
+        "dataset": "squad",
+        "title": "Martin_Luther"
+      }
+    },
+    {
+      "id": "squad-57378b141c4567190057449f",
+      "question": "What theory best explains gravity?",
+      "context": "Since then, and so far, general relativity has been acknowledged as the theory that best explains gravity. In GR, gravitation is not viewed as a force, but rather, objects moving freely in gravitational fields travel under their own inertia in straight lines through curved space-time \u2013 defined as the shortest space-time path between two space-time events. From the perspective of the object, all motion occurs as if there were no gravitation whatsoever. It is only when observing the motion in a global sense that the curvature of space-time can be observed and the force is inferred from the objec\u2026",
+      "reference": "general relativity",
+      "slice": "qa",
+      "metadata": {
+        "dataset": "squad",
+        "title": "Force"
+      }
+    },
+    {
+      "id": "squad-571ce9bddd7acb1400e4c1a2",
+      "question": "What does the transport and storage demand for safety in dealing with oxygen?",
+      "context": "Concentrated O\n2 will allow combustion to proceed rapidly and energetically. Steel pipes and storage vessels used to store and transmit both gaseous and liquid oxygen will act as a fuel; and therefore the design and manufacture of O\n2 systems requires special training to ensure that ignition sources are minimized. The fire that killed the Apollo 1 crew in a launch pad test spread so rapidly because the capsule was pressurized with pure O\n2 but at slightly more than atmospheric pressure, instead of the 1\u20443 normal pressure that would be used in a mission.[k]",
+      "reference": "special training",
+      "slice": "qa",
+      "metadata": {
+        "dataset": "squad",
+        "title": "Oxygen"
+      }
+    },
+    {
+      "id": "squad-572847dd4b864d19001648bd",
+      "question": "What well-known archeologist believed the Amazon didn't have many inhabitants?",
+      "context": "For a long time, it was thought that the Amazon rainforest was only ever sparsely populated, as it was impossible to sustain a large population through agriculture given the poor soil. Archeologist Betty Meggers was a prominent proponent of this idea, as described in her book Amazonia: Man and Culture in a Counterfeit Paradise. She claimed that a population density of 0.2 inhabitants per square kilometre (0.52/sq mi) is the maximum that can be sustained in the rainforest through hunting, with agriculture needed to host a larger population. However, recent anthropological findings have suggeste\u2026",
+      "reference": "Betty Meggers",
+      "slice": "qa",
+      "metadata": {
+        "dataset": "squad",
+        "title": "Amazon_rainforest"
+      }
+    },
+    {
+      "id": "squad-56f8ac579e9bad19000a02bc",
+      "question": "Who does history view as accountable for the error Philip I made and Luther's advice in the matter?",
+      "context": "From December 1539, Luther became implicated in the bigamy of Philip I, Landgrave of Hesse, who wanted to marry one of his wife's ladies-in-waiting. Philip solicited the approval of Luther, Melanchthon, and Bucer, citing as a precedent the polygamy of the patriarchs. The theologians were not prepared to make a general ruling, and they reluctantly advised the landgrave that if he was determined, he should marry secretly and keep quiet about the matter. As a result, on 4 March 1540, Philip married a second wife, Margarethe von der Saale, with Melanchthon and Bucer among the witnesses. However, P\u2026",
+      "reference": "holds Luther accountable",
+      "slice": "qa",
+      "metadata": {
+        "dataset": "squad",
+        "title": "Martin_Luther"
+      }
+    },
+    {
+      "id": "squad-572750df5951b619008f882f",
+      "question": "What is the name of the scheme that provides tuition and fee assistance to students due to excess enrollment?",
+      "context": "The Education Service Contracting scheme of the government provides financial assistance for tuition and other school fees of students turned away from public high schools because of enrollment overflows. The Tuition Fee Supplement is geared to students enrolled in priority courses in post-secondary and non-degree programmes, including vocational and technical courses. The Private Education Student Financial Assistance is made available to underprivileged, but deserving high school graduates, who wish to pursue college/technical education in private colleges and universities.",
+      "reference": "Education Service Contracting",
+      "slice": "qa",
+      "metadata": {
+        "dataset": "squad",
+        "title": "Private_school"
+      }
+    },
+    {
+      "id": "squad-56e765ba00c9c71400d770a5",
+      "question": "What do supportive teachers spend more time doing?",
+      "context": "Students are likely to build stronger relations with teachers who are friendly and supportive and will show more interest in courses taught by these teachers. Teachers that spend more time interacting and working directly with students are perceived as supportive and effective teachers. Effective teachers have been shown to invite student participation and decision making, allow humor into their classroom, and demonstrate a willingness to play.",
+      "reference": "interacting and working directly with students",
+      "slice": "qa",
+      "metadata": {
+        "dataset": "squad",
+        "title": "Teacher"
+      }
+    },
+    {
+      "id": "squad-57264865dd62a815002e8064",
+      "question": "How similar was the Lisbon Treaty to the constitutional treaty?",
+      "context": "Following the Nice Treaty, there was an attempt to reform the constitutional law of the European Union and make it more transparent; this would have also produced a single constitutional document. However, as a result of the referendum in France and the referendum in the Netherlands, the 2004 Treaty establishing a Constitution for Europe never came into force. Instead, the Lisbon Treaty was enacted. Its substance was very similar to the proposed constitutional treaty, but it was formally an amending treaty, and \u2013 though it significantly altered the existing treaties \u2013 it did not completely rep\u2026",
+      "reference": "very similar",
+      "slice": "qa",
+      "metadata": {
+        "dataset": "squad",
+        "title": "European_Union_law"
+      }
+    },
+    {
+      "id": "squad-5733e5a14776f4190066145b",
+      "question": "When did British government give land for development of Ohio Country?",
+      "context": "In 1749 the British government gave land to the Ohio Company of Virginia for the purpose of developing trade and settlements in the Ohio Country. The grant required that it settle 100 families in the territory, and construct a fort for their protection. But, as the territory was also claimed by Pennsylvania, both colonies began pushing for action to improve their respective claims. In 1750 Christopher Gist, acting on behalf of both Virginia and the company, explored the Ohio territory and opened negotiations with the Indian tribes at Logstown. He completed the 1752 Treaty of Logstown in which \u2026",
+      "reference": "1749",
+      "slice": "qa",
+      "metadata": {
+        "dataset": "squad",
+        "title": "French_and_Indian_War"
+      }
+    },
+    {
+      "id": "squad-56e1127bcd28a01900c67549",
+      "question": "Where was Tesla's property sent?",
+      "context": "In 1952, following pressure from Tesla's nephew, Sava Kosanovi\u0107, Tesla's entire estate was shipped to Belgrade in 80 trunks marked N.T. In 1957, Kosanovi\u0107's secretary Charlotte Muzar transported Tesla's ashes from the United States to Belgrade. The ashes are displayed in a gold-plated sphere on a marble pedestal in the Nikola Tesla Museum.",
+      "reference": "Belgrade",
+      "slice": "qa",
+      "metadata": {
+        "dataset": "squad",
+        "title": "Nikola_Tesla"
+      }
+    },
+    {
+      "id": "squad-572973ccaf94a219006aa44a",
+      "question": "What is the hypersensitive response of a plant immune system?",
+      "context": "Plants have two main immune responses\u2014the hypersensitive response, in which infected cells seal themselves off and undergo programmed cell death, and systemic acquired resistance, where infected cells release signals warning the rest of the plant of a pathogen's presence. Chloroplasts stimulate both responses by purposely damaging their photosynthetic system, producing reactive oxygen species. High levels of reactive oxygen species will cause the hypersensitive response. The reactive oxygen species also directly kill any pathogens within the cell. Lower levels of reactive oxygen species initia\u2026",
+      "reference": "infected cells seal themselves off and undergo programmed cell death",
+      "slice": "qa",
+      "metadata": {
+        "dataset": "squad",
+        "title": "Chloroplast"
+      }
+    },
+    {
+      "id": "squad-572869b84b864d19001649b1",
+      "question": "How many societal class divisions were in the plan Kublai rejected?",
+      "context": "Kublai's government after 1262 was a compromise between preserving Mongol interests in China and satisfying the demands of his Chinese subjects. He instituted the reforms proposed by his Chinese advisers by centralizing the bureaucracy, expanding the circulation of paper money, and maintaining the traditional monopolies on salt and iron. He restored the Imperial Secretariat and left the local administrative structure of past Chinese dynasties unchanged. However, Kublai rejected plans to revive the Confucian imperial examinations and divided Yuan society into three, later four, classes with the\u2026",
+      "reference": "three, later four",
+      "slice": "qa",
+      "metadata": {
+        "dataset": "squad",
+        "title": "Yuan_dynasty"
+      }
+    },
+    {
+      "id": "squad-56e11a16cd28a01900c675b8",
+      "question": "Who served his dinner?",
+      "context": "Tesla worked every day from 9:00 a.m. until 6:00 p.m. or later, with dinner from exactly 8:10 p.m., at Delmonico's restaurant and later the Waldorf-Astoria Hotel. Tesla would telephone his dinner order to the headwaiter, who also could be the only one to serve him. \"The meal was required to be ready at eight o'clock ... He dined alone, except on the rare occasions when he would give a dinner to a group to meet his social obligations. Tesla would then resume his work, often until 3:00 a.m.\":283, 286",
+      "reference": "headwaiter",
+      "slice": "qa",
+      "metadata": {
+        "dataset": "squad",
+        "title": "Nikola_Tesla"
+      }
+    },
+    {
+      "id": "squad-5726afeb708984140094cdda",
+      "question": "A subway tunnel from the museum leads to which tube station?",
+      "context": "A few galleries were redesigned in the 1990s including the Indian, Japanese, Chinese, iron work, the main glass galleries and the main silverware gallery which was further enhanced in 2002 when some of the Victorian decoration was recreated. This included two of the ten columns having their ceramic decoration replaced and the elaborate painted designs restored on the ceiling. As part of the 2006 renovation the mosaic floors in the sculpture gallery were restored\u2014most of the Victorian floors were covered in linoleum after the Second World War. After the success of the British Galleries, opened \u2026",
+      "reference": "South Kensington",
+      "slice": "qa",
+      "metadata": {
+        "dataset": "squad",
+        "title": "Victoria_and_Albert_Museum"
+      }
+    },
+    {
+      "id": "squad-5727f5622ca10214002d9a46",
+      "question": "What documentary was shown about Doctor Who?",
+      "context": "The BBC drama department's serials division produced the programme for 26 seasons, broadcast on BBC 1. Falling viewing numbers, a decline in the public perception of the show and a less-prominent transmission slot saw production suspended in 1989 by Jonathan Powell, controller of BBC 1. Although (as series co-star Sophie Aldred reported in the documentary Doctor Who: More Than 30 Years in the TARDIS) it was effectively, if not formally, cancelled with the decision not to commission a planned 27th series of the show for transmission in 1990, the BBC repeatedly affirmed that the series would ret\u2026",
+      "reference": "Doctor Who: More Than 30 Years in the TARDIS",
+      "slice": "qa",
+      "metadata": {
+        "dataset": "squad",
+        "title": "Doctor_Who"
+      }
+    },
+    {
+      "id": "squad-57266c015951b619008f7238",
+      "question": "What type of correlation was used previously to help date rock formations?",
+      "context": "At the beginning of the 20th century, important advancement in geological science was facilitated by the ability to obtain accurate absolute dates to geologic events using radioactive isotopes and other methods. This changed the understanding of geologic time. Previously, geologists could only use fossils and stratigraphic correlation to date sections of rock relative to one another. With isotopic dates it became possible to assign absolute ages to rock units, and these absolute dates could be applied to fossil sequences in which there was datable material, converting the old relative ages int\u2026",
+      "reference": "stratigraphic correlation",
+      "slice": "qa",
+      "metadata": {
+        "dataset": "squad",
+        "title": "Geology"
+      }
+    },
+    {
+      "id": "squad-57332442d058e614000b5721",
+      "question": "What does Warszawa mean in Polish?",
+      "context": "Warsaw's name in the Polish language is Warszawa, approximately /v\u0251\u02d0r\u02c8\u0283\u0251\u02d0v\u0259/ (also formerly spelled Warszewa and Warszowa), meaning \"belonging to Warsz\", Warsz being a shortened form of the masculine name of Slavic origin Warcis\u0142aw; see also etymology of Wroc\u0142aw. Folk etymology attributes the city name to a fisherman, Wars, and his wife, Sawa. According to legend, Sawa was a mermaid living in the Vistula River with whom Wars fell in love. In actuality, Warsz was a 12th/13th-century nobleman who owned a village located at the modern-day site of Mariensztat neighbourhood. See also the Vr\u0161ovci fa\u2026",
+      "reference": "belonging to Warsz",
+      "slice": "qa",
+      "metadata": {
+        "dataset": "squad",
+        "title": "Warsaw"
+      }
+    },
+    {
+      "id": "squad-5730cc2cb54a4f140068cc66",
+      "question": "The UMC established and is affiliated with approximately how many colleges and universities in the U.S.?",
+      "context": "Throughout its history, the United Methodist Church has placed great emphasis on the importance of education. As such, the United Methodist Church established and is affiliated with around one hundred colleges and universities in the United States, including Syracuse University, Boston University, Emory University, Duke University, Drew University, University of Denver, University of Evansville, and Southern Methodist University. Most are members of the International Association of Methodist-related Schools, Colleges, and Universities. The church operates three hundred sixty schools and instit\u2026",
+      "reference": "one hundred",
+      "slice": "qa",
+      "metadata": {
+        "dataset": "squad",
+        "title": "United_Methodist_Church"
+      }
+    },
+    {
+      "id": "squad-572a20816aef0514001552e8",
+      "question": "When are inequalities in wealth justified, according to John Rawls?",
+      "context": "Robert Nozick argued that government redistributes wealth by force (usually in the form of taxation), and that the ideal moral society would be one where all individuals are free from force. However, Nozick recognized that some modern economic inequalities were the result of forceful taking of property, and a certain amount of redistribution would be justified to compensate for this force but not because of the inequalities themselves. John Rawls argued in A Theory of Justice that inequalities in the distribution of wealth are only justified when they improve society as a whole, including the \u2026",
+      "reference": "when they improve society as a whole",
+      "slice": "qa",
+      "metadata": {
+        "dataset": "squad",
+        "title": "Economic_inequality"
+      }
+    },
+    {
+      "id": "squad-56f8507fa6d7ea1400e1754d",
+      "question": "By whom did St Paul say all authorities were appointed?",
+      "context": "Luther justified his opposition to the rebels on three grounds. First, in choosing violence over lawful submission to the secular government, they were ignoring Christ's counsel to \"Render unto Caesar the things that are Caesar's\"; St. Paul had written in his epistle to the Romans 13:1\u20137 that all authorities are appointed by God and therefore should not be resisted. This reference from the Bible forms the foundation for the doctrine known as the Divine Right of Kings, or, in the German case, the divine right of the princes. Second, the violent actions of rebelling, robbing, and plundering plac\u2026",
+      "reference": "God",
+      "slice": "qa",
+      "metadata": {
+        "dataset": "squad",
+        "title": "Martin_Luther"
+      }
+    },
+    {
+      "id": "squad-57299326af94a219006aa518",
+      "question": "Besides public key cryptography, what is another application for prime numbers?",
+      "context": "For a long time, number theory in general, and the study of prime numbers in particular, was seen as the canonical example of pure mathematics, with no applications outside of the self-interest of studying the topic with the exception of use of prime numbered gear teeth to distribute wear evenly. In particular, number theorists such as British mathematician G. H. Hardy prided themselves on doing work that had absolutely no military significance. However, this vision was shattered in the 1970s, when it was publicly announced that prime numbers could be used as the basis for the creation of publ\u2026",
+      "reference": "hash tables",
+      "slice": "qa",
+      "metadata": {
+        "dataset": "squad",
+        "title": "Prime_number"
+      }
+    },
+    {
+      "id": "squad-5726a00d708984140094cc28",
+      "question": "Among whom was Genghis Khan's empire split after his death?",
+      "context": "Before Genghis Khan died, he assigned \u00d6gedei Khan as his successor and split his empire into khanates among his sons and grandsons. He died in 1227 after defeating the Western Xia. He was buried in an unmarked grave somewhere in Mongolia at an unknown location. His descendants extended the Mongol Empire across most of Eurasia by conquering or creating vassal states out of all of modern-day China, Korea, the Caucasus, Central Asia, and substantial portions of modern Eastern Europe, Russia, and Southwest Asia. Many of these invasions repeated the earlier large-scale slaughters of local populatio\u2026",
+      "reference": "his sons and grandsons",
+      "slice": "qa",
+      "metadata": {
+        "dataset": "squad",
+        "title": "Genghis_Khan"
+      }
+    }
+  ]
+}

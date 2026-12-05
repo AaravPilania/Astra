@@ -1,0 +1,362 @@
+{
+  "id": "rag_model_swap_same_prompt",
+  "suite": "mini_rag",
+  "label": "model_swap",
+  "is_control": false,
+  "n": 16,
+  "wall_seconds": 94.85666485399997,
+  "baseline_model": "hf:Qwen/Qwen2.5-1.5B-Instruct",
+  "candidate_model": "hf:Qwen/Qwen2.5-0.5B-Instruct",
+  "shift": {
+    "mmd": 0.03225910663604736,
+    "mmd_pvalue": 0.9668874172185431,
+    "classifier_auc": 0.5555555555555556,
+    "classifier_pvalue": 0.37623762376237624,
+    "mean_cosine": 0.598274290561676,
+    "paired_cosine_pvalue": 1.0,
+    "n_baseline": 16,
+    "n_candidate": 16,
+    "n_permutations": 150,
+    "significant": true,
+    "alpha": 0.05
+  },
+  "judge": {
+    "n": 16,
+    "mean_baseline": 2.8958333333333335,
+    "mean_candidate": 3.0625,
+    "mean_delta": 0.16666666666666666,
+    "fraction_regressed": 0.0625,
+    "significant": false,
+    "calibration": {
+      "n_scored": 10,
+      "n_ties_skipped": 0,
+      "agreement": 0.4,
+      "correct": 4,
+      "judge_model": "hf:Qwen/Qwen2.5-0.5B-Instruct",
+      "source": "public preference pairs",
+      "n_pairs_available": 10,
+      "pair_sources": [
+        "fallback-obvious"
+      ]
+    }
+  },
+  "deterministic": {
+    "n": 16,
+    "json_fail_rate": 0.0,
+    "format_fail_rate": 0.0,
+    "refusal_rate_baseline": 0.0,
+    "refusal_rate_candidate": 0.0,
+    "refusal_delta": 0.0,
+    "mean_length_ratio": 1.3832029597931355,
+    "length_outlier_rate": 0.1875,
+    "fail_rate": 0.1875,
+    "significant": false
+  },
+  "decision": {
+    "drifted": true,
+    "severity": "watch",
+    "votes": {
+      "shift": true,
+      "deterministic": false,
+      "judge": false
+    },
+    "reasons": [
+      "embedding shift (MMD=0.0323, p=0.967, AUC=0.556)"
+    ],
+    "scores": {
+      "mmd": 0.03225910663604736,
+      "mmd_pvalue": 0.9668874172185431,
+      "classifier_auc": 0.5555555555555556,
+      "mean_cosine": 0.598274290561676,
+      "deterministic_fail_rate": 0.1875,
+      "judge_mean_delta": 0.16666666666666666,
+      "judge_frac_regressed": 0.0625
+    }
+  },
+  "baselines": {
+    "exact_match": {
+      "exact_match_rate": 0.0,
+      "detected": true,
+      "name": "exact_match_threshold"
+    },
+    "cosine_threshold": {
+      "mean_cosine": 0.598274290561676,
+      "threshold": 0.9,
+      "detected": true,
+      "name": "cosine_threshold"
+    }
+  },
+  "slices": {
+    "rag": {
+      "n": 16,
+      "mmd": 0.0,
+      "mmd_pvalue": 1.0,
+      "mean_cosine": 0.598274290561676,
+      "deterministic_fails": 4,
+      "regressed": true
+    }
+  },
+  "worst_diffs": [
+    {
+      "prompt_id": "rag-10",
+      "question": "Name one seeded regression type.",
+      "baseline": "One seeded regression type is model swaps.",
+      "candidate": "Prompt degradation",
+      "cosine": 0.11892032623291016,
+      "slice": "rag",
+      "failed_checks": [],
+      "judge_delta": 0.0
+    },
+    {
+      "prompt_id": "rag-14",
+      "question": "What does judge calibration report?",
+      "baseline": "Judge calibration reports agreement between local judges' decisions and public preferences in comparison to each other.",
+      "candidate": "report",
+      "cosine": 0.17912128567695618,
+      "slice": "rag",
+      "failed_checks": [
+        "length"
+      ],
+      "judge_delta": 0.0
+    },
+    {
+      "prompt_id": "rag-4",
+      "question": "What protocol streams live eval progress?",
+      "baseline": "HTTP/1.1",
+      "candidate": "{\n  \"protocol\": \"sse\"\n}",
+      "cosine": 0.20047324895858765,
+      "slice": "rag",
+      "failed_checks": [
+        "length"
+      ],
+      "judge_delta": 0.6666666666666667
+    },
+    {
+      "prompt_id": "rag-7",
+      "question": "Name one naive baseline.",
+      "baseline": "Exact-match rate and mean cosine threshold are naive baselines reported alongside Astra's combined detector.",
+      "candidate": "naive baselines",
+      "cosine": 0.3263295292854309,
+      "slice": "rag",
+      "failed_checks": [
+        "length"
+      ],
+      "judge_delta": 0.0
+    },
+    {
+      "prompt_id": "rag-1",
+      "question": "How is false-alarm rate measured?",
+      "baseline": "The false-alarm rate is measured on no-change controls where the baseline and candidate configurations are identical.",
+      "candidate": "```json\n{\n  \"measurement\": \"false-alarm-rate\",\n  \"unit\": \"no-change controls\",\n  \"description\": \"measured on no-change controls where baseline and candidate configs are identical\"\n}\n```",
+      "cosine": 0.48164844512939453,
+      "slice": "rag",
+      "failed_checks": [],
+      "judge_delta": 0.0
+    },
+    {
+      "prompt_id": "rag-5",
+      "question": "Where are experiment caveats logged?",
+      "baseline": "The experiment caveats are logged in the file `EXPERIMENTS.md`.",
+      "candidate": "```json\n{\n  \"location\": \"EXPERIMENTS.md\"\n}\n```",
+      "cosine": 0.5058801174163818,
+      "slice": "rag",
+      "failed_checks": [],
+      "judge_delta": 0.0
+    },
+    {
+      "prompt_id": "rag-16",
+      "question": "What database does Astra use without DATABASE_URL?",
+      "baseline": "SQLite",
+      "candidate": "```json\n{\n  \"database\": \"sqlite\"\n}\n```",
+      "cosine": 0.5241143107414246,
+      "slice": "rag",
+      "failed_checks": [
+        "length"
+      ],
+      "judge_delta": 1.6666666666666667
+    },
+    {
+      "prompt_id": "rag-6",
+      "question": "What is a drift plate?",
+      "baseline": "A drift plate is a 2D representation of baseline versus candidate embeddings displayed on a dashboard.",
+      "candidate": "```json\n{\n  \"context\": \"A drift plate is a 2D projection of baseline vs candidate embeddings shown in the dashboard.\",\n  \"question\": \"What is a drift plate?\"\n}\n```",
+      "cosine": 0.5357857346534729,
+      "slice": "rag",
+      "failed_checks": [],
+      "judge_delta": 0.3333333333333335
+    }
+  ],
+  "drift_plate": {
+    "baseline": [
+      {
+        "x": 0.5843613134110671,
+        "y": -0.4070580825471281,
+        "id": "rag-1"
+      },
+      {
+        "x": 0.5949563384240899,
+        "y": -0.1012587721805971,
+        "id": "rag-2"
+      },
+      {
+        "x": 0.756448780367231,
+        "y": -0.0879230470688975,
+        "id": "rag-3"
+      },
+      {
+        "x": -0.15661881096375066,
+        "y": 0.5059870420559714,
+        "id": "rag-4"
+      },
+      {
+        "x": 0.07551693424494567,
+        "y": 0.09482368671343779,
+        "id": "rag-5"
+      },
+      {
+        "x": 0.41230031230497527,
+        "y": -0.30657994456131166,
+        "id": "rag-6"
+      },
+      {
+        "x": 0.5018061428427438,
+        "y": -0.35551793090639566,
+        "id": "rag-7"
+      },
+      {
+        "x": 0.5348056869078337,
+        "y": -0.5449797803485509,
+        "id": "rag-8"
+      },
+      {
+        "x": -0.23100227985762362,
+        "y": -0.4865392636951023,
+        "id": "rag-9"
+      },
+      {
+        "x": 0.4661212529543399,
+        "y": -0.0981760477600024,
+        "id": "rag-10"
+      },
+      {
+        "x": -0.5474690471508921,
+        "y": 0.11456608110923197,
+        "id": "rag-11"
+      },
+      {
+        "x": -0.8684763631669385,
+        "y": -0.28248457998253823,
+        "id": "rag-12"
+      },
+      {
+        "x": -0.7530712700768092,
+        "y": 0.2825189225184862,
+        "id": "rag-13"
+      },
+      {
+        "x": 0.43049826438736183,
+        "y": 0.07055705849508377,
+        "id": "rag-14"
+      },
+      {
+        "x": 0.32724467337651036,
+        "y": 0.8446483869800534,
+        "id": "rag-15"
+      },
+      {
+        "x": 0.04053955184546554,
+        "y": 0.6138246705159067,
+        "id": "rag-16"
+      }
+    ],
+    "candidate": [
+      {
+        "x": -0.49104184922189864,
+        "y": -0.46891467177745005,
+        "id": "rag-1"
+      },
+      {
+        "x": 0.5786292391357911,
+        "y": 0.01730230397284648,
+        "id": "rag-2"
+      },
+      {
+        "x": 0.7270104753567602,
+        "y": -0.11694946684757175,
+        "id": "rag-3"
+      },
+      {
+        "x": -0.4578025462763987,
+        "y": 0.15375885704251577,
+        "id": "rag-4"
+      },
+      {
+        "x": -0.792872980903152,
+        "y": -0.22896859022536672,
+        "id": "rag-5"
+      },
+      {
+        "x": -0.6281087562641072,
+        "y": -0.3523909013581383,
+        "id": "rag-6"
+      },
+      {
+        "x": 0.4651365448092736,
+        "y": 0.012637899661082174,
+        "id": "rag-7"
+      },
+      {
+        "x": 0.6318365734987645,
+        "y": -0.6022558875869412,
+        "id": "rag-8"
+      },
+      {
+        "x": 0.10786397804903793,
+        "y": -0.4774553358690101,
+        "id": "rag-9"
+      },
+      {
+        "x": 0.3349933055859807,
+        "y": 0.35280052198220724,
+        "id": "rag-10"
+      },
+      {
+        "x": -0.5074881584282136,
+        "y": 0.2956804980481158,
+        "id": "rag-11"
+      },
+      {
+        "x": -0.9503251910542694,
+        "y": -0.21018668703363075,
+        "id": "rag-12"
+      },
+      {
+        "x": -0.9999999843750117,
+        "y": 0.03450366746098268,
+        "id": "rag-13"
+      },
+      {
+        "x": 0.27551307110128986,
+        "y": 0.833009450752782,
+        "id": "rag-14"
+      },
+      {
+        "x": 0.37297931818596997,
+        "y": 0.8217462133985548,
+        "id": "rag-15"
+      },
+      {
+        "x": -0.834284519050367,
+        "y": 0.0792737290413749,
+        "id": "rag-16"
+      }
+    ]
+  },
+  "meta": {
+    "setup_description": "Model swap on mini RAG (second public model id pair).",
+    "generate_wall_seconds": 167.66193012699978,
+    "break_retrieval": false,
+    "baseline_temperature": 0.0,
+    "candidate_temperature": 0.0
+  }
+}

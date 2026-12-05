@@ -1,0 +1,48 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+dist/
+build/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.db
+
+# Node
+node_modules/
+frontend/dist/
+frontend/.vite/
+
+# Env / secrets
+.env
+.env.*
+!.env.example
+*.pem
+
+# Model caches (never commit)
+.cache/
+models/
+*.bin
+*.safetensors
+*.gguf
+*.pt
+*.pth
+
+# Large raw downloads
+data/raw/
+data/astra.db
+
+# OS / IDE
+.DS_Store
+.idea/
+.vscode/
+
+# Keep results but ignore huge capture dumps if any
+results/**/*.log
+
+# Scoped: never ignore frontend/src/lib
+/lib/

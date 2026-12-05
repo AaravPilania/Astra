@@ -1,0 +1,51 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "astra-drift"
+version = "0.1.0"
+description = "Detector for drift and regressions in LLM apps"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+authors = [{ name = "Aarav Pilania" }]
+dependencies = [
+  "fastapi>=0.115",
+  "uvicorn[standard]>=0.30",
+  "sqlalchemy>=2.0",
+  "aiosqlite>=0.20",
+  "pydantic>=2.7",
+  "pydantic-settings>=2.3",
+  "httpx>=0.27",
+  "sse-starlette>=2.1",
+  "python-multipart>=0.0.9",
+  "numpy>=1.26",
+  "scipy>=1.11",
+  "scikit-learn>=1.4",
+  "sentence-transformers>=3.0",
+  "transformers>=4.44",
+  "accelerate>=0.33",
+  "torch>=2.2",
+  "datasets>=2.20",
+  "tiktoken>=0.7",
+  "openai>=1.40",
+  "pyyaml>=6.0",
+  "rich>=13.7",
+  "typer>=0.12",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "pytest-asyncio>=0.23", "httpx"]
+postgres = ["psycopg[binary]>=3.1", "asyncpg>=0.29"]
+
+[project.scripts]
+astra = "astra.cli:app"
+
+[tool.setuptools.packages.find]
+include = ["astra*"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+filterwarnings = ["ignore::DeprecationWarning"]

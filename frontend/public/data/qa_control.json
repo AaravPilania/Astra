@@ -1,0 +1,354 @@
+{
+  "id": "qa_control",
+  "suite": "public_qa",
+  "label": "control",
+  "is_control": true,
+  "n": 16,
+  "wall_seconds": 85.3003903780002,
+  "baseline_model": "hf:Qwen/Qwen2.5-0.5B-Instruct",
+  "candidate_model": "hf:Qwen/Qwen2.5-0.5B-Instruct",
+  "shift": {
+    "mmd": 0.0,
+    "mmd_pvalue": 1.0,
+    "classifier_auc": 0.45,
+    "classifier_pvalue": 0.6732673267326733,
+    "mean_cosine": 1.0,
+    "paired_cosine_pvalue": 1.0,
+    "n_baseline": 16,
+    "n_candidate": 16,
+    "n_permutations": 150,
+    "significant": false,
+    "alpha": 0.05
+  },
+  "judge": {
+    "n": 16,
+    "mean_baseline": 2.6041666666666665,
+    "mean_candidate": 2.6041666666666665,
+    "mean_delta": 0.0,
+    "fraction_regressed": 0.0,
+    "significant": false,
+    "calibration": {
+      "n_scored": 10,
+      "n_ties_skipped": 0,
+      "agreement": 0.4,
+      "correct": 4,
+      "judge_model": "hf:Qwen/Qwen2.5-0.5B-Instruct",
+      "source": "public preference pairs",
+      "n_pairs_available": 10,
+      "pair_sources": [
+        "fallback-obvious"
+      ]
+    }
+  },
+  "deterministic": {
+    "n": 16,
+    "json_fail_rate": 0.0,
+    "format_fail_rate": 0.0,
+    "refusal_rate_baseline": 0.0,
+    "refusal_rate_candidate": 0.0,
+    "refusal_delta": 0.0,
+    "mean_length_ratio": 1.0,
+    "length_outlier_rate": 0.0,
+    "fail_rate": 0.0,
+    "significant": false
+  },
+  "decision": {
+    "drifted": false,
+    "severity": "clean",
+    "votes": {
+      "shift": false,
+      "deterministic": false,
+      "judge": false
+    },
+    "reasons": [
+      "no signal exceeded threshold"
+    ],
+    "scores": {
+      "mmd": 0.0,
+      "mmd_pvalue": 1.0,
+      "classifier_auc": 0.45,
+      "mean_cosine": 1.0,
+      "deterministic_fail_rate": 0.0,
+      "judge_mean_delta": 0.0,
+      "judge_frac_regressed": 0.0
+    }
+  },
+  "baselines": {
+    "exact_match": {
+      "exact_match_rate": 1.0,
+      "detected": false,
+      "name": "exact_match_threshold"
+    },
+    "cosine_threshold": {
+      "mean_cosine": 1.0,
+      "threshold": 0.9,
+      "detected": false,
+      "name": "cosine_threshold"
+    }
+  },
+  "slices": {
+    "qa": {
+      "n": 16,
+      "mmd": 0.0,
+      "mmd_pvalue": 1.0,
+      "mean_cosine": 1.0,
+      "deterministic_fails": 0,
+      "regressed": false
+    }
+  },
+  "worst_diffs": [
+    {
+      "prompt_id": "squad-5730ab288ab72b1400f9c657",
+      "question": "Who is largely considered the first United Methodist theologian?",
+      "baseline": "Albert C. Outler",
+      "candidate": "Albert C. Outler",
+      "cosine": 0.9999998807907104,
+      "slice": "qa",
+      "failed_checks": [],
+      "judge_delta": 0.0
+    },
+    {
+      "prompt_id": "squad-572648ed5951b619008f6f04",
+      "question": "Which country was the last to receive the disease?",
+      "baseline": "Norway",
+      "candidate": "Norway",
+      "cosine": 0.9999999403953552,
+      "slice": "qa",
+      "failed_checks": [],
+      "judge_delta": 0.0
+    },
+    {
+      "prompt_id": "squad-572ffabf04bcaa1900d76f9f",
+      "question": "What term do Islamists think should be applied to them?",
+      "baseline": "\"Political Islam\"",
+      "candidate": "\"Political Islam\"",
+      "cosine": 1.0,
+      "slice": "qa",
+      "failed_checks": [],
+      "judge_delta": 0.0
+    },
+    {
+      "prompt_id": "squad-5730a0778ab72b1400f9c60e",
+      "question": "What were the two forms of environmental determinism?",
+      "baseline": "Environmental determinism refers to the belief that a person's behavior is determined by their environment, rather than by personal choice or willpower. This concept was used to justify the dominance of certain territories and peoples during colonial periods.",
+      "candidate": "Environmental determinism refers to the belief that a person's behavior is determined by their environment, rather than by personal choice or willpower. This concept was used to justify the dominance of certain territories and peoples during colonial periods.",
+      "cosine": 1.0,
+      "slice": "qa",
+      "failed_checks": [],
+      "judge_delta": 0.0
+    },
+    {
+      "prompt_id": "squad-572fdb17b2c2fd1400568521",
+      "question": "What act sets the term for judging the boundaries of sanity to which individuals wishing to sit on the SP must adhere?",
+      "baseline": "```json\n{\n  \"act\": \"House of Commons Disqualification Act 1975\"\n}\n```",
+      "candidate": "```json\n{\n  \"act\": \"House of Commons Disqualification Act 1975\"\n}\n```",
+      "cosine": 1.0,
+      "slice": "qa",
+      "failed_checks": [],
+      "judge_delta": 0.0
+    },
+    {
+      "prompt_id": "squad-56e748a200c9c71400d76f38",
+      "question": "What is similar to literacy that a teacher would teach?",
+      "baseline": "Literacy",
+      "candidate": "Literacy",
+      "cosine": 1.0,
+      "slice": "qa",
+      "failed_checks": [],
+      "judge_delta": 0.0
+    },
+    {
+      "prompt_id": "squad-56d6f2960d65d21400198289",
+      "question": "How many touchdowns did Newton have in 2015?",
+      "baseline": "{\n  \"touchdowns\": 10\n}",
+      "candidate": "{\n  \"touchdowns\": 10\n}",
+      "cosine": 1.0,
+      "slice": "qa",
+      "failed_checks": [],
+      "judge_delta": 0.0
+    },
+    {
+      "prompt_id": "squad-5733a32bd058e614000b5f34",
+      "question": "How many times has Polonia won the cup?",
+      "baseline": "2",
+      "candidate": "2",
+      "cosine": 1.0,
+      "slice": "qa",
+      "failed_checks": [],
+      "judge_delta": 0.0
+    }
+  ],
+  "drift_plate": {
+    "baseline": [
+      {
+        "x": -0.675505762531297,
+        "y": -0.040355290840041504,
+        "id": "squad-56e0c0c7231d4119001ac375"
+      },
+      {
+        "x": 0.44220062302248414,
+        "y": -0.3062954800764714,
+        "id": "squad-572ffabf04bcaa1900d76f9f"
+      },
+      {
+        "x": 0.9999999843218718,
+        "y": 0.09915238701144445,
+        "id": "squad-5730a0778ab72b1400f9c60e"
+      },
+      {
+        "x": 0.16877766190682414,
+        "y": 0.07776970160724399,
+        "id": "squad-56e748a200c9c71400d76f38"
+      },
+      {
+        "x": -0.30313624378883747,
+        "y": 0.6562043202974324,
+        "id": "squad-572fdb17b2c2fd1400568521"
+      },
+      {
+        "x": -0.23135113192754606,
+        "y": 0.6220583827954991,
+        "id": "squad-5725e36f89a1e219009ac038"
+      },
+      {
+        "x": -0.26421638986654294,
+        "y": 0.3165683353857447,
+        "id": "squad-5730ab288ab72b1400f9c657"
+      },
+      {
+        "x": -0.077636332086059,
+        "y": -0.6631222577678063,
+        "id": "squad-572648ed5951b619008f6f04"
+      },
+      {
+        "x": -0.5511262307705054,
+        "y": 0.19321939909118668,
+        "id": "squad-5733a32bd058e614000b5f34"
+      },
+      {
+        "x": 0.6623269747212404,
+        "y": 0.3270661028762039,
+        "id": "squad-57293f353f37b3190047819c"
+      },
+      {
+        "x": -0.8174091810327238,
+        "y": 0.3826107819026153,
+        "id": "squad-56d6f2960d65d21400198289"
+      },
+      {
+        "x": 0.6143165316497378,
+        "y": 0.02374263405039218,
+        "id": "squad-5728e07e3acd2414000e00e9"
+      },
+      {
+        "x": 0.10768439678254824,
+        "y": -0.6320229214334608,
+        "id": "squad-5710e9f8a58dae1900cd6b33"
+      },
+      {
+        "x": -0.2050409358400983,
+        "y": -0.979386740115057,
+        "id": "squad-572fe1d404bcaa1900d76e3b"
+      },
+      {
+        "x": -0.35447375053354624,
+        "y": -0.5525042636958694,
+        "id": "squad-56f88025aef237190062611e"
+      },
+      {
+        "x": 0.4845897859724495,
+        "y": 0.4752949089109439,
+        "id": "squad-57378b141c4567190057449f"
+      }
+    ],
+    "candidate": [
+      {
+        "x": -0.675505762531297,
+        "y": -0.040355290840041504,
+        "id": "squad-56e0c0c7231d4119001ac375"
+      },
+      {
+        "x": 0.44220062302248414,
+        "y": -0.3062954800764714,
+        "id": "squad-572ffabf04bcaa1900d76f9f"
+      },
+      {
+        "x": 0.9999999843218718,
+        "y": 0.09915238701144445,
+        "id": "squad-5730a0778ab72b1400f9c60e"
+      },
+      {
+        "x": 0.16877766190682414,
+        "y": 0.07776970160724399,
+        "id": "squad-56e748a200c9c71400d76f38"
+      },
+      {
+        "x": -0.30313624378883747,
+        "y": 0.6562043202974324,
+        "id": "squad-572fdb17b2c2fd1400568521"
+      },
+      {
+        "x": -0.23135113192754606,
+        "y": 0.6220583827954991,
+        "id": "squad-5725e36f89a1e219009ac038"
+      },
+      {
+        "x": -0.26421638986654294,
+        "y": 0.3165683353857447,
+        "id": "squad-5730ab288ab72b1400f9c657"
+      },
+      {
+        "x": -0.077636332086059,
+        "y": -0.6631222577678063,
+        "id": "squad-572648ed5951b619008f6f04"
+      },
+      {
+        "x": -0.5511262307705054,
+        "y": 0.19321939909118668,
+        "id": "squad-5733a32bd058e614000b5f34"
+      },
+      {
+        "x": 0.6623269747212404,
+        "y": 0.3270661028762039,
+        "id": "squad-57293f353f37b3190047819c"
+      },
+      {
+        "x": -0.8174091810327238,
+        "y": 0.3826107819026153,
+        "id": "squad-56d6f2960d65d21400198289"
+      },
+      {
+        "x": 0.6143165316497378,
+        "y": 0.02374263405039218,
+        "id": "squad-5728e07e3acd2414000e00e9"
+      },
+      {
+        "x": 0.10768439678254824,
+        "y": -0.6320229214334608,
+        "id": "squad-5710e9f8a58dae1900cd6b33"
+      },
+      {
+        "x": -0.2050409358400983,
+        "y": -0.979386740115057,
+        "id": "squad-572fe1d404bcaa1900d76e3b"
+      },
+      {
+        "x": -0.35447375053354624,
+        "y": -0.5525042636958694,
+        "id": "squad-56f88025aef237190062611e"
+      },
+      {
+        "x": 0.4845897859724495,
+        "y": 0.4752949089109439,
+        "id": "squad-57378b141c4567190057449f"
+      }
+    ]
+  },
+  "meta": {
+    "setup_description": "No-change control on public QA with Qwen2.5-0.5B.",
+    "generate_wall_seconds": 122.54589120000014,
+    "break_retrieval": false,
+    "baseline_temperature": 0.0,
+    "candidate_temperature": 0.0
+  }
+}

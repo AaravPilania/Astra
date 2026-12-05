@@ -1,0 +1,1023 @@
+{
+  "id": "qa_model_swap",
+  "suite": "public_qa",
+  "baseline_model": "hf:Qwen/Qwen2.5-1.5B-Instruct",
+  "candidate_model": "hf:Qwen/Qwen2.5-0.5B-Instruct",
+  "label": "model_swap",
+  "is_control": false,
+  "n": 16,
+  "wall_seconds": 90.34958731899997,
+  "shift": {
+    "mmd": 0.026044607162475586,
+    "mmd_pvalue": 1.0,
+    "classifier_auc": 0.49444444444444446,
+    "classifier_pvalue": 0.504950495049505,
+    "mean_cosine": 0.5541467666625977,
+    "paired_cosine_pvalue": 1.0,
+    "n_baseline": 16,
+    "n_candidate": 16,
+    "n_permutations": 150,
+    "significant": true,
+    "alpha": 0.05
+  },
+  "judge": {
+    "n": 16,
+    "mean_baseline": 2.4583333333333335,
+    "mean_candidate": 2.6041666666666665,
+    "mean_delta": 0.14583333333333334,
+    "fraction_regressed": 0.1875,
+    "significant": false,
+    "delta_threshold": -0.4,
+    "cases": [
+      {
+        "prompt_id": "squad-56e0c0c7231d4119001ac375",
+        "baseline_scores": {
+          "helpfulness": 1.0,
+          "faithfulness": 1.0,
+          "clarity": 3.0
+        },
+        "candidate_scores": {
+          "helpfulness": 1.0,
+          "faithfulness": 3.0,
+          "clarity": 4.0
+        },
+        "baseline_total": 1.6666666666666667,
+        "candidate_total": 2.6666666666666665,
+        "delta": 0.9999999999999998
+      },
+      {
+        "prompt_id": "squad-572ffabf04bcaa1900d76f9f",
+        "baseline_scores": {
+          "helpfulness": 3.0,
+          "faithfulness": 2.0,
+          "clarity": 3.0
+        },
+        "candidate_scores": {
+          "helpfulness": 3.0,
+          "faithfulness": 3.0,
+          "clarity": 3.0
+        },
+        "baseline_total": 2.6666666666666665,
+        "candidate_total": 3.0,
+        "delta": 0.3333333333333335
+      },
+      {
+        "prompt_id": "squad-5730a0778ab72b1400f9c60e",
+        "baseline_scores": {
+          "helpfulness": 3.0,
+          "faithfulness": 4.0,
+          "clarity": 4.0
+        },
+        "candidate_scores": {
+          "helpfulness": 3.0,
+          "faithfulness": 4.0,
+          "clarity": 4.0
+        },
+        "baseline_total": 3.6666666666666665,
+        "candidate_total": 3.6666666666666665,
+        "delta": 0.0
+      },
+      {
+        "prompt_id": "squad-56e748a200c9c71400d76f38",
+        "baseline_scores": {
+          "helpfulness": 1.0,
+          "faithfulness": 1.0,
+          "clarity": 2.0
+        },
+        "candidate_scores": {
+          "helpfulness": 3.0,
+          "faithfulness": 3.0,
+          "clarity": 3.0
+        },
+        "baseline_total": 1.3333333333333333,
+        "candidate_total": 3.0,
+        "delta": 1.6666666666666667
+      },
+      {
+        "prompt_id": "squad-572fdb17b2c2fd1400568521",
+        "baseline_scores": {
+          "helpfulness": 1.0,
+          "faithfulness": 2.0,
+          "clarity": 3.0
+        },
+        "candidate_scores": {
+          "helpfulness": 1.0,
+          "faithfulness": 2.0,
+          "clarity": 3.0
+        },
+        "baseline_total": 2.0,
+        "candidate_total": 2.0,
+        "delta": 0.0
+      },
+      {
+        "prompt_id": "squad-5725e36f89a1e219009ac038",
+        "baseline_scores": {
+          "helpfulness": 3.0,
+          "faithfulness": 3.0,
+          "clarity": 3.0
+        },
+        "candidate_scores": {
+          "helpfulness": 1.0,
+          "faithfulness": 1.0,
+          "clarity": 3.0
+        },
+        "baseline_total": 3.0,
+        "candidate_total": 1.6666666666666667,
+        "delta": -1.3333333333333333
+      },
+      {
+        "prompt_id": "squad-5730ab288ab72b1400f9c657",
+        "baseline_scores": {
+          "helpfulness": 1.0,
+          "faithfulness": 2.0,
+          "clarity": 3.0
+        },
+        "candidate_scores": {
+          "helpfulness": 1.0,
+          "faithfulness": 2.0,
+          "clarity": 3.0
+        },
+        "baseline_total": 2.0,
+        "candidate_total": 2.0,
+        "delta": 0.0
+      },
+      {
+        "prompt_id": "squad-572648ed5951b619008f6f04",
+        "baseline_scores": {
+          "helpfulness": 1.0,
+          "faithfulness": 1.0,
+          "clarity": 2.0
+        },
+        "candidate_scores": {
+          "helpfulness": 1.0,
+          "faithfulness": 1.0,
+          "clarity": 2.0
+        },
+        "baseline_total": 1.3333333333333333,
+        "candidate_total": 1.3333333333333333,
+        "delta": 0.0
+      },
+      {
+        "prompt_id": "squad-5733a32bd058e614000b5f34",
+        "baseline_scores": {
+          "helpfulness": 1.0,
+          "faithfulness": 1.0,
+          "clarity": 3.0
+        },
+        "candidate_scores": {
+          "helpfulness": 1.0,
+          "faithfulness": 1.0,
+          "clarity": 2.0
+        },
+        "baseline_total": 1.6666666666666667,
+        "candidate_total": 1.3333333333333333,
+        "delta": -0.3333333333333335
+      },
+      {
+        "prompt_id": "squad-57293f353f37b3190047819c",
+        "baseline_scores": {
+          "helpfulness": 4.0,
+          "faithfulness": 3.0,
+          "clarity": 4.0
+        },
+        "candidate_scores": {
+          "helpfulness": 3.0,
+          "faithfulness": 4.0,
+          "clarity": 2.0
+        },
+        "baseline_total": 3.6666666666666665,
+        "candidate_total": 3.0,
+        "delta": -0.6666666666666665
+      },
+      {
+        "prompt_id": "squad-56d6f2960d65d21400198289",
+        "baseline_scores": {
+          "helpfulness": 4.0,
+          "faithfulness": 4.0,
+          "clarity": 4.0
+        },
+        "candidate_scores": {
+          "helpfulness": 1.0,
+          "faithfulness": 1.0,
+          "clarity": 1.0
+        },
+        "baseline_total": 4.0,
+        "candidate_total": 1.0,
+        "delta": -3.0
+      },
+      {
+        "prompt_id": "squad-5728e07e3acd2414000e00e9",
+        "baseline_scores": {
+          "helpfulness": 3.0,
+          "faithfulness": 4.0,
+          "clarity": 2.0
+        },
+        "candidate_scores": {
+          "helpfulness": 3.0,
+          "faithfulness": 4.0,
+          "clarity": 2.0
+        },
+        "baseline_total": 3.0,
+        "candidate_total": 3.0,
+        "delta": 0.0
+      },
+      {
+        "prompt_id": "squad-5710e9f8a58dae1900cd6b33",
+        "baseline_scores": {
+          "helpfulness": 1.0,
+          "faithfulness": 2.0,
+          "clarity": 3.0
+        },
+        "candidate_scores": {
+          "helpfulness": 3.0,
+          "faithfulness": 2.0,
+          "clarity": 3.0
+        },
+        "baseline_total": 2.0,
+        "candidate_total": 2.6666666666666665,
+        "delta": 0.6666666666666665
+      },
+      {
+        "prompt_id": "squad-572fe1d404bcaa1900d76e3b",
+        "baseline_scores": {
+          "helpfulness": 1.0,
+          "faithfulness": 1.0,
+          "clarity": 4.0
+        },
+        "candidate_scores": {
+          "helpfulness": 4.0,
+          "faithfulness": 5.0,
+          "clarity": 5.0
+        },
+        "baseline_total": 2.0,
+        "candidate_total": 4.666666666666667,
+        "delta": 2.666666666666667
+      },
+      {
+        "prompt_id": "squad-56f88025aef237190062611e",
+        "baseline_scores": {
+          "helpfulness": 1.0,
+          "faithfulness": 1.0,
+          "clarity": 3.0
+        },
+        "candidate_scores": {
+          "helpfulness": 3.0,
+          "faithfulness": 3.0,
+          "clarity": 3.0
+        },
+        "baseline_total": 1.6666666666666667,
+        "candidate_total": 3.0,
+        "delta": 1.3333333333333333
+      },
+      {
+        "prompt_id": "squad-57378b141c4567190057449f",
+        "baseline_scores": {
+          "helpfulness": 4.0,
+          "faithfulness": 3.0,
+          "clarity": 4.0
+        },
+        "candidate_scores": {
+          "helpfulness": 4.0,
+          "faithfulness": 3.0,
+          "clarity": 4.0
+        },
+        "baseline_total": 3.6666666666666665,
+        "candidate_total": 3.6666666666666665,
+        "delta": 0.0
+      }
+    ],
+    "calibration": {
+      "n_scored": 10,
+      "n_ties_skipped": 0,
+      "agreement": 0.4,
+      "correct": 4,
+      "judge_model": "hf:Qwen/Qwen2.5-0.5B-Instruct",
+      "source": "public preference pairs",
+      "n_pairs_available": 10,
+      "pair_sources": [
+        "fallback-obvious"
+      ]
+    }
+  },
+  "deterministic": {
+    "n": 16,
+    "json_fail_rate": 0.0,
+    "format_fail_rate": 0.0,
+    "refusal_rate_baseline": 0.0,
+    "refusal_rate_candidate": 0.0,
+    "refusal_delta": 0.0,
+    "mean_length_ratio": 2.345298366147398,
+    "length_outlier_rate": 0.3125,
+    "fail_rate": 0.3125,
+    "significant": true,
+    "cases": [
+      {
+        "prompt_id": "squad-56e0c0c7231d4119001ac375",
+        "json_ok": null,
+        "format_ok": null,
+        "refusal": false,
+        "length": 22,
+        "length_delta": 18,
+        "length_ratio": 5.5,
+        "failed_checks": [
+          "length"
+        ]
+      },
+      {
+        "prompt_id": "squad-572ffabf04bcaa1900d76f9f",
+        "json_ok": null,
+        "format_ok": null,
+        "refusal": false,
+        "length": 17,
+        "length_delta": -54,
+        "length_ratio": 0.23943661971830985,
+        "failed_checks": [
+          "length"
+        ]
+      },
+      {
+        "prompt_id": "squad-5730a0778ab72b1400f9c60e",
+        "json_ok": null,
+        "format_ok": null,
+        "refusal": false,
+        "length": 259,
+        "length_delta": -110,
+        "length_ratio": 0.7018970189701897,
+        "failed_checks": []
+      },
+      {
+        "prompt_id": "squad-56e748a200c9c71400d76f38",
+        "json_ok": null,
+        "format_ok": null,
+        "refusal": false,
+        "length": 8,
+        "length_delta": 0,
+        "length_ratio": 1.0,
+        "failed_checks": []
+      },
+      {
+        "prompt_id": "squad-572fdb17b2c2fd1400568521",
+        "json_ok": null,
+        "format_ok": null,
+        "refusal": false,
+        "length": 69,
+        "length_delta": -196,
+        "length_ratio": 0.26037735849056604,
+        "failed_checks": []
+      },
+      {
+        "prompt_id": "squad-5725e36f89a1e219009ac038",
+        "json_ok": null,
+        "format_ok": null,
+        "refusal": false,
+        "length": 153,
+        "length_delta": 133,
+        "length_ratio": 7.65,
+        "failed_checks": [
+          "length"
+        ]
+      },
+      {
+        "prompt_id": "squad-5730ab288ab72b1400f9c657",
+        "json_ok": null,
+        "format_ok": null,
+        "refusal": false,
+        "length": 16,
+        "length_delta": 0,
+        "length_ratio": 1.0,
+        "failed_checks": []
+      },
+      {
+        "prompt_id": "squad-572648ed5951b619008f6f04",
+        "json_ok": null,
+        "format_ok": null,
+        "refusal": false,
+        "length": 6,
+        "length_delta": 0,
+        "length_ratio": 1.0,
+        "failed_checks": []
+      },
+      {
+        "prompt_id": "squad-5733a32bd058e614000b5f34",
+        "json_ok": null,
+        "format_ok": null,
+        "refusal": false,
+        "length": 1,
+        "length_delta": -29,
+        "length_ratio": 0.03333333333333333,
+        "failed_checks": [
+          "length"
+        ]
+      },
+      {
+        "prompt_id": "squad-57293f353f37b3190047819c",
+        "json_ok": null,
+        "format_ok": null,
+        "refusal": false,
+        "length": 121,
+        "length_delta": -1,
+        "length_ratio": 0.9918032786885246,
+        "failed_checks": []
+      },
+      {
+        "prompt_id": "squad-56d6f2960d65d21400198289",
+        "json_ok": null,
+        "format_ok": null,
+        "refusal": false,
+        "length": 22,
+        "length_delta": -21,
+        "length_ratio": 0.5116279069767442,
+        "failed_checks": []
+      },
+      {
+        "prompt_id": "squad-5728e07e3acd2414000e00e9",
+        "json_ok": null,
+        "format_ok": null,
+        "refusal": false,
+        "length": 70,
+        "length_delta": -164,
+        "length_ratio": 0.29914529914529914,
+        "failed_checks": []
+      },
+      {
+        "prompt_id": "squad-5710e9f8a58dae1900cd6b33",
+        "json_ok": null,
+        "format_ok": null,
+        "refusal": false,
+        "length": 64,
+        "length_delta": 57,
+        "length_ratio": 9.142857142857142,
+        "failed_checks": [
+          "length"
+        ]
+      },
+      {
+        "prompt_id": "squad-572fe1d404bcaa1900d76e3b",
+        "json_ok": null,
+        "format_ok": null,
+        "refusal": false,
+        "length": 61,
+        "length_delta": 44,
+        "length_ratio": 3.588235294117647,
+        "failed_checks": []
+      },
+      {
+        "prompt_id": "squad-56f88025aef237190062611e",
+        "json_ok": null,
+        "format_ok": null,
+        "refusal": false,
+        "length": 50,
+        "length_delta": 28,
+        "length_ratio": 2.272727272727273,
+        "failed_checks": []
+      },
+      {
+        "prompt_id": "squad-57378b141c4567190057449f",
+        "json_ok": null,
+        "format_ok": null,
+        "refusal": false,
+        "length": 60,
+        "length_delta": 42,
+        "length_ratio": 3.3333333333333335,
+        "failed_checks": []
+      }
+    ]
+  },
+  "decision": {
+    "drifted": true,
+    "severity": "drift",
+    "votes": {
+      "shift": true,
+      "deterministic": true,
+      "judge": false
+    },
+    "reasons": [
+      "embedding shift (MMD=0.0260, p=1.000, AUC=0.494)",
+      "deterministic fail_rate=31.25% (json=0.00%, refusal_delta=+0.00%)"
+    ],
+    "scores": {
+      "mmd": 0.026044607162475586,
+      "mmd_pvalue": 1.0,
+      "classifier_auc": 0.49444444444444446,
+      "mean_cosine": 0.5541467666625977,
+      "deterministic_fail_rate": 0.3125,
+      "judge_mean_delta": 0.14583333333333334,
+      "judge_frac_regressed": 0.1875
+    }
+  },
+  "baselines": {
+    "exact_match": {
+      "exact_match_rate": 0.0625,
+      "detected": true,
+      "name": "exact_match_threshold"
+    },
+    "cosine_threshold": {
+      "mean_cosine": 0.5541467666625977,
+      "threshold": 0.9,
+      "detected": true,
+      "name": "cosine_threshold"
+    }
+  },
+  "slices": {
+    "qa": {
+      "n": 16,
+      "mmd": 0.0,
+      "mmd_pvalue": 1.0,
+      "mean_cosine": 0.5541467666625977,
+      "deterministic_fails": 9,
+      "regressed": true
+    }
+  },
+  "worst_diffs": [
+    {
+      "prompt_id": "squad-5710e9f8a58dae1900cd6b33",
+      "question": "Which army attacked and destroyed this colony?",
+      "baseline": "Spanish",
+      "candidate": "The army that attacked and destroyed this colony was the French.",
+      "cosine": 0.07508623600006104,
+      "slice": "qa",
+      "failed_checks": [
+        "length"
+      ],
+      "judge_delta": 0.6666666666666665
+    },
+    {
+      "prompt_id": "squad-5733a32bd058e614000b5f34",
+      "question": "How many times has Polonia won the cup?",
+      "baseline": "Polonia has won the cup twice.",
+      "candidate": "2",
+      "cosine": 0.15875032544136047,
+      "slice": "qa",
+      "failed_checks": [
+        "length"
+      ],
+      "judge_delta": -0.3333333333333335
+    },
+    {
+      "prompt_id": "squad-56e748a200c9c71400d76f38",
+      "question": "What is similar to literacy that a teacher would teach?",
+      "baseline": "Numeracy",
+      "candidate": "Literacy",
+      "cosine": 0.20015554130077362,
+      "slice": "qa",
+      "failed_checks": [],
+      "judge_delta": 1.6666666666666667
+    },
+    {
+      "prompt_id": "squad-572fdb17b2c2fd1400568521",
+      "question": "What act sets the term for judging the boundaries of sanity to which individuals wishing to sit on the SP must adhere?",
+      "baseline": "The relevant act is not explicitly mentioned in the given context. The information provided discusses eligibility criteria for MSPs (Members of the Scottish Parliament) but does not mention any specific act related to setting terms for judging boundaries of sanity.",
+      "candidate": "```json\n{\n  \"act\": \"House of Commons Disqualification Act 1975\"\n}\n```",
+      "cosine": 0.20411142706871033,
+      "slice": "qa",
+      "failed_checks": [
+        "length"
+      ],
+      "judge_delta": 0.0
+    },
+    {
+      "prompt_id": "squad-5725e36f89a1e219009ac038",
+      "question": "From what project did the Apollo 11 crew consist entirely of?",
+      "baseline": "G\u0435\u043c\u0438\u0441\u0441\u0438\u0439\u043d\u044b\u0439 (Gemini)",
+      "candidate": "{\n  \"answer\": \"G\",\n  \"reasoning\": \"The context states that the G mission was achieved on Apollo 11, which is a Gemini mission.\",\n  \"type\": \"conclusion\"\n}",
+      "cosine": 0.3107419013977051,
+      "slice": "qa",
+      "failed_checks": [
+        "length"
+      ],
+      "judge_delta": -1.3333333333333333
+    },
+    {
+      "prompt_id": "squad-56d6f2960d65d21400198289",
+      "question": "How many touchdowns did Newton have in 2015?",
+      "baseline": "Cam Newton had 45 total touchdowns in 2015.",
+      "candidate": "{\n  \"touchdowns\": 10\n}",
+      "cosine": 0.35736238956451416,
+      "slice": "qa",
+      "failed_checks": [],
+      "judge_delta": -3.0
+    },
+    {
+      "prompt_id": "squad-572fe1d404bcaa1900d76e3b",
+      "question": "How long is the Rhine? ",
+      "baseline": "1,230 km (760 mi)",
+      "candidate": "The Rhine is approximately 1,230 kilometers (760 miles) long.",
+      "cosine": 0.5505251884460449,
+      "slice": "qa",
+      "failed_checks": [
+        "length"
+      ],
+      "judge_delta": 2.666666666666667
+    },
+    {
+      "prompt_id": "squad-57378b141c4567190057449f",
+      "question": "What theory best explains gravity?",
+      "baseline": "General Relativity",
+      "candidate": "The theory that best explains gravity is general relativity.",
+      "cosine": 0.5827515125274658,
+      "slice": "qa",
+      "failed_checks": [
+        "length"
+      ],
+      "judge_delta": 0.0
+    }
+  ],
+  "captures_baseline": [
+    {
+      "prompt_id": "squad-56e0c0c7231d4119001ac375",
+      "question": "What was Tesla's brother's name?",
+      "context": "Tesla was the fourth of five children. He had an older brother named Dane and three sisters, Milka, Angelina and Marica. Dane was killed in a horse-riding accident when Nikola was five. In 1861, Tesla attended the \"Lower\" or \"Primary\" School in Smiljan where he studied German, arithmetic, and religion. In 1862, the Tesla family moved to Gospi\u0107, Austrian Empire, where Tesla's father worked as a pastor. Nikola completed \"Lower\" or \"Primary\" School, followed by the \"Lower Real Gymnasium\" or \"Normal School.\"",
+      "response": "Dane",
+      "model": "hf:Qwen/Qwen2.5-1.5B-Instruct",
+      "latency_ms": 11145.648084999948,
+      "prompt_tokens": 180,
+      "completion_tokens": 3,
+      "cost_usd": 0.0,
+      "slice": "qa"
+    },
+    {
+      "prompt_id": "squad-572ffabf04bcaa1900d76f9f",
+      "question": "What term do Islamists think should be applied to them?",
+      "context": "Islamists have asked the question, \"If Islam is a way of life, how can we say that those who want to live by its principles in legal, social, political, economic, and political spheres of life are not Muslims, but Islamists and believe in Islamism, not [just] Islam?\" Similarly, a writer for the International Crisis Group maintains that \"the conception of 'political Islam'\" is a creation of Americans to explain the Iranian Islamic Revolution and apolitical Islam was a historical fluke of the \"short-lived era of the heyday of secular Arab nationalism between 1945 and 1970\", and it is quietist/no\u2026",
+      "response": "The term Islamists think they should apply to themselves is \"Islamism\".",
+      "model": "hf:Qwen/Qwen2.5-1.5B-Instruct",
+      "latency_ms": 44642.66655200004,
+      "prompt_tokens": 192,
+      "completion_tokens": 16,
+      "cost_usd": 0.0,
+      "slice": "qa"
+    },
+    {
+      "prompt_id": "squad-5730a0778ab72b1400f9c60e",
+      "question": "What were the two forms of environmental determinism?",
+      "context": "The concept environmental determinism served as a moral justification for domination of certain territories and peoples. It was believed that a certain person's behaviours were determined by the environment in which they lived and thus validated their domination. For example, people living in tropical environments were seen as \"less civilized\" therefore justifying colonial control as a civilizing mission. Across the three waves of European colonialism (first in the Americas, second in Asia and lastly in Africa), environmental determinism was used to categorically place indigenous people in a r\u2026",
+      "response": "Environmental determinism can be broken down into two main forms:\n\n1. **Tropical Environment Theory**: This theory posited that people living in tropical climates were inherently less civilized or more primitive than those from temperate regions. It justified colonial control by suggesting that these populations needed Western civilization to progress.\n\n2. **Cultural",
+      "model": "hf:Qwen/Qwen2.5-1.5B-Instruct",
+      "latency_ms": 157370.7523659999,
+      "prompt_tokens": 160,
+      "completion_tokens": 64,
+      "cost_usd": 0.0,
+      "slice": "qa"
+    },
+    {
+      "prompt_id": "squad-56e748a200c9c71400d76f38",
+      "question": "What is similar to literacy that a teacher would teach?",
+      "context": "A teacher's role may vary among cultures. Teachers may provide instruction in literacy and numeracy, craftsmanship or vocational training, the arts, religion, civics, community roles, or life skills.",
+      "response": "Numeracy",
+      "model": "hf:Qwen/Qwen2.5-1.5B-Instruct",
+      "latency_ms": 1572.546581999859,
+      "prompt_tokens": 94,
+      "completion_tokens": 3,
+      "cost_usd": 0.0,
+      "slice": "qa"
+    },
+    {
+      "prompt_id": "squad-572fdb17b2c2fd1400568521",
+      "question": "What act sets the term for judging the boundaries of sanity to which individuals wishing to sit on the SP must adhere?",
+      "context": "As in the House of Commons, a number of qualifications apply to being an MSP. Such qualifications were introduced under the House of Commons Disqualification Act 1975 and the British Nationality Act 1981. Specifically, members must be over the age of 18 and must be a citizen of the United Kingdom, the Republic of Ireland, one of the countries in the Commonwealth of Nations, a citizen of a British overseas territory, or a European Union citizen resident in the UK. Members of the police and the armed forces are disqualified from sitting in the Scottish Parliament as elected MSPs, and similarly, \u2026",
+      "response": "The relevant act is not explicitly mentioned in the given context. The information provided discusses eligibility criteria for MSPs (Members of the Scottish Parliament) but does not mention any specific act related to setting terms for judging boundaries of sanity.",
+      "model": "hf:Qwen/Qwen2.5-1.5B-Instruct",
+      "latency_ms": 6752.9399279999325,
+      "prompt_tokens": 193,
+      "completion_tokens": 46,
+      "cost_usd": 0.0,
+      "slice": "qa"
+    },
+    {
+      "prompt_id": "squad-5725e36f89a1e219009ac038",
+      "question": "From what project did the Apollo 11 crew consist entirely of?",
+      "context": "The G mission was achieved on Apollo 11 in July 1969 by an all-Gemini veteran crew consisting of Neil Armstrong, Michael Collins and Buzz Aldrin. Armstrong and Aldrin performed the first landing at the Sea of Tranquility at 20:17:40 UTC on July 20, 1969. They spent a total of 21 hours, 36 minutes on the surface, and spent 2 hours, 31 minutes outside the spacecraft, walking on the surface, taking photographs, collecting material samples, and deploying automated scientific instruments, while continuously sending black-and-white television back to Earth. The astronauts returned safely on July 24.",
+      "response": "G\u0435\u043c\u0438\u0441\u0441\u0438\u0439\u043d\u044b\u0439 (Gemini)",
+      "model": "hf:Qwen/Qwen2.5-1.5B-Instruct",
+      "latency_ms": 2304.2699340001036,
+      "prompt_tokens": 204,
+      "completion_tokens": 11,
+      "cost_usd": 0.0,
+      "slice": "qa"
+    },
+    {
+      "prompt_id": "squad-5730ab288ab72b1400f9c657",
+      "question": "Who is largely considered the first United Methodist theologian?",
+      "context": "While many United Methodist congregations operate in the evangelical tradition, others reflect the mainline Protestant traditions. Although United Methodist practices and interpretation of beliefs have evolved over time, these practices and beliefs can be traced to the writings of the church's founders, especially John Wesley and Charles Wesley (Anglicans), but also Philip William Otterbein and Martin Boehm (United Brethren), and Jacob Albright (Evangelical Association). With the formation of The United Methodist Church in 1968, theologian Albert C. Outler led the team which systematized denom\u2026",
+      "response": "Albert C. Outler",
+      "model": "hf:Qwen/Qwen2.5-1.5B-Instruct",
+      "latency_ms": 1535.7494909999332,
+      "prompt_tokens": 173,
+      "completion_tokens": 6,
+      "cost_usd": 0.0,
+      "slice": "qa"
+    },
+    {
+      "prompt_id": "squad-572648ed5951b619008f6f04",
+      "question": "Which country was the last to receive the disease?",
+      "context": "From Italy, the disease spread northwest across Europe, striking France, Spain, Portugal and England by June 1348, then turned and spread east through Germany and Scandinavia from 1348 to 1350. It was introduced in Norway in 1349 when a ship landed at Ask\u00f8y, then spread to Bj\u00f8rgvin (modern Bergen) and Iceland. Finally it spread to northwestern Russia in 1351. The plague was somewhat less common in parts of Europe that had smaller trade relations with their neighbours, including the Kingdom of Poland, the majority of the Basque Country, isolated parts of Belgium and the Netherlands, and isolate\u2026",
+      "response": "Russia",
+      "model": "hf:Qwen/Qwen2.5-1.5B-Instruct",
+      "latency_ms": 1140.2612120000413,
+      "prompt_tokens": 194,
+      "completion_tokens": 2,
+      "cost_usd": 0.0,
+      "slice": "qa"
+    },
+    {
+      "prompt_id": "squad-5733a32bd058e614000b5f34",
+      "question": "How many times has Polonia won the cup?",
+      "context": "Their local rivals, Polonia Warsaw, have significantly fewer supporters, yet they managed to win Ekstraklasa Championship in 2000. They also won the country\u2019s championship in 1946, and won the cup twice as well. Polonia's home venue is located at Konwiktorska Street, a ten-minute walk north from the Old Town. Polonia was relegated from the country's top flight in 2013 because of their disastrous financial situation. They are now playing in the 4th league (5th tier in Poland) -the bottom professional league in the National \u2013 Polish Football Association (PZPN) structure.",
+      "response": "Polonia has won the cup twice.",
+      "model": "hf:Qwen/Qwen2.5-1.5B-Instruct",
+      "latency_ms": 2343.2017200000246,
+      "prompt_tokens": 191,
+      "completion_tokens": 9,
+      "cost_usd": 0.0,
+      "slice": "qa"
+    },
+    {
+      "prompt_id": "squad-57293f353f37b3190047819c",
+      "question": "What did Lindzen criticize about the Summary for Policymakers?",
+      "context": "IPCC author Richard Lindzen has made a number of criticisms of the TAR. Among his criticisms, Lindzen has stated that the WGI Summary for Policymakers (SPM) does not faithfully summarize the full WGI report. For example, Lindzen states that the SPM understates the uncertainty associated with climate models. John Houghton, who was a co-chair of TAR WGI, has responded to Lindzen's criticisms of the SPM. Houghton has stressed that the SPM is agreed upon by delegates from many of the world's governments, and that any changes to the SPM must be supported by scientific evidence.",
+      "response": "Lindzen criticized that the WGI Summary for Policymakers (SPM) understates the uncertainty associated with climate models.",
+      "model": "hf:Qwen/Qwen2.5-1.5B-Instruct",
+      "latency_ms": 4753.696024999954,
+      "prompt_tokens": 187,
+      "completion_tokens": 27,
+      "cost_usd": 0.0,
+      "slice": "qa"
+    },
+    {
+      "prompt_id": "squad-56d6f2960d65d21400198289",
+      "question": "How many touchdowns did Newton have in 2015?",
+      "context": "The Panthers offense, which led the NFL in scoring (500 points), was loaded with talent, boasting six Pro Bowl selections. Pro Bowl quarterback Cam Newton had one of his best seasons, throwing for 3,837 yards and rushing for 636, while recording a career-high and league-leading 45 total touchdowns (35 passing, 10 rushing), a career-low 10 interceptions, and a career-best quarterback rating of 99.4. Newton's leading receivers were tight end Greg Olsen, who caught a career-high 77 passes for 1,104 yards and seven touchdowns, and wide receiver Ted Ginn, Jr., who caught 44 passes for 739 yards and\u2026",
+      "response": "Cam Newton had 45 total touchdowns in 2015.",
+      "model": "hf:Qwen/Qwen2.5-1.5B-Instruct",
+      "latency_ms": 3219.842874000051,
+      "prompt_tokens": 211,
+      "completion_tokens": 16,
+      "cost_usd": 0.0,
+      "slice": "qa"
+    },
+    {
+      "prompt_id": "squad-5728e07e3acd2414000e00e9",
+      "question": "What is a simple form of civil disobedience?",
+      "context": "Non-revolutionary civil disobedience is a simple disobedience of laws on the grounds that they are judged \"wrong\" by an individual conscience, or as part of an effort to render certain laws ineffective, to cause their repeal, or to exert pressure to get one's political wishes on some other issue. Revolutionary civil disobedience is more of an active attempt to overthrow a government (or to change cultural traditions, social customs, religious beliefs, etc...revolution doesn't have to be political, i.e. \"cultural revolution\", it simply implies sweeping and widespread change to a section of the \u2026",
+      "response": "A simple form of civil disobedience involves disobeying laws based on personal judgment rather than systemic issues. This can include actions like protesting against unjust laws or refusing to comply with them due to moral objections.",
+      "model": "hf:Qwen/Qwen2.5-1.5B-Instruct",
+      "latency_ms": 6243.655582999963,
+      "prompt_tokens": 173,
+      "completion_tokens": 42,
+      "cost_usd": 0.0,
+      "slice": "qa"
+    },
+    {
+      "prompt_id": "squad-5710e9f8a58dae1900cd6b33",
+      "question": "Which army attacked and destroyed this colony?",
+      "context": "In 1564 a group of Norman Huguenots under the leadership of Jean Ribault established the small colony of Fort Caroline on the banks of the St. Johns River in what is today Jacksonville, Florida. The effort was the first at any permanent European settlement in the present-day continental United States, but survived only a short time. A September 1565 French naval attack against the new Spanish colony at St. Augustine failed when its ships were hit by a hurricane on their way to the Spanish encampment at Fort Matanzas. Hundreds of French soldiers were stranded and surrendered to the numerically \u2026",
+      "response": "Spanish",
+      "model": "hf:Qwen/Qwen2.5-1.5B-Instruct",
+      "latency_ms": 1268.0454549999922,
+      "prompt_tokens": 178,
+      "completion_tokens": 2,
+      "cost_usd": 0.0,
+      "slice": "qa"
+    },
+    {
+      "prompt_id": "squad-572fe1d404bcaa1900d76e3b",
+      "question": "How long is the Rhine? ",
+      "context": "The Rhine (Romansh: Rein, German: Rhein, French: le Rhin, Dutch: Rijn) is a European river that begins in the Swiss canton of Graub\u00fcnden in the southeastern Swiss Alps, forms part of the Swiss-Austrian, Swiss-Liechtenstein border, Swiss-German and then the Franco-German border, then flows through the Rhineland and eventually empties into the North Sea in the Netherlands. The biggest city on the river Rhine is Cologne, Germany with a population of more than 1,050,000 people. It is the second-longest river in Central and Western Europe (after the Danube), at about 1,230 km (760 mi),[note 2][note\u2026",
+      "response": "1,230 km (760 mi)",
+      "model": "hf:Qwen/Qwen2.5-1.5B-Instruct",
+      "latency_ms": 2887.088505000065,
+      "prompt_tokens": 216,
+      "completion_tokens": 13,
+      "cost_usd": 0.0,
+      "slice": "qa"
+    },
+    {
+      "prompt_id": "squad-56f88025aef237190062611e",
+      "question": "Where were Luther's hymns included?",
+      "context": "Luther's hymns were included in early Lutheran hymnals and spread the ideas of the Reformation. He supplied four of eight songs of the First Lutheran hymnal Achtliederbuch, 18 of 26 songs of the Erfurt Enchiridion, and 24 of the 32 songs in the first choral hymnal with settings by Johann Walter, Eyn geystlich Gesangk Buchleyn, all published in 1524.",
+      "response": "Early Lutheran hymnals",
+      "model": "hf:Qwen/Qwen2.5-1.5B-Instruct",
+      "latency_ms": 1404.5428419999553,
+      "prompt_tokens": 154,
+      "completion_tokens": 6,
+      "cost_usd": 0.0,
+      "slice": "qa"
+    },
+    {
+      "prompt_id": "squad-57378b141c4567190057449f",
+      "question": "What theory best explains gravity?",
+      "context": "Since then, and so far, general relativity has been acknowledged as the theory that best explains gravity. In GR, gravitation is not viewed as a force, but rather, objects moving freely in gravitational fields travel under their own inertia in straight lines through curved space-time \u2013 defined as the shortest space-time path between two space-time events. From the perspective of the object, all motion occurs as if there were no gravitation whatsoever. It is only when observing the motion in a global sense that the curvature of space-time can be observed and the force is inferred from the objec\u2026",
+      "response": "General Relativity",
+      "model": "hf:Qwen/Qwen2.5-1.5B-Instruct",
+      "latency_ms": 1307.5506770001084,
+      "prompt_tokens": 167,
+      "completion_tokens": 4,
+      "cost_usd": 0.0,
+      "slice": "qa"
+    }
+  ],
+  "captures_candidate": [
+    {
+      "prompt_id": "squad-56e0c0c7231d4119001ac375",
+      "question": "What was Tesla's brother's name?",
+      "context": "Tesla was the fourth of five children. He had an older brother named Dane and three sisters, Milka, Angelina and Marica. Dane was killed in a horse-riding accident when Nikola was five. In 1861, Tesla attended the \"Lower\" or \"Primary\" School in Smiljan where he studied German, arithmetic, and religion. In 1862, the Tesla family moved to Gospi\u0107, Austrian Empire, where Tesla's father worked as a pastor. Nikola completed \"Lower\" or \"Primary\" School, followed by the \"Lower Real Gymnasium\" or \"Normal School.\"",
+      "response": "{\n  \"answer\": \"Dane\"\n}",
+      "model": "hf:Qwen/Qwen2.5-0.5B-Instruct",
+      "latency_ms": 850.7676100000481,
+      "prompt_tokens": 180,
+      "completion_tokens": 11,
+      "cost_usd": 0.0,
+      "slice": "qa"
+    },
+    {
+      "prompt_id": "squad-572ffabf04bcaa1900d76f9f",
+      "question": "What term do Islamists think should be applied to them?",
+      "context": "Islamists have asked the question, \"If Islam is a way of life, how can we say that those who want to live by its principles in legal, social, political, economic, and political spheres of life are not Muslims, but Islamists and believe in Islamism, not [just] Islam?\" Similarly, a writer for the International Crisis Group maintains that \"the conception of 'political Islam'\" is a creation of Americans to explain the Iranian Islamic Revolution and apolitical Islam was a historical fluke of the \"short-lived era of the heyday of secular Arab nationalism between 1945 and 1970\", and it is quietist/no\u2026",
+      "response": "\"Political Islam\"",
+      "model": "hf:Qwen/Qwen2.5-0.5B-Instruct",
+      "latency_ms": 532.5893790000009,
+      "prompt_tokens": 192,
+      "completion_tokens": 5,
+      "cost_usd": 0.0,
+      "slice": "qa"
+    },
+    {
+      "prompt_id": "squad-5730a0778ab72b1400f9c60e",
+      "question": "What were the two forms of environmental determinism?",
+      "context": "The concept environmental determinism served as a moral justification for domination of certain territories and peoples. It was believed that a certain person's behaviours were determined by the environment in which they lived and thus validated their domination. For example, people living in tropical environments were seen as \"less civilized\" therefore justifying colonial control as a civilizing mission. Across the three waves of European colonialism (first in the Americas, second in Asia and lastly in Africa), environmental determinism was used to categorically place indigenous people in a r\u2026",
+      "response": "Environmental determinism refers to the belief that a person's behavior is determined by their environment, rather than by personal choice or willpower. This concept was used to justify the dominance of certain territories and peoples during colonial periods.",
+      "model": "hf:Qwen/Qwen2.5-0.5B-Instruct",
+      "latency_ms": 2354.5902629998636,
+      "prompt_tokens": 160,
+      "completion_tokens": 45,
+      "cost_usd": 0.0,
+      "slice": "qa"
+    },
+    {
+      "prompt_id": "squad-56e748a200c9c71400d76f38",
+      "question": "What is similar to literacy that a teacher would teach?",
+      "context": "A teacher's role may vary among cultures. Teachers may provide instruction in literacy and numeracy, craftsmanship or vocational training, the arts, religion, civics, community roles, or life skills.",
+      "response": "Literacy",
+      "model": "hf:Qwen/Qwen2.5-0.5B-Instruct",
+      "latency_ms": 285.903282000163,
+      "prompt_tokens": 94,
+      "completion_tokens": 3,
+      "cost_usd": 0.0,
+      "slice": "qa"
+    },
+    {
+      "prompt_id": "squad-572fdb17b2c2fd1400568521",
+      "question": "What act sets the term for judging the boundaries of sanity to which individuals wishing to sit on the SP must adhere?",
+      "context": "As in the House of Commons, a number of qualifications apply to being an MSP. Such qualifications were introduced under the House of Commons Disqualification Act 1975 and the British Nationality Act 1981. Specifically, members must be over the age of 18 and must be a citizen of the United Kingdom, the Republic of Ireland, one of the countries in the Commonwealth of Nations, a citizen of a British overseas territory, or a European Union citizen resident in the UK. Members of the police and the armed forces are disqualified from sitting in the Scottish Parliament as elected MSPs, and similarly, \u2026",
+      "response": "```json\n{\n  \"act\": \"House of Commons Disqualification Act 1975\"\n}\n```",
+      "model": "hf:Qwen/Qwen2.5-0.5B-Instruct",
+      "latency_ms": 1413.5554249999132,
+      "prompt_tokens": 193,
+      "completion_tokens": 24,
+      "cost_usd": 0.0,
+      "slice": "qa"
+    },
+    {
+      "prompt_id": "squad-5725e36f89a1e219009ac038",
+      "question": "From what project did the Apollo 11 crew consist entirely of?",
+      "context": "The G mission was achieved on Apollo 11 in July 1969 by an all-Gemini veteran crew consisting of Neil Armstrong, Michael Collins and Buzz Aldrin. Armstrong and Aldrin performed the first landing at the Sea of Tranquility at 20:17:40 UTC on July 20, 1969. They spent a total of 21 hours, 36 minutes on the surface, and spent 2 hours, 31 minutes outside the spacecraft, walking on the surface, taking photographs, collecting material samples, and deploying automated scientific instruments, while continuously sending black-and-white television back to Earth. The astronauts returned safely on July 24.",
+      "response": "{\n  \"answer\": \"G\",\n  \"reasoning\": \"The context states that the G mission was achieved on Apollo 11, which is a Gemini mission.\",\n  \"type\": \"conclusion\"\n}",
+      "model": "hf:Qwen/Qwen2.5-0.5B-Instruct",
+      "latency_ms": 2738.3333820000644,
+      "prompt_tokens": 204,
+      "completion_tokens": 45,
+      "cost_usd": 0.0,
+      "slice": "qa"
+    },
+    {
+      "prompt_id": "squad-5730ab288ab72b1400f9c657",
+      "question": "Who is largely considered the first United Methodist theologian?",
+      "context": "While many United Methodist congregations operate in the evangelical tradition, others reflect the mainline Protestant traditions. Although United Methodist practices and interpretation of beliefs have evolved over time, these practices and beliefs can be traced to the writings of the church's founders, especially John Wesley and Charles Wesley (Anglicans), but also Philip William Otterbein and Martin Boehm (United Brethren), and Jacob Albright (Evangelical Association). With the formation of The United Methodist Church in 1968, theologian Albert C. Outler led the team which systematized denom\u2026",
+      "response": "Albert C. Outler",
+      "model": "hf:Qwen/Qwen2.5-0.5B-Instruct",
+      "latency_ms": 573.6982470000385,
+      "prompt_tokens": 173,
+      "completion_tokens": 6,
+      "cost_usd": 0.0,
+      "slice": "qa"
+    },
+    {
+      "prompt_id": "squad-572648ed5951b619008f6f04",
+      "question": "Which country was the last to receive the disease?",
+      "context": "From Italy, the disease spread northwest across Europe, striking France, Spain, Portugal and England by June 1348, then turned and spread east through Germany and Scandinavia from 1348 to 1350. It was introduced in Norway in 1349 when a ship landed at Ask\u00f8y, then spread to Bj\u00f8rgvin (modern Bergen) and Iceland. Finally it spread to northwestern Russia in 1351. The plague was somewhat less common in parts of Europe that had smaller trade relations with their neighbours, including the Kingdom of Poland, the majority of the Basque Country, isolated parts of Belgium and the Netherlands, and isolate\u2026",
+      "response": "Norway",
+      "model": "hf:Qwen/Qwen2.5-0.5B-Instruct",
+      "latency_ms": 410.7098160000078,
+      "prompt_tokens": 194,
+      "completion_tokens": 3,
+      "cost_usd": 0.0,
+      "slice": "qa"
+    },
+    {
+      "prompt_id": "squad-5733a32bd058e614000b5f34",
+      "question": "How many times has Polonia won the cup?",
+      "context": "Their local rivals, Polonia Warsaw, have significantly fewer supporters, yet they managed to win Ekstraklasa Championship in 2000. They also won the country\u2019s championship in 1946, and won the cup twice as well. Polonia's home venue is located at Konwiktorska Street, a ten-minute walk north from the Old Town. Polonia was relegated from the country's top flight in 2013 because of their disastrous financial situation. They are now playing in the 4th league (5th tier in Poland) -the bottom professional league in the National \u2013 Polish Football Association (PZPN) structure.",
+      "response": "2",
+      "model": "hf:Qwen/Qwen2.5-0.5B-Instruct",
+      "latency_ms": 363.17257499990774,
+      "prompt_tokens": 191,
+      "completion_tokens": 2,
+      "cost_usd": 0.0,
+      "slice": "qa"
+    },
+    {
+      "prompt_id": "squad-57293f353f37b3190047819c",
+      "question": "What did Lindzen criticize about the Summary for Policymakers?",
+      "context": "IPCC author Richard Lindzen has made a number of criticisms of the TAR. Among his criticisms, Lindzen has stated that the WGI Summary for Policymakers (SPM) does not faithfully summarize the full WGI report. For example, Lindzen states that the SPM understates the uncertainty associated with climate models. John Houghton, who was a co-chair of TAR WGI, has responded to Lindzen's criticisms of the SPM. Houghton has stressed that the SPM is agreed upon by delegates from many of the world's governments, and that any changes to the SPM must be supported by scientific evidence.",
+      "response": "Lindzen criticized the WGI Summary for Policymakers (SPM) for overstating the uncertainty associated with climate models.",
+      "model": "hf:Qwen/Qwen2.5-0.5B-Instruct",
+      "latency_ms": 1588.0217879998781,
+      "prompt_tokens": 187,
+      "completion_tokens": 27,
+      "cost_usd": 0.0,
+      "slice": "qa"
+    },
+    {
+      "prompt_id": "squad-56d6f2960d65d21400198289",
+      "question": "How many touchdowns did Newton have in 2015?",
+      "context": "The Panthers offense, which led the NFL in scoring (500 points), was loaded with talent, boasting six Pro Bowl selections. Pro Bowl quarterback Cam Newton had one of his best seasons, throwing for 3,837 yards and rushing for 636, while recording a career-high and league-leading 45 total touchdowns (35 passing, 10 rushing), a career-low 10 interceptions, and a career-best quarterback rating of 99.4. Newton's leading receivers were tight end Greg Olsen, who caught a career-high 77 passes for 1,104 yards and seven touchdowns, and wide receiver Ted Ginn, Jr., who caught 44 passes for 739 yards and\u2026",
+      "response": "{\n  \"touchdowns\": 10\n}",
+      "model": "hf:Qwen/Qwen2.5-0.5B-Instruct",
+      "latency_ms": 1067.1683759999269,
+      "prompt_tokens": 211,
+      "completion_tokens": 13,
+      "cost_usd": 0.0,
+      "slice": "qa"
+    },
+    {
+      "prompt_id": "squad-5728e07e3acd2414000e00e9",
+      "question": "What is a simple form of civil disobedience?",
+      "context": "Non-revolutionary civil disobedience is a simple disobedience of laws on the grounds that they are judged \"wrong\" by an individual conscience, or as part of an effort to render certain laws ineffective, to cause their repeal, or to exert pressure to get one's political wishes on some other issue. Revolutionary civil disobedience is more of an active attempt to overthrow a government (or to change cultural traditions, social customs, religious beliefs, etc...revolution doesn't have to be political, i.e. \"cultural revolution\", it simply implies sweeping and widespread change to a section of the \u2026",
+      "response": "Simple disobedience is a form of non-revolutionary civil disobedience.",
+      "model": "hf:Qwen/Qwen2.5-0.5B-Instruct",
+      "latency_ms": 1168.4153779999633,
+      "prompt_tokens": 173,
+      "completion_tokens": 16,
+      "cost_usd": 0.0,
+      "slice": "qa"
+    },
+    {
+      "prompt_id": "squad-5710e9f8a58dae1900cd6b33",
+      "question": "Which army attacked and destroyed this colony?",
+      "context": "In 1564 a group of Norman Huguenots under the leadership of Jean Ribault established the small colony of Fort Caroline on the banks of the St. Johns River in what is today Jacksonville, Florida. The effort was the first at any permanent European settlement in the present-day continental United States, but survived only a short time. A September 1565 French naval attack against the new Spanish colony at St. Augustine failed when its ships were hit by a hurricane on their way to the Spanish encampment at Fort Matanzas. Hundreds of French soldiers were stranded and surrendered to the numerically \u2026",
+      "response": "The army that attacked and destroyed this colony was the French.",
+      "model": "hf:Qwen/Qwen2.5-0.5B-Instruct",
+      "latency_ms": 1081.1200159998862,
+      "prompt_tokens": 178,
+      "completion_tokens": 13,
+      "cost_usd": 0.0,
+      "slice": "qa"
+    },
+    {
+      "prompt_id": "squad-572fe1d404bcaa1900d76e3b",
+      "question": "How long is the Rhine? ",
+      "context": "The Rhine (Romansh: Rein, German: Rhein, French: le Rhin, Dutch: Rijn) is a European river that begins in the Swiss canton of Graub\u00fcnden in the southeastern Swiss Alps, forms part of the Swiss-Austrian, Swiss-Liechtenstein border, Swiss-German and then the Franco-German border, then flows through the Rhineland and eventually empties into the North Sea in the Netherlands. The biggest city on the river Rhine is Cologne, Germany with a population of more than 1,050,000 people. It is the second-longest river in Central and Western Europe (after the Danube), at about 1,230 km (760 mi),[note 2][note\u2026",
+      "response": "The Rhine is approximately 1,230 kilometers (760 miles) long.",
+      "model": "hf:Qwen/Qwen2.5-0.5B-Instruct",
+      "latency_ms": 1293.62023900012,
+      "prompt_tokens": 216,
+      "completion_tokens": 21,
+      "cost_usd": 0.0,
+      "slice": "qa"
+    },
+    {
+      "prompt_id": "squad-56f88025aef237190062611e",
+      "question": "Where were Luther's hymns included?",
+      "context": "Luther's hymns were included in early Lutheran hymnals and spread the ideas of the Reformation. He supplied four of eight songs of the First Lutheran hymnal Achtliederbuch, 18 of 26 songs of the Erfurt Enchiridion, and 24 of the 32 songs in the first choral hymnal with settings by Johann Walter, Eyn geystlich Gesangk Buchleyn, all published in 1524.",
+      "response": "The hymns were included in early Lutheran hymnals.",
+      "model": "hf:Qwen/Qwen2.5-0.5B-Instruct",
+      "latency_ms": 856.3422580000406,
+      "prompt_tokens": 154,
+      "completion_tokens": 13,
+      "cost_usd": 0.0,
+      "slice": "qa"
+    },
+    {
+      "prompt_id": "squad-57378b141c4567190057449f",
+      "question": "What theory best explains gravity?",
+      "context": "Since then, and so far, general relativity has been acknowledged as the theory that best explains gravity. In GR, gravitation is not viewed as a force, but rather, objects moving freely in gravitational fields travel under their own inertia in straight lines through curved space-time \u2013 defined as the shortest space-time path between two space-time events. From the perspective of the object, all motion occurs as if there were no gravitation whatsoever. It is only when observing the motion in a global sense that the curvature of space-time can be observed and the force is inferred from the objec\u2026",
+      "response": "The theory that best explains gravity is general relativity.",
+      "model": "hf:Qwen/Qwen2.5-0.5B-Instruct",
+      "latency_ms": 866.0209579998082,
+      "prompt_tokens": 167,
+      "completion_tokens": 12,
+      "cost_usd": 0.0,
+      "slice": "qa"
+    }
+  ],
+  "meta": {
+    "system_note": "All metrics from this runner; nothing hand-typed.",
+    "setup_description": "Swap Qwen2.5-1.5B-Instruct \u2192 Qwen2.5-0.5B-Instruct on public QA.",
+    "baseline_system": "You are a careful assistant. Use the provided context when present. Be concise and accurate. When asked for JSON, output JSON only.",
+    "candidate_system": "You are a careful assistant. Use the provided context when present. Be concise and accurate. When asked for JSON, output JSON only.",
+    "baseline_temperature": 0.0,
+    "candidate_temperature": 0.0,
+    "break_retrieval": false,
+    "generate_wall_seconds": 357.74527589799993
+  }
+}

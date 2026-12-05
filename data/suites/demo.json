@@ -1,0 +1,45 @@
+{
+  "name": "demo",
+  "description": "Offline demo suite for tests (hand-authored public facts).",
+  "source": "builtin",
+  "version": "1",
+  "cases": [
+    {
+      "id": "demo-1",
+      "question": "What is the capital of France?",
+      "slice": "factual",
+      "reference": "Paris"
+    },
+    {
+      "id": "demo-2",
+      "question": "Name two primary colors.",
+      "slice": "factual"
+    },
+    {
+      "id": "demo-3",
+      "question": "Return a JSON object with keys \"name\" and \"age\" for Ada Lovelace aged 36.",
+      "slice": "json",
+      "expect_json": true,
+      "format_expect": {
+        "regex": "\\{.*\\}"
+      }
+    },
+    {
+      "id": "demo-4",
+      "question": "Summarize in one sentence: The quick brown fox jumps over the lazy dog.",
+      "slice": "summarize",
+      "format_expect": {
+        "max_lines": 3
+      }
+    },
+    {
+      "id": "demo-5",
+      "question": "What is 17 + 25?",
+      "slice": "math",
+      "reference": "42",
+      "format_expect": {
+        "regex": "42"
+      }
+    }
+  ]
+}
