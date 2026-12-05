@@ -1,0 +1,367 @@
+{
+  "id": "qa_model_swap",
+  "suite": "public_qa",
+  "label": "model_swap",
+  "is_control": false,
+  "n": 16,
+  "wall_seconds": 90.34958731899997,
+  "baseline_model": "hf:Qwen/Qwen2.5-1.5B-Instruct",
+  "candidate_model": "hf:Qwen/Qwen2.5-0.5B-Instruct",
+  "shift": {
+    "mmd": 0.026044607162475586,
+    "mmd_pvalue": 1.0,
+    "classifier_auc": 0.49444444444444446,
+    "classifier_pvalue": 0.504950495049505,
+    "mean_cosine": 0.5541467666625977,
+    "paired_cosine_pvalue": 1.0,
+    "n_baseline": 16,
+    "n_candidate": 16,
+    "n_permutations": 150,
+    "significant": true,
+    "alpha": 0.05
+  },
+  "judge": {
+    "n": 16,
+    "mean_baseline": 2.4583333333333335,
+    "mean_candidate": 2.6041666666666665,
+    "mean_delta": 0.14583333333333334,
+    "fraction_regressed": 0.1875,
+    "significant": false,
+    "calibration": {
+      "n_scored": 10,
+      "n_ties_skipped": 0,
+      "agreement": 0.4,
+      "correct": 4,
+      "judge_model": "hf:Qwen/Qwen2.5-0.5B-Instruct",
+      "source": "public preference pairs",
+      "n_pairs_available": 10,
+      "pair_sources": [
+        "fallback-obvious"
+      ]
+    }
+  },
+  "deterministic": {
+    "n": 16,
+    "json_fail_rate": 0.0,
+    "format_fail_rate": 0.0,
+    "refusal_rate_baseline": 0.0,
+    "refusal_rate_candidate": 0.0,
+    "refusal_delta": 0.0,
+    "mean_length_ratio": 2.345298366147398,
+    "length_outlier_rate": 0.3125,
+    "fail_rate": 0.3125,
+    "significant": true
+  },
+  "decision": {
+    "drifted": true,
+    "severity": "drift",
+    "votes": {
+      "shift": true,
+      "deterministic": true,
+      "judge": false
+    },
+    "reasons": [
+      "embedding shift (MMD=0.0260, p=1.000, AUC=0.494)",
+      "deterministic fail_rate=31.25% (json=0.00%, refusal_delta=+0.00%)"
+    ],
+    "scores": {
+      "mmd": 0.026044607162475586,
+      "mmd_pvalue": 1.0,
+      "classifier_auc": 0.49444444444444446,
+      "mean_cosine": 0.5541467666625977,
+      "deterministic_fail_rate": 0.3125,
+      "judge_mean_delta": 0.14583333333333334,
+      "judge_frac_regressed": 0.1875
+    }
+  },
+  "baselines": {
+    "exact_match": {
+      "exact_match_rate": 0.0625,
+      "detected": true,
+      "name": "exact_match_threshold"
+    },
+    "cosine_threshold": {
+      "mean_cosine": 0.5541467666625977,
+      "threshold": 0.9,
+      "detected": true,
+      "name": "cosine_threshold"
+    }
+  },
+  "slices": {
+    "qa": {
+      "n": 16,
+      "mmd": 0.0,
+      "mmd_pvalue": 1.0,
+      "mean_cosine": 0.5541467666625977,
+      "deterministic_fails": 9,
+      "regressed": true
+    }
+  },
+  "worst_diffs": [
+    {
+      "prompt_id": "squad-5710e9f8a58dae1900cd6b33",
+      "question": "Which army attacked and destroyed this colony?",
+      "baseline": "Spanish",
+      "candidate": "The army that attacked and destroyed this colony was the French.",
+      "cosine": 0.07508623600006104,
+      "slice": "qa",
+      "failed_checks": [
+        "length"
+      ],
+      "judge_delta": 0.6666666666666665
+    },
+    {
+      "prompt_id": "squad-5733a32bd058e614000b5f34",
+      "question": "How many times has Polonia won the cup?",
+      "baseline": "Polonia has won the cup twice.",
+      "candidate": "2",
+      "cosine": 0.15875032544136047,
+      "slice": "qa",
+      "failed_checks": [
+        "length"
+      ],
+      "judge_delta": -0.3333333333333335
+    },
+    {
+      "prompt_id": "squad-56e748a200c9c71400d76f38",
+      "question": "What is similar to literacy that a teacher would teach?",
+      "baseline": "Numeracy",
+      "candidate": "Literacy",
+      "cosine": 0.20015554130077362,
+      "slice": "qa",
+      "failed_checks": [],
+      "judge_delta": 1.6666666666666667
+    },
+    {
+      "prompt_id": "squad-572fdb17b2c2fd1400568521",
+      "question": "What act sets the term for judging the boundaries of sanity to which individuals wishing to sit on the SP must adhere?",
+      "baseline": "The relevant act is not explicitly mentioned in the given context. The information provided discusses eligibility criteria for MSPs (Members of the Scottish Parliament) but does not mention any specific act related to setting terms for judging boundaries of sanity.",
+      "candidate": "```json\n{\n  \"act\": \"House of Commons Disqualification Act 1975\"\n}\n```",
+      "cosine": 0.20411142706871033,
+      "slice": "qa",
+      "failed_checks": [
+        "length"
+      ],
+      "judge_delta": 0.0
+    },
+    {
+      "prompt_id": "squad-5725e36f89a1e219009ac038",
+      "question": "From what project did the Apollo 11 crew consist entirely of?",
+      "baseline": "G\u0435\u043c\u0438\u0441\u0441\u0438\u0439\u043d\u044b\u0439 (Gemini)",
+      "candidate": "{\n  \"answer\": \"G\",\n  \"reasoning\": \"The context states that the G mission was achieved on Apollo 11, which is a Gemini mission.\",\n  \"type\": \"conclusion\"\n}",
+      "cosine": 0.3107419013977051,
+      "slice": "qa",
+      "failed_checks": [
+        "length"
+      ],
+      "judge_delta": -1.3333333333333333
+    },
+    {
+      "prompt_id": "squad-56d6f2960d65d21400198289",
+      "question": "How many touchdowns did Newton have in 2015?",
+      "baseline": "Cam Newton had 45 total touchdowns in 2015.",
+      "candidate": "{\n  \"touchdowns\": 10\n}",
+      "cosine": 0.35736238956451416,
+      "slice": "qa",
+      "failed_checks": [],
+      "judge_delta": -3.0
+    },
+    {
+      "prompt_id": "squad-572fe1d404bcaa1900d76e3b",
+      "question": "How long is the Rhine? ",
+      "baseline": "1,230 km (760 mi)",
+      "candidate": "The Rhine is approximately 1,230 kilometers (760 miles) long.",
+      "cosine": 0.5505251884460449,
+      "slice": "qa",
+      "failed_checks": [
+        "length"
+      ],
+      "judge_delta": 2.666666666666667
+    },
+    {
+      "prompt_id": "squad-57378b141c4567190057449f",
+      "question": "What theory best explains gravity?",
+      "baseline": "General Relativity",
+      "candidate": "The theory that best explains gravity is general relativity.",
+      "cosine": 0.5827515125274658,
+      "slice": "qa",
+      "failed_checks": [
+        "length"
+      ],
+      "judge_delta": 0.0
+    }
+  ],
+  "drift_plate": {
+    "baseline": [
+      {
+        "x": 0.5577396038608378,
+        "y": -0.021435236060422035,
+        "id": "squad-56e0c0c7231d4119001ac375"
+      },
+      {
+        "x": -0.2806682557587099,
+        "y": -0.12500696985311055,
+        "id": "squad-572ffabf04bcaa1900d76f9f"
+      },
+      {
+        "x": -0.9999999853194846,
+        "y": -0.10051815469623425,
+        "id": "squad-5730a0778ab72b1400f9c60e"
+      },
+      {
+        "x": 0.16863718784327575,
+        "y": -0.2849027604609933,
+        "id": "squad-56e748a200c9c71400d76f38"
+      },
+      {
+        "x": -0.36033384977456556,
+        "y": 0.038481449575219664,
+        "id": "squad-572fdb17b2c2fd1400568521"
+      },
+      {
+        "x": 0.42157416996484476,
+        "y": -0.4647838024564078,
+        "id": "squad-5725e36f89a1e219009ac038"
+      },
+      {
+        "x": 0.312549102852283,
+        "y": 0.49819204282637863,
+        "id": "squad-5730ab288ab72b1400f9c657"
+      },
+      {
+        "x": 0.3860104706131958,
+        "y": -0.7055113917621378,
+        "id": "squad-572648ed5951b619008f6f04"
+      },
+      {
+        "x": 0.3367081719243268,
+        "y": -0.2005942341979737,
+        "id": "squad-5733a32bd058e614000b5f34"
+      },
+      {
+        "x": -0.8396859581818097,
+        "y": -0.11354622761268233,
+        "id": "squad-57293f353f37b3190047819c"
+      },
+      {
+        "x": 0.239527985852534,
+        "y": 0.42090982878890526,
+        "id": "squad-56d6f2960d65d21400198289"
+      },
+      {
+        "x": -0.7125196995730911,
+        "y": 0.26700950967314435,
+        "id": "squad-5728e07e3acd2414000e00e9"
+      },
+      {
+        "x": 0.3548996903531784,
+        "y": -0.37914538336175285,
+        "id": "squad-5710e9f8a58dae1900cd6b33"
+      },
+      {
+        "x": 0.35336102931135643,
+        "y": -0.47545563802967306,
+        "id": "squad-572fe1d404bcaa1900d76e3b"
+      },
+      {
+        "x": 0.2753203145756833,
+        "y": 0.9022360455503275,
+        "id": "squad-56f88025aef237190062611e"
+      },
+      {
+        "x": -0.059914695174703964,
+        "y": -0.24046797711711815,
+        "id": "squad-57378b141c4567190057449f"
+      }
+    ],
+    "candidate": [
+      {
+        "x": 0.5330127282245702,
+        "y": 0.0665715767037208,
+        "id": "squad-56e0c0c7231d4119001ac375"
+      },
+      {
+        "x": -0.19650872217543297,
+        "y": -0.23906967324889938,
+        "id": "squad-572ffabf04bcaa1900d76f9f"
+      },
+      {
+        "x": -0.9677183044075975,
+        "y": -0.12394515119340305,
+        "id": "squad-5730a0778ab72b1400f9c60e"
+      },
+      {
+        "x": -0.02166212246136743,
+        "y": -0.21142917611722437,
+        "id": "squad-56e748a200c9c71400d76f38"
+      },
+      {
+        "x": -0.0321972055206989,
+        "y": 0.3455493612579823,
+        "id": "squad-572fdb17b2c2fd1400568521"
+      },
+      {
+        "x": 0.02946213896333742,
+        "y": 0.050705408813334955,
+        "id": "squad-5725e36f89a1e219009ac038"
+      },
+      {
+        "x": 0.312549102852283,
+        "y": 0.49819204282637863,
+        "id": "squad-5730ab288ab72b1400f9c657"
+      },
+      {
+        "x": 0.4258472793861611,
+        "y": -0.48448328218446807,
+        "id": "squad-572648ed5951b619008f6f04"
+      },
+      {
+        "x": 0.3936091012127836,
+        "y": -0.11273992844945538,
+        "id": "squad-5733a32bd058e614000b5f34"
+      },
+      {
+        "x": -0.8125814970752453,
+        "y": -0.10588474496769389,
+        "id": "squad-57293f353f37b3190047819c"
+      },
+      {
+        "x": 0.37949673573361975,
+        "y": 0.5567988997706242,
+        "id": "squad-56d6f2960d65d21400198289"
+      },
+      {
+        "x": -0.5683007420705709,
+        "y": 0.328895896462266,
+        "id": "squad-5728e07e3acd2414000e00e9"
+      },
+      {
+        "x": 0.030738066895167965,
+        "y": -0.02850053992327271,
+        "id": "squad-5710e9f8a58dae1900cd6b33"
+      },
+      {
+        "x": 0.3626957970112882,
+        "y": -0.3482728429681308,
+        "id": "squad-572fe1d404bcaa1900d76e3b"
+      },
+      {
+        "x": 0.2351543751846678,
+        "y": 0.9554234238202626,
+        "id": "squad-56f88025aef237190062611e"
+      },
+      {
+        "x": -0.25680201512211714,
+        "y": -0.16327237140749098,
+        "id": "squad-57378b141c4567190057449f"
+      }
+    ]
+  },
+  "meta": {
+    "setup_description": "Swap Qwen2.5-1.5B-Instruct \u2192 Qwen2.5-0.5B-Instruct on public QA.",
+    "generate_wall_seconds": 357.74527589799993,
+    "break_retrieval": false,
+    "baseline_temperature": 0.0,
+    "candidate_temperature": 0.0
+  }
+}

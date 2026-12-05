@@ -1,0 +1,43 @@
+name: ci
+
+on:
+  push:
+    branches: [main, "cursor/**"]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[dev]"
+          # CPU torch for CI unit tests that import astra
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+      - name: Unit tests
+        run: pytest -q tests/test_shift.py tests/test_deterministic.py tests/test_combine.py tests/test_sdk_proxy.py tests/test_suite.py
+      - name: Frontend build
+        working-directory: frontend
+        run: |
+          npm ci
+          npm run build
+      - name: Data integrity
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          idx = Path("frontend/public/data/index.json")
+          assert idx.exists(), "frontend/public/data/index.json missing — run export script"
+          data = json.loads(idx.read_text())
+          assert data["n"] >= 3, f"expected ≥3 real setups, got {data['n']}"
+          bench = Path("frontend/public/data/benchmark_summary.json")
+          assert bench.exists(), "benchmark_summary.json missing"
+          b = json.loads(bench.read_text())
+          assert "detection_rate" in b and "false_alarm_rate" in b
+          print("ok", data["n"], "evals")
+          PY

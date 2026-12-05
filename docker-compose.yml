@@ -1,0 +1,28 @@
+services:
+  astra:
+    build: .
+    ports:
+      - "8080:8080"
+    environment:
+      - ASTRA_DB_PATH=/app/data/astra.db
+      # Optional: DATABASE_URL=postgresql+psycopg://astra:astra@db:5432/astra
+    volumes:
+      - astra-data:/app/data
+    # depends_on:
+    #   - db
+
+  # Uncomment for PostgreSQL instead of SQLite
+  # db:
+  #   image: postgres:16-alpine
+  #   environment:
+  #     POSTGRES_USER: astra
+  #     POSTGRES_PASSWORD: astra
+  #     POSTGRES_DB: astra
+  #   ports:
+  #     - "5432:5432"
+  #   volumes:
+  #     - pgdata:/var/lib/postgresql/data
+
+volumes:
+  astra-data:
+  # pgdata:

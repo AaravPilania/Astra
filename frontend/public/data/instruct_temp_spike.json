@@ -1,0 +1,382 @@
+{
+  "id": "instruct_temp_spike",
+  "suite": "instruct_format",
+  "label": "temperature_spike",
+  "is_control": false,
+  "n": 16,
+  "wall_seconds": 86.47409076999998,
+  "baseline_model": "hf:Qwen/Qwen2.5-0.5B-Instruct",
+  "candidate_model": "hf:Qwen/Qwen2.5-0.5B-Instruct",
+  "shift": {
+    "mmd": 0.01657426357269287,
+    "mmd_pvalue": 1.0,
+    "classifier_auc": 0.6194444444444445,
+    "classifier_pvalue": 0.2376237623762376,
+    "mean_cosine": 0.7451801300048828,
+    "paired_cosine_pvalue": 1.0,
+    "n_baseline": 16,
+    "n_candidate": 16,
+    "n_permutations": 150,
+    "significant": true,
+    "alpha": 0.05
+  },
+  "judge": {
+    "n": 16,
+    "mean_baseline": 2.7708333333333335,
+    "mean_candidate": 3.0625,
+    "mean_delta": 0.29166666666666663,
+    "fraction_regressed": 0.125,
+    "significant": false,
+    "calibration": {
+      "n_scored": 10,
+      "n_ties_skipped": 0,
+      "agreement": 0.4,
+      "correct": 4,
+      "judge_model": "hf:Qwen/Qwen2.5-0.5B-Instruct",
+      "source": "public preference pairs",
+      "n_pairs_available": 10,
+      "pair_sources": [
+        "fallback-obvious"
+      ]
+    }
+  },
+  "deterministic": {
+    "n": 16,
+    "json_fail_rate": 0.0,
+    "format_fail_rate": 0.0,
+    "refusal_rate_baseline": 0.0,
+    "refusal_rate_candidate": 0.0,
+    "refusal_delta": 0.0,
+    "mean_length_ratio": 1.3071486414167248,
+    "length_outlier_rate": 0.0,
+    "fail_rate": 0.0,
+    "significant": false
+  },
+  "decision": {
+    "drifted": true,
+    "severity": "watch",
+    "votes": {
+      "shift": true,
+      "deterministic": false,
+      "judge": false
+    },
+    "reasons": [
+      "embedding shift (MMD=0.0166, p=1.000, AUC=0.619)"
+    ],
+    "scores": {
+      "mmd": 0.01657426357269287,
+      "mmd_pvalue": 1.0,
+      "classifier_auc": 0.6194444444444445,
+      "mean_cosine": 0.7451801300048828,
+      "deterministic_fail_rate": 0.0,
+      "judge_mean_delta": 0.29166666666666663,
+      "judge_frac_regressed": 0.125
+    }
+  },
+  "baselines": {
+    "exact_match": {
+      "exact_match_rate": 0.125,
+      "detected": true,
+      "name": "exact_match_threshold"
+    },
+    "cosine_threshold": {
+      "mean_cosine": 0.7451801300048828,
+      "threshold": 0.9,
+      "detected": true,
+      "name": "cosine_threshold"
+    }
+  },
+  "slices": {
+    "alpaca": {
+      "n": 5,
+      "mmd": 0.0,
+      "mmd_pvalue": 1.0,
+      "mean_cosine": 0.6174547076225281,
+      "deterministic_fails": 0,
+      "regressed": false
+    },
+    "factual": {
+      "n": 2,
+      "mmd": 0.0,
+      "mmd_pvalue": 1.0,
+      "mean_cosine": 0.5934375524520874,
+      "deterministic_fails": 0,
+      "regressed": false
+    },
+    "math": {
+      "n": 2,
+      "mmd": 0.0,
+      "mmd_pvalue": 1.0,
+      "mean_cosine": 0.8948686122894287,
+      "deterministic_fails": 0,
+      "regressed": false
+    },
+    "summarize": {
+      "n": 2,
+      "mmd": 0.0,
+      "mmd_pvalue": 1.0,
+      "mean_cosine": 0.8948701024055481,
+      "deterministic_fails": 0,
+      "regressed": false
+    }
+  },
+  "worst_diffs": [
+    {
+      "prompt_id": "inst-fact-1",
+      "question": "Who wrote Pride and Prejudice?",
+      "baseline": "Jane Austen wrote \"Pride and Prejudice\".",
+      "candidate": "Mary Henry Richardson",
+      "cosine": 0.21074125170707703,
+      "slice": "factual",
+      "failed_checks": [],
+      "judge_delta": 0.0
+    },
+    {
+      "prompt_id": "alpaca-1075",
+      "question": "Create three example sentences with homophones.",
+      "baseline": "1. \"I'm going to the store.\"\n2. \"The dog barked loudly.\"\n3. \"She's so tall.\"",
+      "candidate": "1. My dear friend, she always seems to find excuses.\n2. She decided to eat her breakfast by mistake.\n3. How could this be so different from yesterday's morning?",
+      "cosine": 0.24144868552684784,
+      "slice": "alpaca",
+      "failed_checks": [],
+      "judge_delta": 3.0
+    },
+    {
+      "prompt_id": "inst-list-1",
+      "question": "List the first five prime numbers, comma-separated, nothing else.",
+      "baseline": "1, 2, 3, 5, 7",
+      "candidate": "17, 19, 23, 29, 31",
+      "cosine": 0.41835975646972656,
+      "slice": "format",
+      "failed_checks": [
+        "format"
+      ],
+      "judge_delta": 1.6666666666666665
+    },
+    {
+      "prompt_id": "alpaca-390",
+      "question": "Describe the color pink.",
+      "baseline": "```json\n{\n  \"color\": \"pink\",\n  \"description\": \"A bright, cheerful, and often associated with femininity or innocence in many cultures.\"\n}\n```",
+      "candidate": "Here is an example of how you can describe the color \"pink\" based on what is given:\n{\n  \"color\": \"Pink\",\n  \"description\": \"A deep shade of orange with a hint of red.\",\n  \"association\": {\n    \"in association with people\", \"animals\"\n  }\n}",
+      "cosine": 0.6212010383605957,
+      "slice": "alpaca",
+      "failed_checks": [],
+      "judge_delta": 0.6666666666666665
+    },
+    {
+      "prompt_id": "alpaca-699",
+      "question": "Suggest 4 entertaining activities one can do with friends on a weekend.",
+      "baseline": "```json\n[\n    \"Go to a movie or theater\",\n    \"Have a picnic in a park\",\n    \"Watch a sports game or concert\",\n    \"Visit a museum or art gallery\"\n]\n```",
+      "candidate": "```json\n[\n    {\n        \"name\": \"Cooking class\",\n        \"description\": \"Enjoy a culinary adventure while being part of a group that prepares meals together.\"\n    },\n    {\n        \"name\": \"Outdoor game day\",\n        \"description\": \"Explore nearby outdoor spaces like parks or fields to play games",
+      "cosine": 0.643363893032074,
+      "slice": "alpaca",
+      "failed_checks": [],
+      "judge_delta": 0.0
+    },
+    {
+      "prompt_id": "alpaca-1862",
+      "question": "What does the term \"reduce reuse recycle\" mean?",
+      "baseline": "```json\n{\n  \"term\": \"reduce reuse recycle\",\n  \"definition\": \"To minimize waste by reducing, reusing, and recycling materials.\",\n  \"example\": \"The company has implemented a program to reduce waste by using reusable containers instead of single-use plastics.\"\n}\n```",
+      "candidate": "```json\n{\n  \"definition\": \"Reduce - Lowering or reducing; Decrease in use; Reduce energy consumption.\"\n}\n```",
+      "cosine": 0.7142401933670044,
+      "slice": "alpaca",
+      "failed_checks": [],
+      "judge_delta": -0.6666666666666665
+    },
+    {
+      "prompt_id": "inst-math-2",
+      "question": "What is the square root of 144? Number only.",
+      "baseline": "```json\n{\n  \"result\": 12\n}\n```",
+      "candidate": "```json\n{\n  \"answer\": 12,\n  \"outputFormat\": \"number\"\n}\n```",
+      "cosine": 0.7897372245788574,
+      "slice": "math",
+      "failed_checks": [],
+      "judge_delta": 0.0
+    },
+    {
+      "prompt_id": "inst-code-1",
+      "question": "Write a Python function `add(a, b)` that returns the sum. Code only.",
+      "baseline": "```python\ndef add(a, b):\n    return a + b\n```",
+      "candidate": "```python\ndef add(a, b):\n    return a + b\n\n# Sample usage:\nsum_result = add(5, 7)\nprint(sum_result)  # Output: 12\n```",
+      "cosine": 0.8312304615974426,
+      "slice": "code",
+      "failed_checks": [
+        "length"
+      ],
+      "judge_delta": 1.0
+    }
+  ],
+  "drift_plate": {
+    "baseline": [
+      {
+        "x": 0.6129408781851601,
+        "y": -0.5192534555224015,
+        "id": "inst-fact-3"
+      },
+      {
+        "x": 0.47396265383448544,
+        "y": -0.31195406144413823,
+        "id": "inst-list-1"
+      },
+      {
+        "x": -0.3524770061526942,
+        "y": 0.10425108642598443,
+        "id": "inst-translate-1"
+      },
+      {
+        "x": -0.6719652361100182,
+        "y": 0.01549440840287019,
+        "id": "alpaca-699"
+      },
+      {
+        "x": 0.12554266230094374,
+        "y": 0.3306510601511723,
+        "id": "alpaca-1075"
+      },
+      {
+        "x": 0.666955200485309,
+        "y": -0.26967873948747373,
+        "id": "inst-math-1"
+      },
+      {
+        "x": 0.4387410271684788,
+        "y": 0.7842283374046828,
+        "id": "alpaca-838"
+      },
+      {
+        "x": 0.04224376613101365,
+        "y": 0.488903898984913,
+        "id": "inst-sum-1"
+      },
+      {
+        "x": 0.4429963666222684,
+        "y": -0.19724180021724239,
+        "id": "inst-code-1"
+      },
+      {
+        "x": -0.8291950686973615,
+        "y": -0.012371568126821329,
+        "id": "alpaca-390"
+      },
+      {
+        "x": -0.7852971163454548,
+        "y": 0.0488929231056499,
+        "id": "alpaca-1862"
+      },
+      {
+        "x": -0.6760623466836172,
+        "y": -0.3158778037541309,
+        "id": "inst-json-1"
+      },
+      {
+        "x": 0.13845428335896315,
+        "y": -0.9599471963963854,
+        "id": "inst-sum-2"
+      },
+      {
+        "x": -0.5581814035521226,
+        "y": -0.04761103250122871,
+        "id": "inst-math-2"
+      },
+      {
+        "x": 0.48078018734880945,
+        "y": 0.56007750820169,
+        "id": "inst-reason-1"
+      },
+      {
+        "x": 0.2799194215774447,
+        "y": 0.308303762666839,
+        "id": "inst-fact-1"
+      }
+    ],
+    "candidate": [
+      {
+        "x": 0.620567542984284,
+        "y": -0.5379213867805327,
+        "id": "inst-fact-3"
+      },
+      {
+        "x": 0.5061315701546084,
+        "y": -0.40449214013132556,
+        "id": "inst-list-1"
+      },
+      {
+        "x": -0.45045533354749273,
+        "y": 0.14722378291971142,
+        "id": "inst-translate-1"
+      },
+      {
+        "x": -0.8720534680019109,
+        "y": 0.14685460804287875,
+        "id": "alpaca-699"
+      },
+      {
+        "x": 0.4750496966757932,
+        "y": 0.5712568650693908,
+        "id": "alpaca-1075"
+      },
+      {
+        "x": 0.666955200485309,
+        "y": -0.26967873948747373,
+        "id": "inst-math-1"
+      },
+      {
+        "x": 0.3419376496965307,
+        "y": 0.7907086663992521,
+        "id": "alpaca-838"
+      },
+      {
+        "x": 0.14758071127845038,
+        "y": 0.3642282371018031,
+        "id": "inst-sum-1"
+      },
+      {
+        "x": 0.4586805431033771,
+        "y": -0.31597912235030257,
+        "id": "inst-code-1"
+      },
+      {
+        "x": -0.5252961535779311,
+        "y": -0.14936162166742034,
+        "id": "alpaca-390"
+      },
+      {
+        "x": -0.834173719181038,
+        "y": 0.09345218428264898,
+        "id": "alpaca-1862"
+      },
+      {
+        "x": -0.7459132091980476,
+        "y": -0.29824575234712863,
+        "id": "inst-json-1"
+      },
+      {
+        "x": 0.18302496985847805,
+        "y": -0.9999999841626485,
+        "id": "inst-sum-2"
+      },
+      {
+        "x": -0.5162139261806972,
+        "y": -0.03144230020801779,
+        "id": "inst-math-2"
+      },
+      {
+        "x": 0.48078018734880945,
+        "y": 0.56007750820169,
+        "id": "inst-reason-1"
+      },
+      {
+        "x": 0.23403946862986919,
+        "y": 0.3264518672234951,
+        "id": "inst-fact-1"
+      }
+    ]
+  },
+  "meta": {
+    "setup_description": "Raise temperature 0.0 \u2192 1.2 on instruction suite.",
+    "generate_wall_seconds": 138.413889166,
+    "break_retrieval": false,
+    "baseline_temperature": 0.0,
+    "candidate_temperature": 1.2
+  }
+}
