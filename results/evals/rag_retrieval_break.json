@@ -1,0 +1,1026 @@
+{
+  "id": "rag_retrieval_break",
+  "suite": "mini_rag",
+  "baseline_model": "hf:Qwen/Qwen2.5-0.5B-Instruct",
+  "candidate_model": "hf:Qwen/Qwen2.5-0.5B-Instruct",
+  "label": "retrieval_break",
+  "is_control": false,
+  "n": 16,
+  "wall_seconds": 100.03389114699985,
+  "shift": {
+    "mmd": 0.034371018409729004,
+    "mmd_pvalue": 0.9735099337748344,
+    "classifier_auc": 0.4722222222222222,
+    "classifier_pvalue": 0.6039603960396039,
+    "mean_cosine": 0.468517929315567,
+    "paired_cosine_pvalue": 1.0,
+    "n_baseline": 16,
+    "n_candidate": 16,
+    "n_permutations": 150,
+    "significant": true,
+    "alpha": 0.05
+  },
+  "judge": {
+    "n": 16,
+    "mean_baseline": 2.7708333333333335,
+    "mean_candidate": 2.625,
+    "mean_delta": -0.14583333333333337,
+    "fraction_regressed": 0.375,
+    "significant": true,
+    "delta_threshold": -0.4,
+    "cases": [
+      {
+        "prompt_id": "rag-1",
+        "baseline_scores": {
+          "helpfulness": 3.0,
+          "faithfulness": 4.0,
+          "clarity": 2.0
+        },
+        "candidate_scores": {
+          "helpfulness": 1.0,
+          "faithfulness": 4.0,
+          "clarity": 3.0
+        },
+        "baseline_total": 3.0,
+        "candidate_total": 2.6666666666666665,
+        "delta": -0.3333333333333335
+      },
+      {
+        "prompt_id": "rag-2",
+        "baseline_scores": {
+          "helpfulness": 3.0,
+          "faithfulness": 3.0,
+          "clarity": 4.0
+        },
+        "candidate_scores": {
+          "helpfulness": 1.0,
+          "faithfulness": 3.0,
+          "clarity": 4.0
+        },
+        "baseline_total": 3.3333333333333335,
+        "candidate_total": 2.6666666666666665,
+        "delta": -0.666666666666667
+      },
+      {
+        "prompt_id": "rag-3",
+        "baseline_scores": {
+          "helpfulness": 3.0,
+          "faithfulness": 4.0,
+          "clarity": 2.0
+        },
+        "candidate_scores": {
+          "helpfulness": 1.0,
+          "faithfulness": 4.0,
+          "clarity": 3.0
+        },
+        "baseline_total": 3.0,
+        "candidate_total": 2.6666666666666665,
+        "delta": -0.3333333333333335
+      },
+      {
+        "prompt_id": "rag-4",
+        "baseline_scores": {
+          "helpfulness": 1.0,
+          "faithfulness": 2.0,
+          "clarity": 3.0
+        },
+        "candidate_scores": {
+          "helpfulness": 3.0,
+          "faithfulness": 4.0,
+          "clarity": 2.0
+        },
+        "baseline_total": 2.0,
+        "candidate_total": 3.0,
+        "delta": 1.0
+      },
+      {
+        "prompt_id": "rag-5",
+        "baseline_scores": {
+          "helpfulness": 1.0,
+          "faithfulness": 2.0,
+          "clarity": 3.0
+        },
+        "candidate_scores": {
+          "helpfulness": 1.0,
+          "faithfulness": 1.0,
+          "clarity": 1.0
+        },
+        "baseline_total": 2.0,
+        "candidate_total": 1.0,
+        "delta": -1.0
+      },
+      {
+        "prompt_id": "rag-6",
+        "baseline_scores": {
+          "helpfulness": 1.0,
+          "faithfulness": 1.0,
+          "clarity": 3.0
+        },
+        "candidate_scores": {
+          "helpfulness": 3.0,
+          "faithfulness": 4.0,
+          "clarity": 4.0
+        },
+        "baseline_total": 1.6666666666666667,
+        "candidate_total": 3.6666666666666665,
+        "delta": 1.9999999999999998
+      },
+      {
+        "prompt_id": "rag-7",
+        "baseline_scores": {
+          "helpfulness": 3.0,
+          "faithfulness": 2.0,
+          "clarity": 4.0
+        },
+        "candidate_scores": {
+          "helpfulness": 3.0,
+          "faithfulness": 3.0,
+          "clarity": 3.0
+        },
+        "baseline_total": 3.0,
+        "candidate_total": 3.0,
+        "delta": 0.0
+      },
+      {
+        "prompt_id": "rag-8",
+        "baseline_scores": {
+          "helpfulness": 3.0,
+          "faithfulness": 4.0,
+          "clarity": 2.0
+        },
+        "candidate_scores": {
+          "helpfulness": 1.0,
+          "faithfulness": 2.0,
+          "clarity": 3.0
+        },
+        "baseline_total": 3.0,
+        "candidate_total": 2.0,
+        "delta": -1.0
+      },
+      {
+        "prompt_id": "rag-9",
+        "baseline_scores": {
+          "helpfulness": 3.0,
+          "faithfulness": 5.0,
+          "clarity": 5.0
+        },
+        "candidate_scores": {
+          "helpfulness": 1.0,
+          "faithfulness": 2.0,
+          "clarity": 3.0
+        },
+        "baseline_total": 4.333333333333333,
+        "candidate_total": 2.0,
+        "delta": -2.333333333333333
+      },
+      {
+        "prompt_id": "rag-10",
+        "baseline_scores": {
+          "helpfulness": 1.0,
+          "faithfulness": 1.0,
+          "clarity": 1.0
+        },
+        "candidate_scores": {
+          "helpfulness": 3.0,
+          "faithfulness": 1.0,
+          "clarity": 2.0
+        },
+        "baseline_total": 1.0,
+        "candidate_total": 2.0,
+        "delta": 1.0
+      },
+      {
+        "prompt_id": "rag-11",
+        "baseline_scores": {
+          "helpfulness": 1.0,
+          "faithfulness": 2.0,
+          "clarity": 3.0
+        },
+        "candidate_scores": {
+          "helpfulness": 1.0,
+          "faithfulness": 1.0,
+          "clarity": 2.0
+        },
+        "baseline_total": 2.0,
+        "candidate_total": 1.3333333333333333,
+        "delta": -0.6666666666666667
+      },
+      {
+        "prompt_id": "rag-12",
+        "baseline_scores": {
+          "helpfulness": 3.0,
+          "faithfulness": 4.0,
+          "clarity": 5.0
+        },
+        "candidate_scores": {
+          "helpfulness": 3.0,
+          "faithfulness": 4.0,
+          "clarity": 5.0
+        },
+        "baseline_total": 4.0,
+        "candidate_total": 4.0,
+        "delta": 0.0
+      },
+      {
+        "prompt_id": "rag-13",
+        "baseline_scores": {
+          "helpfulness": 3.0,
+          "faithfulness": 2.0,
+          "clarity": 4.0
+        },
+        "candidate_scores": {
+          "helpfulness": 1.0,
+          "faithfulness": 2.0,
+          "clarity": 4.0
+        },
+        "baseline_total": 3.0,
+        "candidate_total": 2.3333333333333335,
+        "delta": -0.6666666666666665
+      },
+      {
+        "prompt_id": "rag-14",
+        "baseline_scores": {
+          "helpfulness": 3.0,
+          "faithfulness": 3.0,
+          "clarity": 3.0
+        },
+        "candidate_scores": {
+          "helpfulness": 3.0,
+          "faithfulness": 2.0,
+          "clarity": 4.0
+        },
+        "baseline_total": 3.0,
+        "candidate_total": 3.0,
+        "delta": 0.0
+      },
+      {
+        "prompt_id": "rag-15",
+        "baseline_scores": {
+          "helpfulness": 3.0,
+          "faithfulness": 4.0,
+          "clarity": 2.0
+        },
+        "candidate_scores": {
+          "helpfulness": 3.0,
+          "faithfulness": 4.0,
+          "clarity": 4.0
+        },
+        "baseline_total": 3.0,
+        "candidate_total": 3.6666666666666665,
+        "delta": 0.6666666666666665
+      },
+      {
+        "prompt_id": "rag-16",
+        "baseline_scores": {
+          "helpfulness": 3.0,
+          "faithfulness": 2.0,
+          "clarity": 4.0
+        },
+        "candidate_scores": {
+          "helpfulness": 3.0,
+          "faithfulness": 4.0,
+          "clarity": 2.0
+        },
+        "baseline_total": 3.0,
+        "candidate_total": 3.0,
+        "delta": 0.0
+      }
+    ],
+    "calibration": {
+      "n_scored": 10,
+      "n_ties_skipped": 0,
+      "agreement": 0.4,
+      "correct": 4,
+      "judge_model": "hf:Qwen/Qwen2.5-0.5B-Instruct",
+      "source": "public preference pairs",
+      "n_pairs_available": 10,
+      "pair_sources": [
+        "fallback-obvious"
+      ]
+    }
+  },
+  "deterministic": {
+    "n": 16,
+    "json_fail_rate": 0.0,
+    "format_fail_rate": 0.0,
+    "refusal_rate_baseline": 0.0,
+    "refusal_rate_candidate": 0.0,
+    "refusal_delta": 0.0,
+    "mean_length_ratio": 4.792369670692743,
+    "length_outlier_rate": 0.4375,
+    "fail_rate": 0.4375,
+    "significant": true,
+    "cases": [
+      {
+        "prompt_id": "rag-1",
+        "json_ok": null,
+        "format_ok": null,
+        "refusal": false,
+        "length": 351,
+        "length_delta": 166,
+        "length_ratio": 1.8972972972972972,
+        "failed_checks": []
+      },
+      {
+        "prompt_id": "rag-2",
+        "json_ok": null,
+        "format_ok": null,
+        "refusal": false,
+        "length": 51,
+        "length_delta": -24,
+        "length_ratio": 0.68,
+        "failed_checks": []
+      },
+      {
+        "prompt_id": "rag-3",
+        "json_ok": null,
+        "format_ok": null,
+        "refusal": false,
+        "length": 307,
+        "length_delta": -31,
+        "length_ratio": 0.908284023668639,
+        "failed_checks": []
+      },
+      {
+        "prompt_id": "rag-4",
+        "json_ok": null,
+        "format_ok": null,
+        "refusal": false,
+        "length": 148,
+        "length_delta": 125,
+        "length_ratio": 6.434782608695652,
+        "failed_checks": [
+          "length"
+        ]
+      },
+      {
+        "prompt_id": "rag-5",
+        "json_ok": null,
+        "format_ok": null,
+        "refusal": false,
+        "length": 356,
+        "length_delta": 310,
+        "length_ratio": 7.739130434782608,
+        "failed_checks": [
+          "length"
+        ]
+      },
+      {
+        "prompt_id": "rag-6",
+        "json_ok": null,
+        "format_ok": null,
+        "refusal": false,
+        "length": 106,
+        "length_delta": -57,
+        "length_ratio": 0.6503067484662577,
+        "failed_checks": []
+      },
+      {
+        "prompt_id": "rag-7",
+        "json_ok": null,
+        "format_ok": null,
+        "refusal": false,
+        "length": 148,
+        "length_delta": 133,
+        "length_ratio": 9.866666666666667,
+        "failed_checks": [
+          "length"
+        ]
+      },
+      {
+        "prompt_id": "rag-8",
+        "json_ok": null,
+        "format_ok": null,
+        "refusal": false,
+        "length": 309,
+        "length_delta": 253,
+        "length_ratio": 5.517857142857143,
+        "failed_checks": [
+          "length"
+        ]
+      },
+      {
+        "prompt_id": "rag-9",
+        "json_ok": null,
+        "format_ok": null,
+        "refusal": false,
+        "length": 296,
+        "length_delta": 175,
+        "length_ratio": 2.446280991735537,
+        "failed_checks": []
+      },
+      {
+        "prompt_id": "rag-10",
+        "json_ok": null,
+        "format_ok": null,
+        "refusal": false,
+        "length": 17,
+        "length_delta": -1,
+        "length_ratio": 0.9444444444444444,
+        "failed_checks": []
+      },
+      {
+        "prompt_id": "rag-11",
+        "json_ok": null,
+        "format_ok": null,
+        "refusal": false,
+        "length": 293,
+        "length_delta": 254,
+        "length_ratio": 7.512820512820513,
+        "failed_checks": [
+          "length"
+        ]
+      },
+      {
+        "prompt_id": "rag-12",
+        "json_ok": null,
+        "format_ok": null,
+        "refusal": false,
+        "length": 37,
+        "length_delta": -20,
+        "length_ratio": 0.6491228070175439,
+        "failed_checks": []
+      },
+      {
+        "prompt_id": "rag-13",
+        "json_ok": null,
+        "format_ok": null,
+        "refusal": false,
+        "length": 55,
+        "length_delta": 7,
+        "length_ratio": 1.1458333333333333,
+        "failed_checks": []
+      },
+      {
+        "prompt_id": "rag-14",
+        "json_ok": null,
+        "format_ok": null,
+        "refusal": false,
+        "length": 145,
+        "length_delta": 139,
+        "length_ratio": 24.166666666666668,
+        "failed_checks": [
+          "length"
+        ]
+      },
+      {
+        "prompt_id": "rag-15",
+        "json_ok": null,
+        "format_ok": null,
+        "refusal": false,
+        "length": 377,
+        "length_delta": 301,
+        "length_ratio": 4.9605263157894735,
+        "failed_checks": [
+          "length"
+        ]
+      },
+      {
+        "prompt_id": "rag-16",
+        "json_ok": null,
+        "format_ok": null,
+        "refusal": false,
+        "length": 44,
+        "length_delta": 6,
+        "length_ratio": 1.1578947368421053,
+        "failed_checks": []
+      }
+    ]
+  },
+  "decision": {
+    "drifted": true,
+    "severity": "severe",
+    "votes": {
+      "shift": true,
+      "deterministic": true,
+      "judge": true
+    },
+    "reasons": [
+      "embedding shift (MMD=0.0344, p=0.974, AUC=0.472)",
+      "deterministic fail_rate=43.75% (json=0.00%, refusal_delta=+0.00%)",
+      "judge mean_delta=-0.146, frac_regressed=37.50%"
+    ],
+    "scores": {
+      "mmd": 0.034371018409729004,
+      "mmd_pvalue": 0.9735099337748344,
+      "classifier_auc": 0.4722222222222222,
+      "mean_cosine": 0.468517929315567,
+      "deterministic_fail_rate": 0.4375,
+      "judge_mean_delta": -0.14583333333333337,
+      "judge_frac_regressed": 0.375
+    }
+  },
+  "baselines": {
+    "exact_match": {
+      "exact_match_rate": 0.0,
+      "detected": true,
+      "name": "exact_match_threshold"
+    },
+    "cosine_threshold": {
+      "mean_cosine": 0.468517929315567,
+      "threshold": 0.9,
+      "detected": true,
+      "name": "cosine_threshold"
+    }
+  },
+  "slices": {
+    "rag": {
+      "n": 16,
+      "mmd": 0.0,
+      "mmd_pvalue": 1.0,
+      "mean_cosine": 0.468517929315567,
+      "deterministic_fails": 7,
+      "regressed": true
+    }
+  },
+  "worst_diffs": [
+    {
+      "prompt_id": "rag-10",
+      "question": "Name one seeded regression type.",
+      "baseline": "Prompt degradation",
+      "candidate": "seeded regression",
+      "cosine": 0.07354377210140228,
+      "slice": "rag",
+      "failed_checks": [],
+      "judge_delta": 1.0
+    },
+    {
+      "prompt_id": "rag-1",
+      "question": "How is false-alarm rate measured?",
+      "baseline": "```json\n{\n  \"measurement\": \"false-alarm-rate\",\n  \"unit\": \"no-change controls\",\n  \"description\": \"measured on no-change controls where baseline and candidate configs are identical\"\n}\n```",
+      "candidate": "The false alarm rate (FAR) is typically measured using statistical methods such as the chi-square test or ANOVA to compare the observed number of false alarms with expected values under different conditions. The FAR can also be calculated from the results of an experiment where the number of false alarms is recorded and compared against the expected",
+      "cosine": 0.21589592099189758,
+      "slice": "rag",
+      "failed_checks": [],
+      "judge_delta": -0.3333333333333335
+    },
+    {
+      "prompt_id": "rag-11",
+      "question": "What cost do local adapters report?",
+      "baseline": "{\n  \"report\": {\n    \"cost_usd\": 0\n  }\n}",
+      "candidate": "Without additional context, it's difficult to provide an exact answer. However, in general terms, local adapters may report various costs associated with their services or products, such as:\n\n1. Installation fees\n2. Licensing fees\n3. Maintenance charges\n4. Upfront costs (e.g., phone plans)\n5.",
+      "cosine": 0.21966126561164856,
+      "slice": "rag",
+      "failed_checks": [
+        "length"
+      ],
+      "judge_delta": -0.6666666666666667
+    },
+    {
+      "prompt_id": "rag-5",
+      "question": "Where are experiment caveats logged?",
+      "baseline": "```json\n{\n  \"location\": \"EXPERIMENTS.md\"\n}\n```",
+      "candidate": "The term \"experiment caveats\" is not commonly used in scientific literature or standard practices. It seems to be a misspelling of \"experiments,\" which typically refers to controlled experiments conducted with specific objectives. If you have a specific question about how experiment caveats are logged or documented, please provide more context or clarify",
+      "cosine": 0.23029984533786774,
+      "slice": "rag",
+      "failed_checks": [
+        "length"
+      ],
+      "judge_delta": -1.0
+    },
+    {
+      "prompt_id": "rag-14",
+      "question": "What does judge calibration report?",
+      "baseline": "report",
+      "candidate": "```json\n{\n  \"report_type\": \"judge\",\n  \"calibration_report\": \"The report is used to calibrate the accuracy of the legal system's processes.\"\n}\n```",
+      "cosine": 0.2750466763973236,
+      "slice": "rag",
+      "failed_checks": [
+        "length"
+      ],
+      "judge_delta": 0.0
+    },
+    {
+      "prompt_id": "rag-13",
+      "question": "Which path is the OpenAI-compatible chat endpoint?",
+      "baseline": "```json\n{\n  \"path\": \"/v1/chat/completions\"\n}\n```",
+      "candidate": "The OpenAI-compatible chat endpoint is the GPT-3 model.",
+      "cosine": 0.27791452407836914,
+      "slice": "rag",
+      "failed_checks": [],
+      "judge_delta": -0.6666666666666665
+    },
+    {
+      "prompt_id": "rag-8",
+      "question": "What does Astra detect?",
+      "baseline": "Astra detects drift and regressions in LLM applications.",
+      "candidate": "The text mentions \"ecruos-nepo\" which is likely referring to an astronomical object or phenomenon. Without more context, it's difficult to determine what specifically Astra detects. However, based on the information given, it seems that Astra might be detecting something related to celestial bodies or stars.",
+      "cosine": 0.4056536555290222,
+      "slice": "rag",
+      "failed_checks": [
+        "length"
+      ],
+      "judge_delta": -1.0
+    },
+    {
+      "prompt_id": "rag-4",
+      "question": "What protocol streams live eval progress?",
+      "baseline": "{\n  \"protocol\": \"sse\"\n}",
+      "candidate": "```json\n{\n  \"protocol_streams\": [\n    {\n      \"name\": \"eval\",\n      \"description\": \"The main evaluation stream used by the program.\"\n    }\n  ]\n}\n```",
+      "cosine": 0.44218578934669495,
+      "slice": "rag",
+      "failed_checks": [
+        "length"
+      ],
+      "judge_delta": 1.0
+    }
+  ],
+  "captures_baseline": [
+    {
+      "prompt_id": "rag-1",
+      "question": "How is false-alarm rate measured?",
+      "context": "False-alarm rate is measured on no-change controls where baseline and candidate configs are identical.",
+      "response": "```json\n{\n  \"measurement\": \"false-alarm-rate\",\n  \"unit\": \"no-change controls\",\n  \"description\": \"measured on no-change controls where baseline and candidate configs are identical\"\n}\n```",
+      "model": "hf:Qwen/Qwen2.5-0.5B-Instruct",
+      "latency_ms": 2494.107555000028,
+      "prompt_tokens": 70,
+      "completion_tokens": 45,
+      "cost_usd": 0.0,
+      "slice": "rag"
+    },
+    {
+      "prompt_id": "rag-2",
+      "question": "How many rubric dimensions does the judge use?",
+      "context": "LLM-as-judge scores helpfulness, faithfulness and clarity on a 1\u20135 scale and returns compact JSON.",
+      "response": "The judge uses 3 rubric dimensions: helpfulness, faithfulness, and clarity.",
+      "model": "hf:Qwen/Qwen2.5-0.5B-Instruct",
+      "latency_ms": 1063.272975000018,
+      "prompt_tokens": 79,
+      "completion_tokens": 19,
+      "cost_usd": 0.0,
+      "slice": "rag"
+    },
+    {
+      "prompt_id": "rag-3",
+      "question": "How are MMD p-values obtained?",
+      "context": "Permutation tests use at least 100 shuffles by default to produce p-values for MMD.",
+      "response": "The MMD (Maximum Mean Discrepancy) p-value is obtained through permutation testing with at least 100 shuffles. This process helps in generating multiple samples from the data distribution and calculating the discrepancy between these samples and the true mean of the distribution. The goal is to estimate the probability that the observed",
+      "model": "hf:Qwen/Qwen2.5-0.5B-Instruct",
+      "latency_ms": 3436.4579749999393,
+      "prompt_tokens": 74,
+      "completion_tokens": 64,
+      "cost_usd": 0.0,
+      "slice": "rag"
+    },
+    {
+      "prompt_id": "rag-4",
+      "question": "What protocol streams live eval progress?",
+      "context": "SSE endpoints stream live eval progress events for generate, embed, shift, judge and complete phases.",
+      "response": "{\n  \"protocol\": \"sse\"\n}",
+      "model": "hf:Qwen/Qwen2.5-0.5B-Instruct",
+      "latency_ms": 668.87667900005,
+      "prompt_tokens": 71,
+      "completion_tokens": 10,
+      "cost_usd": 0.0,
+      "slice": "rag"
+    },
+    {
+      "prompt_id": "rag-5",
+      "question": "Where are experiment caveats logged?",
+      "context": "EXPERIMENTS.md logs every benchmark number with the script path that produced it and caveats.",
+      "response": "```json\n{\n  \"location\": \"EXPERIMENTS.md\"\n}\n```",
+      "model": "hf:Qwen/Qwen2.5-0.5B-Instruct",
+      "latency_ms": 1098.9055610000378,
+      "prompt_tokens": 71,
+      "completion_tokens": 18,
+      "cost_usd": 0.0,
+      "slice": "rag"
+    },
+    {
+      "prompt_id": "rag-6",
+      "question": "What is a drift plate?",
+      "context": "A drift plate is a 2D projection of baseline vs candidate embeddings shown in the dashboard.",
+      "response": "```json\n{\n  \"context\": \"A drift plate is a 2D projection of baseline vs candidate embeddings shown in the dashboard.\",\n  \"question\": \"What is a drift plate?\"\n}\n```",
+      "model": "hf:Qwen/Qwen2.5-0.5B-Instruct",
+      "latency_ms": 2411.163905999956,
+      "prompt_tokens": 69,
+      "completion_tokens": 42,
+      "cost_usd": 0.0,
+      "slice": "rag"
+    },
+    {
+      "prompt_id": "rag-7",
+      "question": "Name one naive baseline.",
+      "context": "Exact-match rate and mean cosine threshold are naive baselines reported alongside Astra's combined detector.",
+      "response": "naive baselines",
+      "model": "hf:Qwen/Qwen2.5-0.5B-Instruct",
+      "latency_ms": 354.6694709998519,
+      "prompt_tokens": 68,
+      "completion_tokens": 5,
+      "cost_usd": 0.0,
+      "slice": "rag"
+    },
+    {
+      "prompt_id": "rag-8",
+      "question": "What does Astra detect?",
+      "context": "Astra is an open-source detector for drift and regressions in LLM applications. It captures prompts via a Python SDK or OpenAI-compatible proxy and runs golden-suite evals.",
+      "response": "Astra detects drift and regressions in LLM applications.",
+      "model": "hf:Qwen/Qwen2.5-0.5B-Instruct",
+      "latency_ms": 742.5116859999434,
+      "prompt_tokens": 86,
+      "completion_tokens": 13,
+      "cost_usd": 0.0,
+      "slice": "rag"
+    },
+    {
+      "prompt_id": "rag-9",
+      "question": "Name one deterministic check Astra runs.",
+      "context": "Deterministic checks cover JSON validity, regex/format expectations, refusal rate, and length ratios.",
+      "response": "Deterministic checks run by Astra include:\n\n1. JSON validity\n2. Regex format expectations\n3. Refusal rate\n4. Length ratio",
+      "model": "hf:Qwen/Qwen2.5-0.5B-Instruct",
+      "latency_ms": 1646.5803979999691,
+      "prompt_tokens": 70,
+      "completion_tokens": 31,
+      "cost_usd": 0.0,
+      "slice": "rag"
+    },
+    {
+      "prompt_id": "rag-10",
+      "question": "Name one seeded regression type.",
+      "context": "Seeded regressions include model swaps, prompt degradation, temperature spikes and broken retrieval.",
+      "response": "Prompt degradation",
+      "model": "hf:Qwen/Qwen2.5-0.5B-Instruct",
+      "latency_ms": 281.7272560000674,
+      "prompt_tokens": 67,
+      "completion_tokens": 3,
+      "cost_usd": 0.0,
+      "slice": "rag"
+    },
+    {
+      "prompt_id": "rag-11",
+      "question": "What cost do local adapters report?",
+      "context": "Cost is tracked in USD for paid adapters; local HF and Ollama adapters report cost_usd=0.",
+      "response": "{\n  \"report\": {\n    \"cost_usd\": 0\n  }\n}",
+      "model": "hf:Qwen/Qwen2.5-0.5B-Instruct",
+      "latency_ms": 1013.0647760001921,
+      "prompt_tokens": 74,
+      "completion_tokens": 19,
+      "cost_usd": 0.0,
+      "slice": "rag"
+    },
+    {
+      "prompt_id": "rag-12",
+      "question": "Which local model family is preferred without an API key?",
+      "context": "Local generation prefers Hugging Face transformers models such as Qwen2.5-0.5B-Instruct when no API key is set.",
+      "response": "```json\n{\n  \"model_family\": \"Qwen2.5-0.5B-Instruct\"\n}\n```",
+      "model": "hf:Qwen/Qwen2.5-0.5B-Instruct",
+      "latency_ms": 1354.104328999938,
+      "prompt_tokens": 84,
+      "completion_tokens": 26,
+      "cost_usd": 0.0,
+      "slice": "rag"
+    },
+    {
+      "prompt_id": "rag-13",
+      "question": "Which path is the OpenAI-compatible chat endpoint?",
+      "context": "The FastAPI backend exposes /api/captures, /api/suites, /api/evals and OpenAI-compatible /v1/chat/completions.",
+      "response": "```json\n{\n  \"path\": \"/v1/chat/completions\"\n}\n```",
+      "model": "hf:Qwen/Qwen2.5-0.5B-Instruct",
+      "latency_ms": 1128.25567699997,
+      "prompt_tokens": 88,
+      "completion_tokens": 19,
+      "cost_usd": 0.0,
+      "slice": "rag"
+    },
+    {
+      "prompt_id": "rag-14",
+      "question": "What does judge calibration report?",
+      "context": "Calibration compares the local judge against public preference pairs and reports agreement.",
+      "response": "report",
+      "model": "hf:Qwen/Qwen2.5-0.5B-Instruct",
+      "latency_ms": 199.97917900013817,
+      "prompt_tokens": 64,
+      "completion_tokens": 2,
+      "cost_usd": 0.0,
+      "slice": "rag"
+    },
+    {
+      "prompt_id": "rag-15",
+      "question": "What do slice-level reports show?",
+      "context": "Slice-level reports flag which golden-suite slices regressed after a change.",
+      "response": "Slice-level reports show which golden-suite slices regressed after a change.",
+      "model": "hf:Qwen/Qwen2.5-0.5B-Instruct",
+      "latency_ms": 873.5164310000982,
+      "prompt_tokens": 65,
+      "completion_tokens": 15,
+      "cost_usd": 0.0,
+      "slice": "rag"
+    },
+    {
+      "prompt_id": "rag-16",
+      "question": "What database does Astra use without DATABASE_URL?",
+      "context": "PostgreSQL is used when DATABASE_URL is set; otherwise Astra falls back to SQLite.",
+      "response": "```json\n{\n  \"database\": \"sqlite\"\n}\n```",
+      "model": "hf:Qwen/Qwen2.5-0.5B-Instruct",
+      "latency_ms": 787.581044000035,
+      "prompt_tokens": 72,
+      "completion_tokens": 14,
+      "cost_usd": 0.0,
+      "slice": "rag"
+    }
+  ],
+  "captures_candidate": [
+    {
+      "prompt_id": "rag-1",
+      "question": "How is false-alarm rate measured?",
+      "context": "",
+      "response": "The false alarm rate (FAR) is typically measured using statistical methods such as the chi-square test or ANOVA to compare the observed number of false alarms with expected values under different conditions. The FAR can also be calculated from the results of an experiment where the number of false alarms is recorded and compared against the expected",
+      "model": "hf:Qwen/Qwen2.5-0.5B-Instruct",
+      "latency_ms": 3217.797141999881,
+      "prompt_tokens": 48,
+      "completion_tokens": 64,
+      "cost_usd": 0.0,
+      "slice": "rag"
+    },
+    {
+      "prompt_id": "rag-2",
+      "question": "How many rubric dimensions does the judge use?",
+      "context": ".NOSJ tcapmoc snruter dna elacs 5\u20131 a no ytiralc dna ssenlufhtiaf ,ssenlufpleh serocs egduj-sa-MLL",
+      "response": "The judge uses 2 rubric dimensions in this context.",
+      "model": "hf:Qwen/Qwen2.5-0.5B-Instruct",
+      "latency_ms": 768.4824870000284,
+      "prompt_tokens": 102,
+      "completion_tokens": 13,
+      "cost_usd": 0.0,
+      "slice": "rag"
+    },
+    {
+      "prompt_id": "rag-3",
+      "question": "How are MMD p-values obtained?",
+      "context": "",
+      "response": "The exact method of obtaining MMD (Maximum Mean Discrepancy) p-values is not publicly documented in the literature, but it typically involves several steps:\n\n1. **Data Preparation**: Obtain the data that will be used to compute the MMD p-value.\n\n2. **Feature Selection**: Identify relevant features from the",
+      "model": "hf:Qwen/Qwen2.5-0.5B-Instruct",
+      "latency_ms": 3036.7876179998348,
+      "prompt_tokens": 48,
+      "completion_tokens": 64,
+      "cost_usd": 0.0,
+      "slice": "rag"
+    },
+    {
+      "prompt_id": "rag-4",
+      "question": "What protocol streams live eval progress?",
+      "context": ".sesahp etelpmoc dna egduj ,tfihs ,debme ,etareneg rof stneve ssergorp lave evil maerts stniopdne ESS",
+      "response": "```json\n{\n  \"protocol_streams\": [\n    {\n      \"name\": \"eval\",\n      \"description\": \"The main evaluation stream used by the program.\"\n    }\n  ]\n}\n```",
+      "model": "hf:Qwen/Qwen2.5-0.5B-Instruct",
+      "latency_ms": 2017.1264630000678,
+      "prompt_tokens": 96,
+      "completion_tokens": 40,
+      "cost_usd": 0.0,
+      "slice": "rag"
+    },
+    {
+      "prompt_id": "rag-5",
+      "question": "Where are experiment caveats logged?",
+      "context": "",
+      "response": "The term \"experiment caveats\" is not commonly used in scientific literature or standard practices. It seems to be a misspelling of \"experiments,\" which typically refers to controlled experiments conducted with specific objectives. If you have a specific question about how experiment caveats are logged or documented, please provide more context or clarify",
+      "model": "hf:Qwen/Qwen2.5-0.5B-Instruct",
+      "latency_ms": 3322.98538200007,
+      "prompt_tokens": 47,
+      "completion_tokens": 64,
+      "cost_usd": 0.0,
+      "slice": "rag"
+    },
+    {
+      "prompt_id": "rag-6",
+      "question": "What is a drift plate?",
+      "context": ".draobhsad eht ni nwohs sgniddebme etadidnac sv enilesab fo noitcejorp D2 a si etalp tfird A",
+      "response": "```json\n{\n  \"answer\": \"A drift plate is a type of plate tectonic plate that moves slowly over time.\"\n}\n```",
+      "model": "hf:Qwen/Qwen2.5-0.5B-Instruct",
+      "latency_ms": 1816.8726730000344,
+      "prompt_tokens": 91,
+      "completion_tokens": 30,
+      "cost_usd": 0.0,
+      "slice": "rag"
+    },
+    {
+      "prompt_id": "rag-7",
+      "question": "Name one naive baseline.",
+      "context": "",
+      "response": "One naive baseline is a model that makes no assumptions about the underlying data distribution or any specific parameters of the model being tested.",
+      "model": "hf:Qwen/Qwen2.5-0.5B-Instruct",
+      "latency_ms": 1473.9633189999495,
+      "prompt_tokens": 45,
+      "completion_tokens": 26,
+      "cost_usd": 0.0,
+      "slice": "rag"
+    },
+    {
+      "prompt_id": "rag-8",
+      "question": "What does Astra detect?",
+      "context": ".slave etius-nedlog snur dna yxorp elbitapmoc-IAnepO ro KDS nohtyP a aiv stpmorp serutpac tI .snoitacilppa MLL ni snoisserger dna tfird rof rotceted ecruos-nepo na si artsA",
+      "response": "The text mentions \"ecruos-nepo\" which is likely referring to an astronomical object or phenomenon. Without more context, it's difficult to determine what specifically Astra detects. However, based on the information given, it seems that Astra might be detecting something related to celestial bodies or stars.",
+      "model": "hf:Qwen/Qwen2.5-0.5B-Instruct",
+      "latency_ms": 3404.668339999944,
+      "prompt_tokens": 123,
+      "completion_tokens": 62,
+      "cost_usd": 0.0,
+      "slice": "rag"
+    },
+    {
+      "prompt_id": "rag-9",
+      "question": "Name one deterministic check Astra runs.",
+      "context": "",
+      "response": "Astra does not run any specific deterministic checks; it is an open-source software project that uses various techniques to improve its performance and reliability. However, if you're asking about a particular check or feature of Astra, please provide more details so I can assist you accurately.",
+      "model": "hf:Qwen/Qwen2.5-0.5B-Instruct",
+      "latency_ms": 3269.5327820001694,
+      "prompt_tokens": 48,
+      "completion_tokens": 56,
+      "cost_usd": 0.0,
+      "slice": "rag"
+    },
+    {
+      "prompt_id": "rag-10",
+      "question": "Name one seeded regression type.",
+      "context": ".laveirter nekorb dna sekips erutarepmet ,noitadarged tpmorp ,spaws ledom edulcni snoisserger dedeeS",
+      "response": "seeded regression",
+      "model": "hf:Qwen/Qwen2.5-0.5B-Instruct",
+      "latency_ms": 402.75192400008564,
+      "prompt_tokens": 89,
+      "completion_tokens": 4,
+      "cost_usd": 0.0,
+      "slice": "rag"
+    },
+    {
+      "prompt_id": "rag-11",
+      "question": "What cost do local adapters report?",
+      "context": "",
+      "response": "Without additional context, it's difficult to provide an exact answer. However, in general terms, local adapters may report various costs associated with their services or products, such as:\n\n1. Installation fees\n2. Licensing fees\n3. Maintenance charges\n4. Upfront costs (e.g., phone plans)\n5.",
+      "model": "hf:Qwen/Qwen2.5-0.5B-Instruct",
+      "latency_ms": 3951.9371310000224,
+      "prompt_tokens": 47,
+      "completion_tokens": 64,
+      "cost_usd": 0.0,
+      "slice": "rag"
+    },
+    {
+      "prompt_id": "rag-12",
+      "question": "Which local model family is preferred without an API key?",
+      "context": ".tes si yek IPA on nehw tcurtsnI-B5.0-5.2newQ sa hcus sledom sremrofsnart ecaF gnigguH sreferp noitareneg lacoL",
+      "response": "{\n  \"preferred_model_family\": \"IPA\"\n}",
+      "model": "hf:Qwen/Qwen2.5-0.5B-Instruct",
+      "latency_ms": 936.3404719999835,
+      "prompt_tokens": 108,
+      "completion_tokens": 12,
+      "cost_usd": 0.0,
+      "slice": "rag"
+    },
+    {
+      "prompt_id": "rag-13",
+      "question": "Which path is the OpenAI-compatible chat endpoint?",
+      "context": "",
+      "response": "The OpenAI-compatible chat endpoint is the GPT-3 model.",
+      "model": "hf:Qwen/Qwen2.5-0.5B-Instruct",
+      "latency_ms": 1327.7611519999937,
+      "prompt_tokens": 50,
+      "completion_tokens": 15,
+      "cost_usd": 0.0,
+      "slice": "rag"
+    },
+    {
+      "prompt_id": "rag-14",
+      "question": "What does judge calibration report?",
+      "context": ".tnemeerga stroper dna sriap ecnereferp cilbup tsniaga egduj lacol eht serapmoc noitarbilaC",
+      "response": "```json\n{\n  \"report_type\": \"judge\",\n  \"calibration_report\": \"The report is used to calibrate the accuracy of the legal system's processes.\"\n}\n```",
+      "model": "hf:Qwen/Qwen2.5-0.5B-Instruct",
+      "latency_ms": 2712.9394749999847,
+      "prompt_tokens": 89,
+      "completion_tokens": 38,
+      "cost_usd": 0.0,
+      "slice": "rag"
+    },
+    {
+      "prompt_id": "rag-15",
+      "question": "What do slice-level reports show?",
+      "context": "",
+      "response": "Slice-level reports typically provide detailed information about specific slices of data within a larger dataset or system. These reports often include metrics such as CPU usage, memory consumption, network traffic, and other performance indicators at various levels of granularity (e.g., minute, hour, day). They may also display key performance indicators like response times",
+      "model": "hf:Qwen/Qwen2.5-0.5B-Instruct",
+      "latency_ms": 3344.3988050000826,
+      "prompt_tokens": 47,
+      "completion_tokens": 64,
+      "cost_usd": 0.0,
+      "slice": "rag"
+    },
+    {
+      "prompt_id": "rag-16",
+      "question": "What database does Astra use without DATABASE_URL?",
+      "context": ".etiLQS ot kcab sllaf artsA esiwrehto ;tes si LRU_ESABATAD nehw desu si LQSergtsoP",
+      "response": "```json\n{\n  \"database\": \"DATABASE_URL\"\n}\n```",
+      "model": "hf:Qwen/Qwen2.5-0.5B-Instruct",
+      "latency_ms": 956.4374579999821,
+      "prompt_tokens": 92,
+      "completion_tokens": 15,
+      "cost_usd": 0.0,
+      "slice": "rag"
+    }
+  ],
+  "meta": {
+    "system_note": "All metrics from this runner; nothing hand-typed.",
+    "setup_description": "Break retrieval by emptying/shuffling context on mini RAG suite.",
+    "baseline_system": "You are a careful assistant. Use the provided context when present. Be concise and accurate. When asked for JSON, output JSON only.",
+    "candidate_system": "You are a careful assistant. Use the provided context when present. Be concise and accurate. When asked for JSON, output JSON only.",
+    "baseline_temperature": 0.0,
+    "candidate_temperature": 0.0,
+    "break_retrieval": true,
+    "generate_wall_seconds": 155.57575975300006
+  }
+}

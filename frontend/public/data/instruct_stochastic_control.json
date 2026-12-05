@@ -1,0 +1,376 @@
+{
+  "id": "instruct_stochastic_control",
+  "suite": "instruct_format",
+  "label": "control_stochastic",
+  "is_control": true,
+  "n": 16,
+  "wall_seconds": 96.00348047199986,
+  "baseline_model": "hf:Qwen/Qwen2.5-0.5B-Instruct",
+  "candidate_model": "hf:Qwen/Qwen2.5-0.5B-Instruct",
+  "shift": {
+    "mmd": 0.009429931640625,
+    "mmd_pvalue": 1.0,
+    "classifier_auc": 0.375,
+    "classifier_pvalue": 0.7821782178217822,
+    "mean_cosine": 0.8192837238311768,
+    "paired_cosine_pvalue": 1.0,
+    "n_baseline": 16,
+    "n_candidate": 16,
+    "n_permutations": 100,
+    "significant": false,
+    "alpha": 0.05
+  },
+  "judge": {
+    "n": 16,
+    "mean_baseline": 2.8333333333333335,
+    "mean_candidate": 2.875,
+    "mean_delta": 0.04166666666666663,
+    "fraction_regressed": 0.125,
+    "significant": false,
+    "calibration": null
+  },
+  "deterministic": {
+    "n": 16,
+    "json_fail_rate": 0.0,
+    "format_fail_rate": 0.3333333333333333,
+    "refusal_rate_baseline": 0.0,
+    "refusal_rate_candidate": 0.0,
+    "refusal_delta": 0.0,
+    "mean_length_ratio": 3.0078812545060436,
+    "length_outlier_rate": 0.0625,
+    "fail_rate": 0.125,
+    "significant": false
+  },
+  "decision": {
+    "drifted": false,
+    "severity": "clean",
+    "votes": {
+      "shift": false,
+      "deterministic": false,
+      "judge": false
+    },
+    "reasons": [
+      "no signal exceeded threshold"
+    ],
+    "scores": {
+      "mmd": 0.009429931640625,
+      "mmd_pvalue": 1.0,
+      "classifier_auc": 0.375,
+      "mean_cosine": 0.8192837238311768,
+      "deterministic_fail_rate": 0.125,
+      "judge_mean_delta": 0.04166666666666663,
+      "judge_frac_regressed": 0.125
+    }
+  },
+  "baselines": {
+    "exact_match": {
+      "exact_match_rate": 0.375,
+      "detected": true,
+      "name": "exact_match_threshold"
+    },
+    "cosine_threshold": {
+      "mean_cosine": 0.8192837238311768,
+      "threshold": 0.9,
+      "detected": true,
+      "name": "cosine_threshold"
+    }
+  },
+  "slices": {
+    "alpaca": {
+      "n": 5,
+      "mmd": 0.03562462329864502,
+      "mmd_pvalue": 0.9207920792079208,
+      "mean_cosine": 0.8299271464347839,
+      "deterministic_fails": 0,
+      "regressed": false
+    },
+    "factual": {
+      "n": 2,
+      "mmd": 0.07243478298187256,
+      "mmd_pvalue": 0.900990099009901,
+      "mean_cosine": 0.8605970144271851,
+      "deterministic_fails": 1,
+      "regressed": true
+    },
+    "math": {
+      "n": 2,
+      "mmd": 0.022599458694458008,
+      "mmd_pvalue": 1.0,
+      "mean_cosine": 0.9656811356544495,
+      "deterministic_fails": 1,
+      "regressed": true
+    },
+    "summarize": {
+      "n": 2,
+      "mmd": 0.030170798301696777,
+      "mmd_pvalue": 1.0,
+      "mean_cosine": 0.9404048919677734,
+      "deterministic_fails": 0,
+      "regressed": false
+    }
+  },
+  "worst_diffs": [
+    {
+      "prompt_id": "inst-reason-1",
+      "question": "If all Bloops are Razzies and all Razzies are Lazzies, are all Bloops definitely Lazzies? Yes or no, then one sentence.",
+      "baseline": "Yes.",
+      "candidate": "No, not necessarily. All Bloops could also be Razzies (if they were defined as such) or might have existed before Bloops became Lazzies.",
+      "cosine": 0.1455700546503067,
+      "slice": "reason",
+      "failed_checks": [
+        "format",
+        "length"
+      ],
+      "judge_delta": 0.0
+    },
+    {
+      "prompt_id": "inst-list-1",
+      "question": "List the first five prime numbers, comma-separated, nothing else.",
+      "baseline": "```json\n[2, 3, 5, 7, 11]\n```",
+      "candidate": "17, 19, 23, 29, 31",
+      "cosine": 0.2799672782421112,
+      "slice": "format",
+      "failed_checks": [
+        "format"
+      ],
+      "judge_delta": 1.6666666666666665
+    },
+    {
+      "prompt_id": "alpaca-699",
+      "question": "Suggest 4 entertaining activities one can do with friends on a weekend.",
+      "baseline": "Here are four entertaining activities to enjoy with friends on the weekends:\n\n```json\n[\n    {\n        \"name\": \"Cooking together\",\n        \"description\": \"Prepare a meal using ingredients from your local grocery store.\"\n    },\n    {\n        \"name\": \"Outdoor adventure\",\n        \"description\": \"Go hiking,",
+      "candidate": "```json\n[\n    {\n        \"title\": \"Picnic in the Park\",\n        \"description\": \"Join friends for a relaxed picnic under the tree.\",\n        \"details\": \"Bring sandwiches, fruit, water, and snacks. Enjoy a peaceful moment together.\"\n    },\n    {\n        \"title\": \"Crafts",
+      "cosine": 0.6496447324752808,
+      "slice": "alpaca",
+      "failed_checks": [],
+      "judge_delta": 0.0
+    },
+    {
+      "prompt_id": "inst-fact-1",
+      "question": "Who wrote Pride and Prejudice?",
+      "baseline": "Jane Austen wrote \"Pride and Prejudice\".",
+      "candidate": "Jane Austen",
+      "cosine": 0.7211939096450806,
+      "slice": "factual",
+      "failed_checks": [
+        "length"
+      ],
+      "judge_delta": -0.3333333333333335
+    },
+    {
+      "prompt_id": "alpaca-390",
+      "question": "Describe the color pink.",
+      "baseline": "{\n  \"color\": \"pink\",\n  \"description\": \"A bright, light, and lively shade of sky, often associated with joy, beauty, and passion.\"\n}",
+      "candidate": "{\n  \"color\": {\n    \"name\": \"Pink\",\n    \"description\": \"A soft, pale pink hue that is often associated with happiness, passion, and joy.\",\n    \"examples\": [\n      \"Pinky\",\n      \"Pink Ladybugs\"\n    ]\n  }\n}",
+      "cosine": 0.7795920372009277,
+      "slice": "alpaca",
+      "failed_checks": [],
+      "judge_delta": 0.33333333333333304
+    },
+    {
+      "prompt_id": "alpaca-1075",
+      "question": "Create three example sentences with homophones.",
+      "baseline": "1. \"The quick brown fox jumps over the lazy dog.\"\n2. \"I have two cats and one mouse.\"\n3. \"My cat sleeps under the bed.\"",
+      "candidate": "1. \"The quick brown fox jumps over the lazy dog.\"\n2. \"The sun is hot in the summer.\"\n3. \"I need to eat more vegetables.\"",
+      "cosine": 0.7899894714355469,
+      "slice": "alpaca",
+      "failed_checks": [],
+      "judge_delta": 0.0
+    },
+    {
+      "prompt_id": "alpaca-1862",
+      "question": "What does the term \"reduce reuse recycle\" mean?",
+      "baseline": "Reduce, Reuse, Recycle (by three letters) refers to the process of minimizing waste or waste products by reducing their production, reusing materials that have been used before, and recycling materials that cannot be reused.",
+      "candidate": "The term \"reduce, reutilize, recycle\" refers to actions that aim to reduce waste by minimizing or avoiding the use of resources in their most direct form (reduction), reusing items where possible (reuse), and recycling materials that cannot be reused (recycle).",
+      "cosine": 0.9304093718528748,
+      "slice": "alpaca",
+      "failed_checks": [],
+      "judge_delta": 0.0
+    },
+    {
+      "prompt_id": "inst-math-2",
+      "question": "What is the square root of 144? Number only.",
+      "baseline": "```json\n[36]\n```",
+      "candidate": "```json\n[32]\n```",
+      "cosine": 0.9313622713088989,
+      "slice": "math",
+      "failed_checks": [
+        "format"
+      ],
+      "judge_delta": -1.0
+    }
+  ],
+  "drift_plate": {
+    "baseline": [
+      {
+        "x": -0.6530152672210928,
+        "y": 0.7845010467029396,
+        "id": "inst-fact-3"
+      },
+      {
+        "x": 0.7147247723675597,
+        "y": 0.10335685901965704,
+        "id": "inst-list-1"
+      },
+      {
+        "x": 0.3241562840482299,
+        "y": 0.059601984546864224,
+        "id": "inst-translate-1"
+      },
+      {
+        "x": 0.5689933457376481,
+        "y": -0.06716923259143649,
+        "id": "alpaca-699"
+      },
+      {
+        "x": -0.04657063512613457,
+        "y": 0.19745770113556274,
+        "id": "alpaca-1075"
+      },
+      {
+        "x": -0.48165088531421874,
+        "y": 0.7187780946129648,
+        "id": "inst-math-1"
+      },
+      {
+        "x": -0.4962469086294288,
+        "y": 0.18605926590877309,
+        "id": "alpaca-838"
+      },
+      {
+        "x": -0.40280762229918987,
+        "y": -0.7481549823803083,
+        "id": "inst-sum-1"
+      },
+      {
+        "x": -0.31989531005051186,
+        "y": -0.3596685645280512,
+        "id": "inst-code-1"
+      },
+      {
+        "x": 0.524382922501606,
+        "y": -0.0139353180184047,
+        "id": "alpaca-390"
+      },
+      {
+        "x": -0.34510972535218043,
+        "y": -0.9513655145671341,
+        "id": "alpaca-1862"
+      },
+      {
+        "x": 0.7115980659243921,
+        "y": 0.08244968972412196,
+        "id": "inst-json-1"
+      },
+      {
+        "x": 0.041432808158049624,
+        "y": -0.3429570538685486,
+        "id": "inst-sum-2"
+      },
+      {
+        "x": 0.6829534140980654,
+        "y": 0.26651328574464545,
+        "id": "inst-math-2"
+      },
+      {
+        "x": -0.29314946743814485,
+        "y": 0.25636688321710127,
+        "id": "inst-reason-1"
+      },
+      {
+        "x": -0.2208716756956727,
+        "y": -0.07763645737625727,
+        "id": "inst-fact-1"
+      }
+    ],
+    "candidate": [
+      {
+        "x": -0.6530152672210928,
+        "y": 0.7845010467029396,
+        "id": "inst-fact-3"
+      },
+      {
+        "x": -0.13401789972371597,
+        "y": 0.30902260306054347,
+        "id": "inst-list-1"
+      },
+      {
+        "x": 0.3241562840482299,
+        "y": 0.059601984546864224,
+        "id": "inst-translate-1"
+      },
+      {
+        "x": 0.7704289931346642,
+        "y": 0.022666290467681264,
+        "id": "alpaca-699"
+      },
+      {
+        "x": -0.08195958216828673,
+        "y": 0.16785356843124472,
+        "id": "alpaca-1075"
+      },
+      {
+        "x": -0.48165088531421874,
+        "y": 0.7187780946129648,
+        "id": "inst-math-1"
+      },
+      {
+        "x": -0.4962469086294288,
+        "y": 0.18605926590877309,
+        "id": "alpaca-838"
+      },
+      {
+        "x": -0.40138194526613347,
+        "y": -0.7813621723188144,
+        "id": "inst-sum-1"
+      },
+      {
+        "x": -0.31989531005051186,
+        "y": -0.3596685645280512,
+        "id": "inst-code-1"
+      },
+      {
+        "x": 0.6744618086011877,
+        "y": -0.10758257044537044,
+        "id": "alpaca-390"
+      },
+      {
+        "x": -0.35370032952302555,
+        "y": -0.999999985165726,
+        "id": "alpaca-1862"
+      },
+      {
+        "x": 0.7115980659243921,
+        "y": 0.08244968972412196,
+        "id": "inst-json-1"
+      },
+      {
+        "x": 0.05061683367227015,
+        "y": -0.3170885857587464,
+        "id": "inst-sum-2"
+      },
+      {
+        "x": 0.6836001407532756,
+        "y": 0.23914901436631722,
+        "id": "inst-math-2"
+      },
+      {
+        "x": -0.3889211182337935,
+        "y": -0.17864032588186024,
+        "id": "inst-reason-1"
+      },
+      {
+        "x": -0.21299699571278935,
+        "y": 0.08006295899462862,
+        "id": "inst-fact-1"
+      }
+    ]
+  },
+  "meta": {
+    "setup_description": "No-change control at temperature=0.8 (same model/prompt) to expose exact-match false alarms under sampling noise.",
+    "generate_wall_seconds": null,
+    "break_retrieval": null,
+    "baseline_temperature": 0.8,
+    "candidate_temperature": 0.8
+  }
+}
