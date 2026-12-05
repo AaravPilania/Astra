@@ -35,6 +35,9 @@ models/
 !astra/assets/judge_lora/**
 !astra/assets/judge_lora/**/*.safetensors
 !astra/assets/pref_ranker.joblib
+# Resume checkpoints / sweep backups can be large — keep local unless explicitly added
+astra/assets/judge_lora_ckpt/
+astra/assets/judge_lora_baseline_bak/
 
 # Large raw downloads
 data/raw/
