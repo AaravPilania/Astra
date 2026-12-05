@@ -1,7 +1,6 @@
 """FastAPI application."""
 
-import json
-from typing import List, Optional
+from typing import Optional
 from uuid import UUID
 
 from fastapi import Depends, FastAPI, HTTPException
@@ -11,13 +10,7 @@ from sqlalchemy.orm import Session
 from sse_starlette.sse import EventSourceResponse
 
 from astra.evaluator.runner import RegressionRunner
-from astra.models import (
-    InferenceProvider,
-    InferenceRecord,
-    RegressionReport,
-    TestCase,
-    TestSuite,
-)
+from astra.models import InferenceProvider, InferenceRecord, RegressionReport, TestSuite
 from astra.storage.database import get_db
 from astra.storage.repositories import (
     InferenceRepository,
@@ -70,7 +63,7 @@ async def get_inferences(
     limit: int = 100,
     offset: int = 0,
     session: Session = Depends(get_session),
-) -> List[InferenceRecord]:
+) -> list[InferenceRecord]:
     """Get inference records for a project."""
     repo = InferenceRepository(session)
     return repo.get_by_project(project_id, limit=limit, offset=offset)
@@ -104,7 +97,7 @@ async def get_suite(
 async def get_suites_by_project(
     project_id: str,
     session: Session = Depends(get_session),
-) -> List[TestSuite]:
+) -> list[TestSuite]:
     """Get all test suites for a project."""
     repo = TestSuiteRepository(session)
     return repo.get_by_project(project_id)
@@ -117,10 +110,10 @@ class RunEvaluationRequest(BaseModel):
     suite_id: UUID
     baseline_model: str
     candidate_model: str
-    baseline_prompts: List[str]
-    baseline_responses: List[str]
-    candidate_prompts: List[str]
-    candidate_responses: List[str]
+    baseline_prompts: list[str]
+    baseline_responses: list[str]
+    candidate_prompts: list[str]
+    candidate_responses: list[str]
     judge_model: Optional[str] = "qwen2.5:0.5b"
     judge_provider: Optional[InferenceProvider] = InferenceProvider.OLLAMA
 
@@ -186,7 +179,7 @@ async def get_reports_by_project(
     project_id: str,
     limit: int = 50,
     session: Session = Depends(get_session),
-) -> List[RegressionReport]:
+) -> list[RegressionReport]:
     """Get regression reports for a project."""
     repo = RegressionReportRepository(session)
     return repo.get_by_project(project_id, limit=limit)

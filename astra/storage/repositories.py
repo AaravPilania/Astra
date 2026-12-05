@@ -35,7 +35,7 @@ class InferenceRepository:
             cost_usd=record.cost_usd,
             tokens_prompt=record.tokens_prompt,
             tokens_completion=record.tokens_completion,
-            metadata=record.metadata,
+            extra_metadata=record.metadata,
         )
         self.session.add(orm_record)
         self.session.commit()
@@ -74,7 +74,7 @@ class InferenceRepository:
             cost_usd=orm.cost_usd,
             tokens_prompt=orm.tokens_prompt,
             tokens_completion=orm.tokens_completion,
-            metadata=orm.metadata,
+            metadata=orm.extra_metadata,
         )
 
 
@@ -120,9 +120,7 @@ class TestSuiteRepository:
     def get_by_project(self, project_id: str) -> List[TestSuite]:
         """Get all test suites for a project."""
         suites = (
-            self.session.query(TestSuiteORM)
-            .filter(TestSuiteORM.project_id == project_id)
-            .all()
+            self.session.query(TestSuiteORM).filter(TestSuiteORM.project_id == project_id).all()
         )
         return [self._to_model(s) for s in suites]
 
@@ -134,7 +132,7 @@ class TestSuiteRepository:
                 suite_id=tc.suite_id,
                 prompt=tc.prompt,
                 expected_response=tc.expected_response,
-                metadata=tc.metadata,
+                metadata=tc.extra_metadata,
                 created_at=tc.created_at,
             )
             for tc in orm.test_cases
@@ -169,7 +167,7 @@ class RegressionReportRepository:
             checks=[c.model_dump() for c in report.checks],
             overall_passed=1 if report.overall_passed else 0,
             summary=report.summary,
-            metadata=report.metadata,
+            extra_metadata=report.metadata,
         )
         self.session.add(orm_report)
         self.session.commit()
@@ -217,5 +215,5 @@ class RegressionReportRepository:
             checks=checks,
             overall_passed=bool(orm.overall_passed),
             summary=orm.summary,
-            metadata=orm.metadata,
+            metadata=orm.extra_metadata,
         )
