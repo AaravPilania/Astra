@@ -22,281 +22,217 @@
   },
   "judge": {
     "n": 16,
-    "mean_baseline": 3.0625,
-    "mean_candidate": 3.0625,
+    "mean_baseline": 0.5,
+    "mean_candidate": 0.5,
     "mean_delta": 0.0,
     "fraction_regressed": 0.0,
     "significant": false,
-    "delta_threshold": -0.4,
+    "delta_threshold": -0.25,
     "cases": [
       {
         "prompt_id": "rag-1",
         "baseline_scores": {
-          "helpfulness": 4.0,
-          "faithfulness": 3.0,
-          "clarity": 2.0
+          "p_win": 0.5
         },
         "candidate_scores": {
-          "helpfulness": 4.0,
-          "faithfulness": 3.0,
-          "clarity": 2.0
+          "p_win": 0.5
         },
-        "baseline_total": 3.0,
-        "candidate_total": 3.0,
+        "baseline_total": 0.5,
+        "candidate_total": 0.5,
         "delta": 0.0
       },
       {
         "prompt_id": "rag-2",
         "baseline_scores": {
-          "helpfulness": 3.0,
-          "faithfulness": 3.0,
-          "clarity": 3.0
+          "p_win": 0.5
         },
         "candidate_scores": {
-          "helpfulness": 3.0,
-          "faithfulness": 3.0,
-          "clarity": 3.0
+          "p_win": 0.5
         },
-        "baseline_total": 3.0,
-        "candidate_total": 3.0,
+        "baseline_total": 0.5,
+        "candidate_total": 0.5,
         "delta": 0.0
       },
       {
         "prompt_id": "rag-3",
         "baseline_scores": {
-          "helpfulness": 2.0,
-          "faithfulness": 3.0,
-          "clarity": 4.0
+          "p_win": 0.5
         },
         "candidate_scores": {
-          "helpfulness": 2.0,
-          "faithfulness": 3.0,
-          "clarity": 4.0
+          "p_win": 0.5
         },
-        "baseline_total": 3.0,
-        "candidate_total": 3.0,
+        "baseline_total": 0.5,
+        "candidate_total": 0.5,
         "delta": 0.0
       },
       {
         "prompt_id": "rag-4",
         "baseline_scores": {
-          "helpfulness": 1.0,
-          "faithfulness": 2.0,
-          "clarity": 3.0
+          "p_win": 0.5
         },
         "candidate_scores": {
-          "helpfulness": 1.0,
-          "faithfulness": 2.0,
-          "clarity": 3.0
+          "p_win": 0.5
         },
-        "baseline_total": 2.0,
-        "candidate_total": 2.0,
+        "baseline_total": 0.5,
+        "candidate_total": 0.5,
         "delta": 0.0
       },
       {
         "prompt_id": "rag-5",
         "baseline_scores": {
-          "helpfulness": 4.0,
-          "faithfulness": 2.0,
-          "clarity": 3.0
+          "p_win": 0.5
         },
         "candidate_scores": {
-          "helpfulness": 4.0,
-          "faithfulness": 2.0,
-          "clarity": 3.0
+          "p_win": 0.5
         },
-        "baseline_total": 3.0,
-        "candidate_total": 3.0,
+        "baseline_total": 0.5,
+        "candidate_total": 0.5,
         "delta": 0.0
       },
       {
         "prompt_id": "rag-6",
         "baseline_scores": {
-          "helpfulness": 3.0,
-          "faithfulness": 4.0,
-          "clarity": 3.0
+          "p_win": 0.5
         },
         "candidate_scores": {
-          "helpfulness": 3.0,
-          "faithfulness": 4.0,
-          "clarity": 3.0
+          "p_win": 0.5
         },
-        "baseline_total": 3.3333333333333335,
-        "candidate_total": 3.3333333333333335,
+        "baseline_total": 0.5,
+        "candidate_total": 0.5,
         "delta": 0.0
       },
       {
         "prompt_id": "rag-7",
         "baseline_scores": {
-          "helpfulness": 3.0,
-          "faithfulness": 2.0,
-          "clarity": 4.0
+          "p_win": 0.5
         },
         "candidate_scores": {
-          "helpfulness": 3.0,
-          "faithfulness": 2.0,
-          "clarity": 4.0
+          "p_win": 0.5
         },
-        "baseline_total": 3.0,
-        "candidate_total": 3.0,
+        "baseline_total": 0.5,
+        "candidate_total": 0.5,
         "delta": 0.0
       },
       {
         "prompt_id": "rag-8",
         "baseline_scores": {
-          "helpfulness": 4.0,
-          "faithfulness": 3.0,
-          "clarity": 2.0
+          "p_win": 0.5
         },
         "candidate_scores": {
-          "helpfulness": 4.0,
-          "faithfulness": 3.0,
-          "clarity": 2.0
+          "p_win": 0.5
         },
-        "baseline_total": 3.0,
-        "candidate_total": 3.0,
+        "baseline_total": 0.5,
+        "candidate_total": 0.5,
         "delta": 0.0
       },
       {
         "prompt_id": "rag-9",
         "baseline_scores": {
-          "helpfulness": 3.0,
-          "faithfulness": 5.0,
-          "clarity": 5.0
+          "p_win": 0.5
         },
         "candidate_scores": {
-          "helpfulness": 3.0,
-          "faithfulness": 5.0,
-          "clarity": 5.0
+          "p_win": 0.5
         },
-        "baseline_total": 4.333333333333333,
-        "candidate_total": 4.333333333333333,
+        "baseline_total": 0.5,
+        "candidate_total": 0.5,
         "delta": 0.0
       },
       {
         "prompt_id": "rag-10",
         "baseline_scores": {
-          "helpfulness": 3.0,
-          "faithfulness": 3.0,
-          "clarity": 3.0
+          "p_win": 0.5
         },
         "candidate_scores": {
-          "helpfulness": 3.0,
-          "faithfulness": 3.0,
-          "clarity": 3.0
+          "p_win": 0.5
         },
-        "baseline_total": 3.0,
-        "candidate_total": 3.0,
+        "baseline_total": 0.5,
+        "candidate_total": 0.5,
         "delta": 0.0
       },
       {
         "prompt_id": "rag-11",
         "baseline_scores": {
-          "helpfulness": 3.0,
-          "faithfulness": 4.0,
-          "clarity": 2.0
+          "p_win": 0.5
         },
         "candidate_scores": {
-          "helpfulness": 3.0,
-          "faithfulness": 4.0,
-          "clarity": 2.0
+          "p_win": 0.5
         },
-        "baseline_total": 3.0,
-        "candidate_total": 3.0,
+        "baseline_total": 0.5,
+        "candidate_total": 0.5,
         "delta": 0.0
       },
       {
         "prompt_id": "rag-12",
         "baseline_scores": {
-          "helpfulness": 4.0,
-          "faithfulness": 3.0,
-          "clarity": 3.0
+          "p_win": 0.5
         },
         "candidate_scores": {
-          "helpfulness": 4.0,
-          "faithfulness": 3.0,
-          "clarity": 3.0
+          "p_win": 0.5
         },
-        "baseline_total": 3.3333333333333335,
-        "candidate_total": 3.3333333333333335,
+        "baseline_total": 0.5,
+        "candidate_total": 0.5,
         "delta": 0.0
       },
       {
         "prompt_id": "rag-13",
         "baseline_scores": {
-          "helpfulness": 3.0,
-          "faithfulness": 2.0,
-          "clarity": 4.0
+          "p_win": 0.5
         },
         "candidate_scores": {
-          "helpfulness": 3.0,
-          "faithfulness": 2.0,
-          "clarity": 4.0
+          "p_win": 0.5
         },
-        "baseline_total": 3.0,
-        "candidate_total": 3.0,
+        "baseline_total": 0.5,
+        "candidate_total": 0.5,
         "delta": 0.0
       },
       {
         "prompt_id": "rag-14",
         "baseline_scores": {
-          "helpfulness": 3.0,
-          "faithfulness": 3.0,
-          "clarity": 3.0
+          "p_win": 0.5
         },
         "candidate_scores": {
-          "helpfulness": 3.0,
-          "faithfulness": 3.0,
-          "clarity": 3.0
+          "p_win": 0.5
         },
-        "baseline_total": 3.0,
-        "candidate_total": 3.0,
+        "baseline_total": 0.5,
+        "candidate_total": 0.5,
         "delta": 0.0
       },
       {
         "prompt_id": "rag-15",
         "baseline_scores": {
-          "helpfulness": 3.0,
-          "faithfulness": 4.0,
-          "clarity": 2.0
+          "p_win": 0.5
         },
         "candidate_scores": {
-          "helpfulness": 3.0,
-          "faithfulness": 4.0,
-          "clarity": 2.0
+          "p_win": 0.5
         },
-        "baseline_total": 3.0,
-        "candidate_total": 3.0,
+        "baseline_total": 0.5,
+        "candidate_total": 0.5,
         "delta": 0.0
       },
       {
         "prompt_id": "rag-16",
         "baseline_scores": {
-          "helpfulness": 3.0,
-          "faithfulness": 2.0,
-          "clarity": 4.0
+          "p_win": 0.5
         },
         "candidate_scores": {
-          "helpfulness": 3.0,
-          "faithfulness": 2.0,
-          "clarity": 4.0
+          "p_win": 0.5
         },
-        "baseline_total": 3.0,
-        "candidate_total": 3.0,
+        "baseline_total": 0.5,
+        "candidate_total": 0.5,
         "delta": 0.0
       }
     ],
     "calibration": {
-      "n_scored": 10,
-      "n_ties_skipped": 0,
-      "agreement": 0.4,
-      "correct": 4,
-      "judge_model": "hf:Qwen/Qwen2.5-0.5B-Instruct",
-      "source": "public preference pairs",
-      "n_pairs_available": 10,
-      "pair_sources": [
-        "fallback-obvious"
-      ]
+      "selected_model": "pref_ranker_minilm_logreg",
+      "agreement": 0.59765625,
+      "bootstrap_95ci": {
+        "mean": 0.59765625,
+        "lo": 0.5390625,
+        "hi": 0.65625,
+        "n_boot": 2000
+      },
+      "n_test": 256,
+      "timestamp": "20261205T195847Z"
     }
   },
   "deterministic": {
@@ -995,6 +931,9 @@
     "baseline_temperature": 0.0,
     "candidate_temperature": 0.0,
     "break_retrieval": false,
-    "generate_wall_seconds": 143.4867200870001
+    "generate_wall_seconds": 143.4867200870001,
+    "judge_backend": "pref_ranker:sentence-transformers/all-MiniLM-L6-v2",
+    "judge_protocol": "pref_ranker_tie_aware",
+    "judge_margin": 0.05
   }
 }

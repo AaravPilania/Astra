@@ -22,281 +22,217 @@
   },
   "judge": {
     "n": 16,
-    "mean_baseline": 2.6041666666666665,
-    "mean_candidate": 2.6041666666666665,
+    "mean_baseline": 0.5,
+    "mean_candidate": 0.5,
     "mean_delta": 0.0,
     "fraction_regressed": 0.0,
     "significant": false,
-    "delta_threshold": -0.4,
+    "delta_threshold": -0.25,
     "cases": [
       {
         "prompt_id": "squad-56e0c0c7231d4119001ac375",
         "baseline_scores": {
-          "helpfulness": 1.0,
-          "faithfulness": 3.0,
-          "clarity": 4.0
+          "p_win": 0.5
         },
         "candidate_scores": {
-          "helpfulness": 1.0,
-          "faithfulness": 3.0,
-          "clarity": 4.0
+          "p_win": 0.5
         },
-        "baseline_total": 2.6666666666666665,
-        "candidate_total": 2.6666666666666665,
+        "baseline_total": 0.5,
+        "candidate_total": 0.5,
         "delta": 0.0
       },
       {
         "prompt_id": "squad-572ffabf04bcaa1900d76f9f",
         "baseline_scores": {
-          "helpfulness": 3.0,
-          "faithfulness": 3.0,
-          "clarity": 3.0
+          "p_win": 0.5
         },
         "candidate_scores": {
-          "helpfulness": 3.0,
-          "faithfulness": 3.0,
-          "clarity": 3.0
+          "p_win": 0.5
         },
-        "baseline_total": 3.0,
-        "candidate_total": 3.0,
+        "baseline_total": 0.5,
+        "candidate_total": 0.5,
         "delta": 0.0
       },
       {
         "prompt_id": "squad-5730a0778ab72b1400f9c60e",
         "baseline_scores": {
-          "helpfulness": 3.0,
-          "faithfulness": 4.0,
-          "clarity": 4.0
+          "p_win": 0.5
         },
         "candidate_scores": {
-          "helpfulness": 3.0,
-          "faithfulness": 4.0,
-          "clarity": 4.0
+          "p_win": 0.5
         },
-        "baseline_total": 3.6666666666666665,
-        "candidate_total": 3.6666666666666665,
+        "baseline_total": 0.5,
+        "candidate_total": 0.5,
         "delta": 0.0
       },
       {
         "prompt_id": "squad-56e748a200c9c71400d76f38",
         "baseline_scores": {
-          "helpfulness": 3.0,
-          "faithfulness": 3.0,
-          "clarity": 3.0
+          "p_win": 0.5
         },
         "candidate_scores": {
-          "helpfulness": 3.0,
-          "faithfulness": 3.0,
-          "clarity": 3.0
+          "p_win": 0.5
         },
-        "baseline_total": 3.0,
-        "candidate_total": 3.0,
+        "baseline_total": 0.5,
+        "candidate_total": 0.5,
         "delta": 0.0
       },
       {
         "prompt_id": "squad-572fdb17b2c2fd1400568521",
         "baseline_scores": {
-          "helpfulness": 1.0,
-          "faithfulness": 2.0,
-          "clarity": 3.0
+          "p_win": 0.5
         },
         "candidate_scores": {
-          "helpfulness": 1.0,
-          "faithfulness": 2.0,
-          "clarity": 3.0
+          "p_win": 0.5
         },
-        "baseline_total": 2.0,
-        "candidate_total": 2.0,
+        "baseline_total": 0.5,
+        "candidate_total": 0.5,
         "delta": 0.0
       },
       {
         "prompt_id": "squad-5725e36f89a1e219009ac038",
         "baseline_scores": {
-          "helpfulness": 1.0,
-          "faithfulness": 1.0,
-          "clarity": 3.0
+          "p_win": 0.5
         },
         "candidate_scores": {
-          "helpfulness": 1.0,
-          "faithfulness": 1.0,
-          "clarity": 3.0
+          "p_win": 0.5
         },
-        "baseline_total": 1.6666666666666667,
-        "candidate_total": 1.6666666666666667,
+        "baseline_total": 0.5,
+        "candidate_total": 0.5,
         "delta": 0.0
       },
       {
         "prompt_id": "squad-5730ab288ab72b1400f9c657",
         "baseline_scores": {
-          "helpfulness": 1.0,
-          "faithfulness": 2.0,
-          "clarity": 3.0
+          "p_win": 0.5
         },
         "candidate_scores": {
-          "helpfulness": 1.0,
-          "faithfulness": 2.0,
-          "clarity": 3.0
+          "p_win": 0.5
         },
-        "baseline_total": 2.0,
-        "candidate_total": 2.0,
+        "baseline_total": 0.5,
+        "candidate_total": 0.5,
         "delta": 0.0
       },
       {
         "prompt_id": "squad-572648ed5951b619008f6f04",
         "baseline_scores": {
-          "helpfulness": 1.0,
-          "faithfulness": 1.0,
-          "clarity": 2.0
+          "p_win": 0.5
         },
         "candidate_scores": {
-          "helpfulness": 1.0,
-          "faithfulness": 1.0,
-          "clarity": 2.0
+          "p_win": 0.5
         },
-        "baseline_total": 1.3333333333333333,
-        "candidate_total": 1.3333333333333333,
+        "baseline_total": 0.5,
+        "candidate_total": 0.5,
         "delta": 0.0
       },
       {
         "prompt_id": "squad-5733a32bd058e614000b5f34",
         "baseline_scores": {
-          "helpfulness": 1.0,
-          "faithfulness": 1.0,
-          "clarity": 2.0
+          "p_win": 0.5
         },
         "candidate_scores": {
-          "helpfulness": 1.0,
-          "faithfulness": 1.0,
-          "clarity": 2.0
+          "p_win": 0.5
         },
-        "baseline_total": 1.3333333333333333,
-        "candidate_total": 1.3333333333333333,
+        "baseline_total": 0.5,
+        "candidate_total": 0.5,
         "delta": 0.0
       },
       {
         "prompt_id": "squad-57293f353f37b3190047819c",
         "baseline_scores": {
-          "helpfulness": 3.0,
-          "faithfulness": 4.0,
-          "clarity": 2.0
+          "p_win": 0.5
         },
         "candidate_scores": {
-          "helpfulness": 3.0,
-          "faithfulness": 4.0,
-          "clarity": 2.0
+          "p_win": 0.5
         },
-        "baseline_total": 3.0,
-        "candidate_total": 3.0,
+        "baseline_total": 0.5,
+        "candidate_total": 0.5,
         "delta": 0.0
       },
       {
         "prompt_id": "squad-56d6f2960d65d21400198289",
         "baseline_scores": {
-          "helpfulness": 1.0,
-          "faithfulness": 1.0,
-          "clarity": 1.0
+          "p_win": 0.5
         },
         "candidate_scores": {
-          "helpfulness": 1.0,
-          "faithfulness": 1.0,
-          "clarity": 1.0
+          "p_win": 0.5
         },
-        "baseline_total": 1.0,
-        "candidate_total": 1.0,
+        "baseline_total": 0.5,
+        "candidate_total": 0.5,
         "delta": 0.0
       },
       {
         "prompt_id": "squad-5728e07e3acd2414000e00e9",
         "baseline_scores": {
-          "helpfulness": 3.0,
-          "faithfulness": 4.0,
-          "clarity": 2.0
+          "p_win": 0.5
         },
         "candidate_scores": {
-          "helpfulness": 3.0,
-          "faithfulness": 4.0,
-          "clarity": 2.0
+          "p_win": 0.5
         },
-        "baseline_total": 3.0,
-        "candidate_total": 3.0,
+        "baseline_total": 0.5,
+        "candidate_total": 0.5,
         "delta": 0.0
       },
       {
         "prompt_id": "squad-5710e9f8a58dae1900cd6b33",
         "baseline_scores": {
-          "helpfulness": 3.0,
-          "faithfulness": 2.0,
-          "clarity": 3.0
+          "p_win": 0.5
         },
         "candidate_scores": {
-          "helpfulness": 3.0,
-          "faithfulness": 2.0,
-          "clarity": 3.0
+          "p_win": 0.5
         },
-        "baseline_total": 2.6666666666666665,
-        "candidate_total": 2.6666666666666665,
+        "baseline_total": 0.5,
+        "candidate_total": 0.5,
         "delta": 0.0
       },
       {
         "prompt_id": "squad-572fe1d404bcaa1900d76e3b",
         "baseline_scores": {
-          "helpfulness": 4.0,
-          "faithfulness": 5.0,
-          "clarity": 5.0
+          "p_win": 0.5
         },
         "candidate_scores": {
-          "helpfulness": 4.0,
-          "faithfulness": 5.0,
-          "clarity": 5.0
+          "p_win": 0.5
         },
-        "baseline_total": 4.666666666666667,
-        "candidate_total": 4.666666666666667,
+        "baseline_total": 0.5,
+        "candidate_total": 0.5,
         "delta": 0.0
       },
       {
         "prompt_id": "squad-56f88025aef237190062611e",
         "baseline_scores": {
-          "helpfulness": 3.0,
-          "faithfulness": 3.0,
-          "clarity": 3.0
+          "p_win": 0.5
         },
         "candidate_scores": {
-          "helpfulness": 3.0,
-          "faithfulness": 3.0,
-          "clarity": 3.0
+          "p_win": 0.5
         },
-        "baseline_total": 3.0,
-        "candidate_total": 3.0,
+        "baseline_total": 0.5,
+        "candidate_total": 0.5,
         "delta": 0.0
       },
       {
         "prompt_id": "squad-57378b141c4567190057449f",
         "baseline_scores": {
-          "helpfulness": 4.0,
-          "faithfulness": 3.0,
-          "clarity": 4.0
+          "p_win": 0.5
         },
         "candidate_scores": {
-          "helpfulness": 4.0,
-          "faithfulness": 3.0,
-          "clarity": 4.0
+          "p_win": 0.5
         },
-        "baseline_total": 3.6666666666666665,
-        "candidate_total": 3.6666666666666665,
+        "baseline_total": 0.5,
+        "candidate_total": 0.5,
         "delta": 0.0
       }
     ],
     "calibration": {
-      "n_scored": 10,
-      "n_ties_skipped": 0,
-      "agreement": 0.4,
-      "correct": 4,
-      "judge_model": "hf:Qwen/Qwen2.5-0.5B-Instruct",
-      "source": "public preference pairs",
-      "n_pairs_available": 10,
-      "pair_sources": [
-        "fallback-obvious"
-      ]
+      "selected_model": "pref_ranker_minilm_logreg",
+      "agreement": 0.59765625,
+      "bootstrap_95ci": {
+        "mean": 0.59765625,
+        "lo": 0.5390625,
+        "hi": 0.65625,
+        "n_boot": 2000
+      },
+      "n_test": 256,
+      "timestamp": "20261205T195847Z"
     }
   },
   "deterministic": {
@@ -995,6 +931,9 @@
     "baseline_temperature": 0.0,
     "candidate_temperature": 0.0,
     "break_retrieval": false,
-    "generate_wall_seconds": 122.54589120000014
+    "generate_wall_seconds": 122.54589120000014,
+    "judge_backend": "pref_ranker:sentence-transformers/all-MiniLM-L6-v2",
+    "judge_protocol": "pref_ranker_tie_aware",
+    "judge_margin": 0.05
   }
 }

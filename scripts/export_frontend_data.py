@@ -151,6 +151,32 @@ def main() -> None:
     if calib.exists():
         shutil.copy(calib, OUT / "judge_calibration.json")
 
+    # Judge training / eval artifacts (strip bulky per-pair details for the UI)
+    train_src = BENCH_DIR / "judge_train.json"
+    if train_src.exists():
+        shutil.copy(train_src, OUT / "judge_train.json")
+    eval_src = BENCH_DIR / "judge_eval.json"
+    if eval_src.exists():
+        raw = json.loads(eval_src.read_text())
+        slim_eval = {k: v for k, v in raw.items() if k not in {"base", "finetuned", "models"}}
+        for key in ("base", "finetuned"):
+            if key in raw:
+                slim_eval[key] = {
+                    kk: vv for kk, vv in raw[key].items() if kk != "details"
+                }
+        if "models" in raw:
+            slim_eval["models"] = {
+                name: {kk: vv for kk, vv in blob.items() if kk != "details"}
+                for name, blob in raw["models"].items()
+            }
+        (OUT / "judge_eval.json").write_text(json.dumps(slim_eval, indent=2))
+    # Also copy timestamped judge eval if present (stable name already above)
+    for stamped in sorted(BENCH_DIR.glob("judge_eval_*.json")):
+        shutil.copy(stamped, OUT / stamped.name)
+    compare_src = BENCH_DIR / "judge_benchmark_compare.json"
+    if compare_src.exists():
+        shutil.copy(compare_src, OUT / "judge_benchmark_compare.json")
+
     (OUT / "index.json").write_text(
         json.dumps(
             {

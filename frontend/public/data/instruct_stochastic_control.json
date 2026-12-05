@@ -22,12 +22,23 @@
   },
   "judge": {
     "n": 16,
-    "mean_baseline": 2.8333333333333335,
-    "mean_candidate": 2.875,
-    "mean_delta": 0.04166666666666663,
-    "fraction_regressed": 0.125,
-    "significant": false,
-    "calibration": null
+    "mean_baseline": 0.48129748785868287,
+    "mean_candidate": 0.5187025121413171,
+    "mean_delta": 0.0,
+    "fraction_regressed": 0.3125,
+    "significant": true,
+    "calibration": {
+      "selected_model": "pref_ranker_minilm_logreg",
+      "agreement": 0.59765625,
+      "bootstrap_95ci": {
+        "mean": 0.59765625,
+        "lo": 0.5390625,
+        "hi": 0.65625,
+        "n_boot": 2000
+      },
+      "n_test": 256,
+      "timestamp": "20261205T195847Z"
+    }
   },
   "deterministic": {
     "n": 16,
@@ -42,15 +53,15 @@
     "significant": false
   },
   "decision": {
-    "drifted": false,
-    "severity": "clean",
+    "drifted": true,
+    "severity": "watch",
     "votes": {
       "shift": false,
       "deterministic": false,
-      "judge": false
+      "judge": true
     },
     "reasons": [
-      "no signal exceeded threshold"
+      "judge mean_delta=+0.000, frac_regressed=31.25%"
     ],
     "scores": {
       "mmd": 0.009429931640625,
@@ -58,8 +69,8 @@
       "classifier_auc": 0.375,
       "mean_cosine": 0.8192837238311768,
       "deterministic_fail_rate": 0.125,
-      "judge_mean_delta": 0.04166666666666663,
-      "judge_frac_regressed": 0.125
+      "judge_mean_delta": 0.0,
+      "judge_frac_regressed": 0.3125
     }
   },
   "baselines": {

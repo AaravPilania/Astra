@@ -35,15 +35,29 @@ flowchart LR
 
 ## Honest headline numbers
 
-Produced by `scripts/run_seeded_regressions.py` + `scripts/run_benchmark.py`. Full tables and caveats: [`EXPERIMENTS.md`](EXPERIMENTS.md).
+Full tables and caveats: [`EXPERIMENTS.md`](EXPERIMENTS.md). Timestamped judge eval: `results/benchmark/judge_eval_20261205T195847Z.json`.
+
+### Preference judge (held-out MT-Bench, n=256)
+
+| Model | Agreement | 95% bootstrap CI |
+|---|---|---|
+| **MiniLM + LogReg pref ranker** (selected) | **0.598** | **[0.539, 0.656]** |
+| Baseline: zero-shot Qwen2.5-0.5B pairwise logprob | 0.430 | [0.371, 0.492] |
+
+Train: HelpSteer2 pairwise (4k, C-sweep on val). Test: MT-Bench turn=1 only — never trained on. Δ vs baseline **+0.168**. Scripts: `scripts/train_pref_ranker.py`, `scripts/eval_pref_models.py`.
+
+CPU LoRA on Qwen2.5-0.5B was started but **not shipped** (val loss rose after step 100; no checkpoint). See `results/benchmark/judge_train.json`.
+
+### Seeded regression detector (after pref-ranker judge)
 
 | Detector | Detection rate | False-alarm rate |
 |---|---|---|
-| **Astra combined** | **1.00** (5/5 seeded regressions) | **0.00** (0/4 controls) |
+| **Astra combined** | **1.00** (5/5) | **0.25** (1/4; stochastic control) |
+| Judge-only (pref ranker) | **0.80** (was 0.20 with rubric 0.5B) | 0.25 |
 | Exact-match baseline | 1.00 | 0.25 |
 | Cosine-threshold baseline | 1.00 | 0.25 |
 
-Median samples for the shift signal to fire: **5**. Median post-generate eval wall: **90.8 s** (includes local judge). Local judge agreement vs MT-Bench human winners: **0.375** (weak — reported, not hidden).
+Combined FAR rose from 0→0.25 because the stronger judge now votes on the T=0.8 stochastic control — reported honestly, not hidden.
 
 ## Real setups tested
 
@@ -89,9 +103,10 @@ Docker: `docker compose up --build` (SQLite by default; set `DATABASE_URL` for P
 
 ```bash
 python scripts/build_golden_suites.py
-python scripts/calibrate_judge.py
-python scripts/run_seeded_regressions.py --max-cases 16 --n-perm 100 --max-tokens 64
-python scripts/run_benchmark.py
+python scripts/build_judge_dataset.py
+python scripts/train_pref_ranker.py --train-n 4000
+python scripts/eval_pref_models.py
+python scripts/rescore_with_pref_ranker.py
 python scripts/export_frontend_data.py
 cd frontend && npm ci && npm run build
 pytest -q
@@ -99,8 +114,8 @@ pytest -q
 
 ## Resume bullets (from these numbers only)
 
-- Built **Astra**, an LLM regression detector combining paired-cosine / MMD shift tests, deterministic checks and a local LLM judge; on 5 seeded regressions across SQuAD, instruction and RAG suites it reached **100% detection with 0% false alarms**, vs exact-match and cosine-threshold baselines that false-alarmed on a T=0.8 no-change control (**25% FAR**).
-- Ran end-to-end capture + eval on **Qwen2.5-1.5B and 0.5B** (no API keys) across 9 real setups, calibrated the judge on **24 MT-Bench human judgments** (agreement 0.375), and shipped a dashboard that renders only committed eval JSON.
+- Trained a **MiniLM + logistic-regression preference ranker** on HelpSteer2 pairs and evaluated on a **held-out 256-pair MT-Bench** split (never trained on): **0.598 agreement [0.539, 0.656]** vs **0.430 [0.371, 0.492]** for zero-shot Qwen2.5-0.5B pairwise logprob (Δ **+0.168**).
+- Wired the ranker into Astra’s seeded regression suite: **judge-only detection 0.80** (up from 0.20); combined detection stayed **1.00** while combined FAR rose to **0.25** on the stochastic control — same FAR as exact-match, reported without hiding the tradeoff.
 
 ## Layout
 

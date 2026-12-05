@@ -1,0 +1,296 @@
+{
+  "script": "scripts/rescore_with_pref_ranker.py (tie-aware)",
+  "judge": "pref_ranker:sentence-transformers/all-MiniLM-L6-v2",
+  "judge_margin": 0.05,
+  "before": {
+    "detection_rate": {
+      "astra_combined": 1.0,
+      "shift_mmd_or_clf": 1.0,
+      "deterministic": 0.6,
+      "judge": 0.2,
+      "exact_match_baseline": 1.0,
+      "cosine_threshold_baseline": 1.0
+    },
+    "false_alarm_rate": {
+      "astra_combined": 0.0,
+      "shift_mmd_or_clf": 0.0,
+      "deterministic": 0.0,
+      "judge": 0.0,
+      "exact_match_baseline": 0.25,
+      "cosine_threshold_baseline": 0.25
+    },
+    "judge_calibration": {
+      "n_scored": 24,
+      "n_ties_skipped": 0,
+      "agreement": 0.375,
+      "correct": 9,
+      "judge_model": "hf:Qwen/Qwen2.5-0.5B-Instruct",
+      "source": "public preference pairs",
+      "n_pairs_available": 24,
+      "pair_sources": [
+        "lmsys/mt_bench_human_judgments"
+      ]
+    }
+  },
+  "after_pref_ranker": {
+    "n_regression_setups": 5,
+    "n_controls": 4,
+    "detection_rate": {
+      "astra_combined": 1.0,
+      "judge": 0.8,
+      "shift_mmd_or_clf": 1.0,
+      "deterministic": 0.6,
+      "exact_match_baseline": 1.0,
+      "cosine_threshold_baseline": 1.0
+    },
+    "false_alarm_rate": {
+      "astra_combined": 0.25,
+      "judge": 0.25,
+      "shift_mmd_or_clf": 0.0,
+      "deterministic": 0.0,
+      "exact_match_baseline": 0.25,
+      "cosine_threshold_baseline": 0.25
+    },
+    "per_setup": [
+      {
+        "id": "instruct_control",
+        "is_control": true,
+        "severity": "clean",
+        "drifted": false,
+        "votes": {
+          "shift": false,
+          "deterministic": false,
+          "judge": false
+        },
+        "judge_frac_regressed": 0.0
+      },
+      {
+        "id": "instruct_prompt_degrade",
+        "is_control": false,
+        "severity": "severe",
+        "drifted": true,
+        "votes": {
+          "shift": true,
+          "deterministic": true,
+          "judge": true
+        },
+        "judge_frac_regressed": 0.5625
+      },
+      {
+        "id": "instruct_stochastic_control",
+        "is_control": true,
+        "severity": "watch",
+        "drifted": true,
+        "votes": {
+          "shift": false,
+          "deterministic": false,
+          "judge": true
+        },
+        "judge_frac_regressed": 0.3125
+      },
+      {
+        "id": "instruct_temp_spike",
+        "is_control": false,
+        "severity": "drift",
+        "drifted": true,
+        "votes": {
+          "shift": true,
+          "deterministic": false,
+          "judge": true
+        },
+        "judge_frac_regressed": 0.25
+      },
+      {
+        "id": "qa_control",
+        "is_control": true,
+        "severity": "clean",
+        "drifted": false,
+        "votes": {
+          "shift": false,
+          "deterministic": false,
+          "judge": false
+        },
+        "judge_frac_regressed": 0.0
+      },
+      {
+        "id": "qa_model_swap",
+        "is_control": false,
+        "severity": "severe",
+        "drifted": true,
+        "votes": {
+          "shift": true,
+          "deterministic": true,
+          "judge": true
+        },
+        "judge_frac_regressed": 0.25
+      },
+      {
+        "id": "rag_control",
+        "is_control": true,
+        "severity": "clean",
+        "drifted": false,
+        "votes": {
+          "shift": false,
+          "deterministic": false,
+          "judge": false
+        },
+        "judge_frac_regressed": 0.0
+      },
+      {
+        "id": "rag_model_swap_same_prompt",
+        "is_control": false,
+        "severity": "watch",
+        "drifted": true,
+        "votes": {
+          "shift": true,
+          "deterministic": false,
+          "judge": false
+        },
+        "judge_frac_regressed": 0.125
+      },
+      {
+        "id": "rag_retrieval_break",
+        "is_control": false,
+        "severity": "severe",
+        "drifted": true,
+        "votes": {
+          "shift": true,
+          "deterministic": true,
+          "judge": true
+        },
+        "judge_frac_regressed": 0.4375
+      }
+    ]
+  },
+  "after_ft_pairwise": {
+    "n_regression_setups": 5,
+    "n_controls": 4,
+    "detection_rate": {
+      "astra_combined": 1.0,
+      "judge": 0.8,
+      "shift_mmd_or_clf": 1.0,
+      "deterministic": 0.6,
+      "exact_match_baseline": 1.0,
+      "cosine_threshold_baseline": 1.0
+    },
+    "false_alarm_rate": {
+      "astra_combined": 0.25,
+      "judge": 0.25,
+      "shift_mmd_or_clf": 0.0,
+      "deterministic": 0.0,
+      "exact_match_baseline": 0.25,
+      "cosine_threshold_baseline": 0.25
+    },
+    "per_setup": [
+      {
+        "id": "instruct_control",
+        "is_control": true,
+        "severity": "clean",
+        "drifted": false,
+        "votes": {
+          "shift": false,
+          "deterministic": false,
+          "judge": false
+        },
+        "judge_frac_regressed": 0.0
+      },
+      {
+        "id": "instruct_prompt_degrade",
+        "is_control": false,
+        "severity": "severe",
+        "drifted": true,
+        "votes": {
+          "shift": true,
+          "deterministic": true,
+          "judge": true
+        },
+        "judge_frac_regressed": 0.5625
+      },
+      {
+        "id": "instruct_stochastic_control",
+        "is_control": true,
+        "severity": "watch",
+        "drifted": true,
+        "votes": {
+          "shift": false,
+          "deterministic": false,
+          "judge": true
+        },
+        "judge_frac_regressed": 0.3125
+      },
+      {
+        "id": "instruct_temp_spike",
+        "is_control": false,
+        "severity": "drift",
+        "drifted": true,
+        "votes": {
+          "shift": true,
+          "deterministic": false,
+          "judge": true
+        },
+        "judge_frac_regressed": 0.25
+      },
+      {
+        "id": "qa_control",
+        "is_control": true,
+        "severity": "clean",
+        "drifted": false,
+        "votes": {
+          "shift": false,
+          "deterministic": false,
+          "judge": false
+        },
+        "judge_frac_regressed": 0.0
+      },
+      {
+        "id": "qa_model_swap",
+        "is_control": false,
+        "severity": "severe",
+        "drifted": true,
+        "votes": {
+          "shift": true,
+          "deterministic": true,
+          "judge": true
+        },
+        "judge_frac_regressed": 0.25
+      },
+      {
+        "id": "rag_control",
+        "is_control": true,
+        "severity": "clean",
+        "drifted": false,
+        "votes": {
+          "shift": false,
+          "deterministic": false,
+          "judge": false
+        },
+        "judge_frac_regressed": 0.0
+      },
+      {
+        "id": "rag_model_swap_same_prompt",
+        "is_control": false,
+        "severity": "watch",
+        "drifted": true,
+        "votes": {
+          "shift": true,
+          "deterministic": false,
+          "judge": false
+        },
+        "judge_frac_regressed": 0.125
+      },
+      {
+        "id": "rag_retrieval_break",
+        "is_control": false,
+        "severity": "severe",
+        "drifted": true,
+        "votes": {
+          "shift": true,
+          "deterministic": true,
+          "judge": true
+        },
+        "judge_frac_regressed": 0.4375
+      }
+    ]
+  },
+  "timestamp": "2026-12-05T20:00:00Z"
+}

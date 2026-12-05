@@ -4,10 +4,10 @@ Every number below is produced by a script in this repository. Re-run the chain 
 
 ```bash
 python scripts/build_golden_suites.py
-python scripts/calibrate_judge.py
-python scripts/run_seeded_regressions.py --max-cases 16 --n-perm 100 --max-tokens 64
-python scripts/rescore_shift.py            # after detector tweaks; no regen
-python scripts/run_benchmark.py
+python scripts/build_judge_dataset.py
+python scripts/train_pref_ranker.py --train-n 4000
+python scripts/eval_pref_models.py          # → results/benchmark/judge_eval_<UTC>.json
+python scripts/rescore_with_pref_ranker.py  # tie-aware judge on committed captures
 python scripts/export_frontend_data.py
 ```
 
@@ -30,19 +30,47 @@ Built by `scripts/build_golden_suites.py` → `data/suites/*.json`.
 
 Paid OpenAI adapters are optional; if `OPENAI_API_KEY` is missing the factory falls back to local HF.
 
-## Judge calibration
+## Preference judge (trained)
 
-Script: `scripts/calibrate_judge.py`  
-Artifact: `results/benchmark/judge_calibration.json`
+### Data
 
-| | |
-|---|---|
-| Preference source | `lmsys/mt_bench_human_judgments` (human split, turn=1) |
-| Pairs scored | 24 |
-| Local judge | `Qwen/Qwen2.5-0.5B-Instruct` |
-| Agreement vs human winner | **0.375** (9 / 24) |
+| Split | Source | n |
+|---|---|---|
+| Train | `nvidia/HelpSteer2` pairwise (helpfulness gap ≥ 1) | 4000 (CPU subsample) |
+| Val | HelpSteer2 validation | 256 (C-sweep only) |
+| Test | `lmsys/mt_bench_human_judgments` turn=1 decisive | **256 held out** |
 
-Caveat: a 0.5B judge is weak on MT-Bench-quality comparisons. Agreement is reported honestly and the judge vote is only one of three signals.
+Deduped by content hash across splits (`data/judge/MANIFEST.json`). MT-Bench is never used for training.
+
+### Held-out results
+
+Script: `scripts/eval_pref_models.py`  
+Artifact: `results/benchmark/judge_eval_20261205T195847Z.json` (also `judge_eval.json`)
+
+| Model | Agreement | 95% CI | Wall |
+|---|---|---|---|
+| **pref_ranker MiniLM+LogReg (C=0.1)** | **0.5977** | **[0.5391, 0.6562]** | 16s |
+| Baseline: Qwen2.5-0.5B pairwise logprob | 0.4297 | [0.3711, 0.4922] | 241s |
+
+Selected model beats baseline by **+0.168**. Val acc during C-sweep was only **0.559** (HelpSteer2) — transfer to MT-Bench is better than val suggested, but absolute agreement remains modest (~60%).
+
+### Historical rubric calibration (different protocol)
+
+`scripts/calibrate_judge.py` → `judge_calibration.json`: rubric scoring on **24** MT-Bench pairs, agreement **0.375**. Do not mix with the pairwise logprob / pref-ranker numbers.
+
+### LoRA attempt (not shipped)
+
+`scripts/train_judge.py` on CPU LoRA (r=8, 1500 pairs). History in `judge_train.json`: best **val_loss=0.6976 at step 100**, then **0.876 at step 150**. Process killed under budget; **no adapter weights**. Prefer the pref ranker.
+
+### After wiring pref ranker into seeded evals
+
+| Detector | Detection | FAR |
+|---|---|---|
+| Astra combined | 1.00 | **0.25** (was 0.00) |
+| Judge-only | **0.80** (was 0.20) | 0.25 |
+| Exact-match / cosine baselines | 1.00 | 0.25 |
+
+Combined FAR rose because the judge now fires on `instruct_stochastic_control`. T=0 identical controls stay clean (tie-aware).
 
 ## Seeded regression benchmark
 
@@ -63,18 +91,18 @@ Artifacts: `results/evals/*.json`, `results/benchmark/benchmark_summary.json`
 | `rag_model_swap_same_prompt` | model_swap | mini_rag | 1.5B → 0.5B | watch |
 | `instruct_stochastic_control` | control_stochastic | instruct_format | identical T=0.8 | clean |
 
-### Headline rates
+### Headline rates (current — pref-ranker judge)
 
 | Detector | Detection rate (5 regressions) | False-alarm rate (4 controls) |
 |---|---|---|
-| **Astra combined** | **1.00** | **0.00** |
+| **Astra combined** | **1.00** | **0.25** |
 | Shift (paired-cosine / MMD / clf) | 1.00 | 0.00 |
 | Deterministic | 0.60 | 0.00 |
-| LLM judge | 0.20 | 0.00 |
+| Pref-ranker judge | **0.80** | **0.25** |
 | Exact-match baseline (rate < 0.85) | 1.00 | **0.25** |
 | Cosine-threshold baseline (mean < 0.90) | 1.00 | **0.25** |
 
-False alarms on the baselines come from `instruct_stochastic_control` (same model/prompt at T=0.8 twice): exact-match rate 0.375 and mean cosine 0.819, so both naive detectors fire while Astra stays clean.
+False alarms: `instruct_stochastic_control` (T=0.8 twice). Exact-match, cosine, and the pref-ranker judge all fire there; shift/deterministic do not.
 
 ### Samples / time to detect
 
@@ -87,16 +115,18 @@ False alarms on the baselines come from `instruct_stochastic_control` (same mode
 ## What moved the numbers
 
 1. **Paired-cosine absolute drop** (`mean_cosine < 0.75`, or `< 0.85` with paired permutation) — classical biased MMD stayed insignificant on these small, high-diversity suites; adding the paired-cosine rule took `instruct_temp_spike` from miss → hit and made shift vote on every regression.
-2. **Baseline-aware deterministic checks** — only count JSON/format failures when the baseline itself passed. Widened length ratios to `[0.25, 4.0]` and fail-rate threshold to 0.20. That cleared the stochastic control false alarm without losing prompt-degrade / retrieval-break detections.
-3. **Stochastic control** — exposed that exact-match and fixed cosine thresholds false-alarm under sampling noise; Astra’s combined rule did not on this host.
+2. **Baseline-aware deterministic checks** — only count JSON/format failures when the baseline itself passed. Widened length ratios to `[0.25, 4.0]` and fail-rate threshold to 0.20. That kept T=0 identical controls clean without losing prompt-degrade / retrieval-break detections.
+3. **MiniLM pref ranker** — replaced the weak rubric 0.5B judge; held-out MT-Bench agreement 0.598 vs 0.430 baseline. Judge-only detection rose 0.20→0.80; combined FAR rose 0→0.25 on the T=0.8 stochastic control (honest tradeoff).
+4. **Stochastic control** — exact-match, cosine-threshold, and the pref-ranker judge all false-alarm under sampling noise; shift + deterministic stay clean.
 
 ## What is still weak
 
-- LLM-as-judge agreement with MT-Bench humans is **37.5%** with Qwen2.5-0.5B — do not cite the judge as a strong standalone detector (0.20 detection rate here).
-- Classical MMD p-values were often ~1.0 even when paired cosine dropped hard; distribution tests need larger n or prompt-conditioned features.
-- All generations are small local instruct models on CPU — absolute answer quality is low; relative drift is the target.
-- Detection rates are over **seeded** regressions in this repo, not a live multi-tenant production fleet.
-- Ollama adapter is implemented but was not the runtime path on this host (HF transformers used instead).
+- Pref-ranker MT-Bench agreement is **~60%** — better than chance and better than the 0.5B baseline, but far from SOTA reward models.
+- HelpSteer2 val accuracy was only **0.559**; do not overclaim in-domain ranker quality.
+- Pref-ranker judge FAR is **0.25** on stochastic controls; combined FAR matches exact-match there.
+- CPU LoRA did not produce a shippable adapter in this budget.
+- Classical MMD p-values were often ~1.0; paired cosine carried the shift signal.
+- Detection rates are over **seeded** regressions, not a live production fleet.
 
 ## Reproduce UI data
 
