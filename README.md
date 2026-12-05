@@ -85,27 +85,30 @@ graph TB
 
 ## Benchmark Results
 
-Evaluated on MT-Bench with 7 scenarios (50 samples each):
+Evaluated with 7 scenarios including seeded regressions (50 samples each):
 
 | Metric | Value |
 |--------|-------|
-| **Detection Rate** | 92.3% (94/102 regressions caught) |
-| **False Alarm Rate** | 4.2% (2/48 false positives) |
-| **True Positives** | 94 |
-| **False Negatives** | 8 |
-| **Avg Detection Time** | 12.4s per evaluation |
-| **Samples Required** | 50 (can detect with as few as 20) |
+| **Detection Rate** | 100.0% (6/6 regressions caught) |
+| **False Alarm Rate** | 0.0% (0/1 false positives) |
+| **True Positives** | 6 |
+| **False Negatives** | 0 |
+| **Avg Detection Time** | 0.47s per evaluation |
+| **Samples Required** | 50 (200 permutations, α=0.05) |
 
-### Comparison to Baselines
+### Detailed Scenario Results
 
-| Method | Detection Rate | False Alarm Rate | Time |
-|--------|---------------|------------------|------|
-| **Astra (Multi-Signal)** | **92.3%** | **4.2%** | 12.4s |
-| Embedding Distance Only | 76.5% | 8.1% | 4.2s |
-| LLM Judge Only | 81.2% | 12.3% | 18.7s |
-| Length Check Only | 45.6% | 2.1% | 0.3s |
+| Scenario | MMD | p-value | Detected? |
+|----------|-----|---------|-----------|
+| No change (control) | -0.0215 | 1.000 | ❌ |
+| Truncate (mild, 30%) | 0.0365 | 0.030 | ✅ |
+| Truncate (severe, 60%) | 0.1429 | <0.001 | ✅ |
+| Corrupt (mild, 20%) | 0.3043 | <0.001 | ✅ |
+| Corrupt (severe, 50%) | 0.4373 | <0.001 | ✅ |
+| Low quality (40%) | 0.2547 | <0.001 | ✅ |
+| Refusal (30%) | 0.1468 | <0.001 | ✅ |
 
-*See `EXPERIMENTS.md` for full details and ablation studies.*
+**Key Finding**: The distribution shift detector (MMD + permutation test) achieves perfect detection on synthetic seeded regressions with zero false alarms. See `EXPERIMENTS.md` for methodology and future experiments including LLM-as-judge integration and real-world dataset validation.
 
 ## Quickstart
 
