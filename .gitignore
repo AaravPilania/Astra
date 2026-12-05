@@ -31,10 +31,17 @@ models/
 *.gguf
 *.pt
 *.pth
+# Allow committed judge artifacts (small)
+!astra/assets/judge_lora/**
+!astra/assets/judge_lora/**/*.safetensors
+!astra/assets/pref_ranker.joblib
 
 # Large raw downloads
 data/raw/
 data/astra.db
+# Prefer JSONL under data/judge; ignore any unpacked caches
+data/judge/*.arrow
+data/judge/cache/
 
 # OS / IDE
 .DS_Store

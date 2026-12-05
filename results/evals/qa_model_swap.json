@@ -22,281 +22,217 @@
   },
   "judge": {
     "n": 16,
-    "mean_baseline": 2.4583333333333335,
-    "mean_candidate": 2.6041666666666665,
-    "mean_delta": 0.14583333333333334,
-    "fraction_regressed": 0.1875,
-    "significant": false,
-    "delta_threshold": -0.4,
+    "mean_baseline": 0.36512701032916084,
+    "mean_candidate": 0.6348729896708392,
+    "mean_delta": 0.375,
+    "fraction_regressed": 0.25,
+    "significant": true,
+    "delta_threshold": -0.25,
     "cases": [
       {
         "prompt_id": "squad-56e0c0c7231d4119001ac375",
         "baseline_scores": {
-          "helpfulness": 1.0,
-          "faithfulness": 1.0,
-          "clarity": 3.0
+          "p_win": 0.7196877598762512
         },
         "candidate_scores": {
-          "helpfulness": 1.0,
-          "faithfulness": 3.0,
-          "clarity": 4.0
+          "p_win": 0.2803122401237488
         },
-        "baseline_total": 1.6666666666666667,
-        "candidate_total": 2.6666666666666665,
-        "delta": 0.9999999999999998
+        "baseline_total": 0.7196877598762512,
+        "candidate_total": 0.2803122401237488,
+        "delta": -1.0
       },
       {
         "prompt_id": "squad-572ffabf04bcaa1900d76f9f",
         "baseline_scores": {
-          "helpfulness": 3.0,
-          "faithfulness": 2.0,
-          "clarity": 3.0
+          "p_win": 0.1734686642885208
         },
         "candidate_scores": {
-          "helpfulness": 3.0,
-          "faithfulness": 3.0,
-          "clarity": 3.0
+          "p_win": 0.8265313357114792
         },
-        "baseline_total": 2.6666666666666665,
-        "candidate_total": 3.0,
-        "delta": 0.3333333333333335
+        "baseline_total": 0.1734686642885208,
+        "candidate_total": 0.8265313357114792,
+        "delta": 1.0
       },
       {
         "prompt_id": "squad-5730a0778ab72b1400f9c60e",
         "baseline_scores": {
-          "helpfulness": 3.0,
-          "faithfulness": 4.0,
-          "clarity": 4.0
+          "p_win": 0.2581416368484497
         },
         "candidate_scores": {
-          "helpfulness": 3.0,
-          "faithfulness": 4.0,
-          "clarity": 4.0
+          "p_win": 0.7418583631515503
         },
-        "baseline_total": 3.6666666666666665,
-        "candidate_total": 3.6666666666666665,
-        "delta": 0.0
+        "baseline_total": 0.2581416368484497,
+        "candidate_total": 0.7418583631515503,
+        "delta": 1.0
       },
       {
         "prompt_id": "squad-56e748a200c9c71400d76f38",
         "baseline_scores": {
-          "helpfulness": 1.0,
-          "faithfulness": 1.0,
-          "clarity": 2.0
+          "p_win": 0.7369207739830017
         },
         "candidate_scores": {
-          "helpfulness": 3.0,
-          "faithfulness": 3.0,
-          "clarity": 3.0
+          "p_win": 0.2630792260169983
         },
-        "baseline_total": 1.3333333333333333,
-        "candidate_total": 3.0,
-        "delta": 1.6666666666666667
+        "baseline_total": 0.7369207739830017,
+        "candidate_total": 0.2630792260169983,
+        "delta": -1.0
       },
       {
         "prompt_id": "squad-572fdb17b2c2fd1400568521",
         "baseline_scores": {
-          "helpfulness": 1.0,
-          "faithfulness": 2.0,
-          "clarity": 3.0
+          "p_win": 0.18162567913532257
         },
         "candidate_scores": {
-          "helpfulness": 1.0,
-          "faithfulness": 2.0,
-          "clarity": 3.0
+          "p_win": 0.8183743208646774
         },
-        "baseline_total": 2.0,
-        "candidate_total": 2.0,
-        "delta": 0.0
+        "baseline_total": 0.18162567913532257,
+        "candidate_total": 0.8183743208646774,
+        "delta": 1.0
       },
       {
         "prompt_id": "squad-5725e36f89a1e219009ac038",
         "baseline_scores": {
-          "helpfulness": 3.0,
-          "faithfulness": 3.0,
-          "clarity": 3.0
+          "p_win": 0.03957316279411316
         },
         "candidate_scores": {
-          "helpfulness": 1.0,
-          "faithfulness": 1.0,
-          "clarity": 3.0
+          "p_win": 0.9604268372058868
         },
-        "baseline_total": 3.0,
-        "candidate_total": 1.6666666666666667,
-        "delta": -1.3333333333333333
+        "baseline_total": 0.03957316279411316,
+        "candidate_total": 0.9604268372058868,
+        "delta": 1.0
       },
       {
         "prompt_id": "squad-5730ab288ab72b1400f9c657",
         "baseline_scores": {
-          "helpfulness": 1.0,
-          "faithfulness": 2.0,
-          "clarity": 3.0
+          "p_win": 0.5
         },
         "candidate_scores": {
-          "helpfulness": 1.0,
-          "faithfulness": 2.0,
-          "clarity": 3.0
+          "p_win": 0.5
         },
-        "baseline_total": 2.0,
-        "candidate_total": 2.0,
+        "baseline_total": 0.5,
+        "candidate_total": 0.5,
         "delta": 0.0
       },
       {
         "prompt_id": "squad-572648ed5951b619008f6f04",
         "baseline_scores": {
-          "helpfulness": 1.0,
-          "faithfulness": 1.0,
-          "clarity": 2.0
+          "p_win": 0.15203765034675598
         },
         "candidate_scores": {
-          "helpfulness": 1.0,
-          "faithfulness": 1.0,
-          "clarity": 2.0
+          "p_win": 0.847962349653244
         },
-        "baseline_total": 1.3333333333333333,
-        "candidate_total": 1.3333333333333333,
-        "delta": 0.0
+        "baseline_total": 0.15203765034675598,
+        "candidate_total": 0.847962349653244,
+        "delta": 1.0
       },
       {
         "prompt_id": "squad-5733a32bd058e614000b5f34",
         "baseline_scores": {
-          "helpfulness": 1.0,
-          "faithfulness": 1.0,
-          "clarity": 3.0
+          "p_win": 0.788688600063324
         },
         "candidate_scores": {
-          "helpfulness": 1.0,
-          "faithfulness": 1.0,
-          "clarity": 2.0
+          "p_win": 0.21131139993667603
         },
-        "baseline_total": 1.6666666666666667,
-        "candidate_total": 1.3333333333333333,
-        "delta": -0.3333333333333335
+        "baseline_total": 0.788688600063324,
+        "candidate_total": 0.21131139993667603,
+        "delta": -1.0
       },
       {
         "prompt_id": "squad-57293f353f37b3190047819c",
         "baseline_scores": {
-          "helpfulness": 4.0,
-          "faithfulness": 3.0,
-          "clarity": 4.0
+          "p_win": 0.30733996629714966
         },
         "candidate_scores": {
-          "helpfulness": 3.0,
-          "faithfulness": 4.0,
-          "clarity": 2.0
+          "p_win": 0.6926600337028503
         },
-        "baseline_total": 3.6666666666666665,
-        "candidate_total": 3.0,
-        "delta": -0.6666666666666665
+        "baseline_total": 0.30733996629714966,
+        "candidate_total": 0.6926600337028503,
+        "delta": 1.0
       },
       {
         "prompt_id": "squad-56d6f2960d65d21400198289",
         "baseline_scores": {
-          "helpfulness": 4.0,
-          "faithfulness": 4.0,
-          "clarity": 4.0
+          "p_win": 0.008163423277437687
         },
         "candidate_scores": {
-          "helpfulness": 1.0,
-          "faithfulness": 1.0,
-          "clarity": 1.0
+          "p_win": 0.9918365767225623
         },
-        "baseline_total": 4.0,
-        "candidate_total": 1.0,
-        "delta": -3.0
+        "baseline_total": 0.008163423277437687,
+        "candidate_total": 0.9918365767225623,
+        "delta": 1.0
       },
       {
         "prompt_id": "squad-5728e07e3acd2414000e00e9",
         "baseline_scores": {
-          "helpfulness": 3.0,
-          "faithfulness": 4.0,
-          "clarity": 2.0
+          "p_win": 0.10359163582324982
         },
         "candidate_scores": {
-          "helpfulness": 3.0,
-          "faithfulness": 4.0,
-          "clarity": 2.0
+          "p_win": 0.8964083641767502
         },
-        "baseline_total": 3.0,
-        "candidate_total": 3.0,
-        "delta": 0.0
+        "baseline_total": 0.10359163582324982,
+        "candidate_total": 0.8964083641767502,
+        "delta": 1.0
       },
       {
         "prompt_id": "squad-5710e9f8a58dae1900cd6b33",
         "baseline_scores": {
-          "helpfulness": 1.0,
-          "faithfulness": 2.0,
-          "clarity": 3.0
+          "p_win": 0.1987220197916031
         },
         "candidate_scores": {
-          "helpfulness": 3.0,
-          "faithfulness": 2.0,
-          "clarity": 3.0
+          "p_win": 0.8012779802083969
         },
-        "baseline_total": 2.0,
-        "candidate_total": 2.6666666666666665,
-        "delta": 0.6666666666666665
+        "baseline_total": 0.1987220197916031,
+        "candidate_total": 0.8012779802083969,
+        "delta": 1.0
       },
       {
         "prompt_id": "squad-572fe1d404bcaa1900d76e3b",
         "baseline_scores": {
-          "helpfulness": 1.0,
-          "faithfulness": 1.0,
-          "clarity": 4.0
+          "p_win": 0.41399723291397095
         },
         "candidate_scores": {
-          "helpfulness": 4.0,
-          "faithfulness": 5.0,
-          "clarity": 5.0
+          "p_win": 0.586002767086029
         },
-        "baseline_total": 2.0,
-        "candidate_total": 4.666666666666667,
-        "delta": 2.666666666666667
+        "baseline_total": 0.41399723291397095,
+        "candidate_total": 0.586002767086029,
+        "delta": 1.0
       },
       {
         "prompt_id": "squad-56f88025aef237190062611e",
         "baseline_scores": {
-          "helpfulness": 1.0,
-          "faithfulness": 1.0,
-          "clarity": 3.0
+          "p_win": 0.750074028968811
         },
         "candidate_scores": {
-          "helpfulness": 3.0,
-          "faithfulness": 3.0,
-          "clarity": 3.0
+          "p_win": 0.24992597103118896
         },
-        "baseline_total": 1.6666666666666667,
-        "candidate_total": 3.0,
-        "delta": 1.3333333333333333
+        "baseline_total": 0.750074028968811,
+        "candidate_total": 0.24992597103118896,
+        "delta": -1.0
       },
       {
         "prompt_id": "squad-57378b141c4567190057449f",
         "baseline_scores": {
-          "helpfulness": 4.0,
-          "faithfulness": 3.0,
-          "clarity": 4.0
+          "p_win": 0.5099999308586121
         },
         "candidate_scores": {
-          "helpfulness": 4.0,
-          "faithfulness": 3.0,
-          "clarity": 4.0
+          "p_win": 0.49000006914138794
         },
-        "baseline_total": 3.6666666666666665,
-        "candidate_total": 3.6666666666666665,
+        "baseline_total": 0.5099999308586121,
+        "candidate_total": 0.49000006914138794,
         "delta": 0.0
       }
     ],
     "calibration": {
-      "n_scored": 10,
-      "n_ties_skipped": 0,
-      "agreement": 0.4,
-      "correct": 4,
-      "judge_model": "hf:Qwen/Qwen2.5-0.5B-Instruct",
-      "source": "public preference pairs",
-      "n_pairs_available": 10,
-      "pair_sources": [
-        "fallback-obvious"
-      ]
+      "selected_model": "pref_ranker_minilm_logreg",
+      "agreement": 0.59765625,
+      "bootstrap_95ci": {
+        "mean": 0.59765625,
+        "lo": 0.5390625,
+        "hi": 0.65625,
+        "n_boot": 2000
+      },
+      "n_test": 256,
+      "timestamp": "20261205T195847Z"
     }
   },
   "deterministic": {
@@ -485,15 +421,16 @@
   },
   "decision": {
     "drifted": true,
-    "severity": "drift",
+    "severity": "severe",
     "votes": {
       "shift": true,
       "deterministic": true,
-      "judge": false
+      "judge": true
     },
     "reasons": [
       "embedding shift (MMD=0.0260, p=1.000, AUC=0.494)",
-      "deterministic fail_rate=31.25% (json=0.00%, refusal_delta=+0.00%)"
+      "deterministic fail_rate=31.25% (json=0.00%, refusal_delta=+0.00%)",
+      "judge mean_delta=+0.375, frac_regressed=25.00%"
     ],
     "scores": {
       "mmd": 0.026044607162475586,
@@ -501,8 +438,8 @@
       "classifier_auc": 0.49444444444444446,
       "mean_cosine": 0.5541467666625977,
       "deterministic_fail_rate": 0.3125,
-      "judge_mean_delta": 0.14583333333333334,
-      "judge_frac_regressed": 0.1875
+      "judge_mean_delta": 0.375,
+      "judge_frac_regressed": 0.25
     }
   },
   "baselines": {
@@ -1018,6 +955,9 @@
     "baseline_temperature": 0.0,
     "candidate_temperature": 0.0,
     "break_retrieval": false,
-    "generate_wall_seconds": 357.74527589799993
+    "generate_wall_seconds": 357.74527589799993,
+    "judge_backend": "pref_ranker:sentence-transformers/all-MiniLM-L6-v2",
+    "judge_protocol": "pref_ranker_tie_aware",
+    "judge_margin": 0.05
   }
 }

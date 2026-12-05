@@ -1,0 +1,21 @@
+{
+  "seed": 0,
+  "test_n": 256,
+  "val_n": 256,
+  "train_n": 4000,
+  "test_source": "lmsys/mt_bench_human_judgments (turn=1, decisive winners)",
+  "train_sources": [
+    "nvidia/HelpSteer2:train"
+  ],
+  "val_sources": [
+    "nvidia/HelpSteer2:validation"
+  ],
+  "dedupe": "sha256(question+a+b)[:16] across splits",
+  "subsample_note": "train capped at 4000 for CPU LoRA runtime",
+  "files": {
+    "train": "data/judge/train.jsonl",
+    "val": "data/judge/val.jsonl",
+    "test": "data/judge/test.jsonl",
+    "test_original24": "data/judge/test_original24.jsonl"
+  }
+}

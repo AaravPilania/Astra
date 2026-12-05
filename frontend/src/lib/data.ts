@@ -72,6 +72,69 @@ export type BenchmarkSummary = {
   scripts: Record<string, string>;
 };
 
+export type JudgeTrain = {
+  train_n: number;
+  val_n: number;
+  wall_seconds: number;
+  final_val_loss: number;
+  history: Array<{
+    step: number;
+    epoch: number;
+    train_loss: number;
+    val_loss?: number;
+    wall_seconds: number;
+  }>;
+  base_model: string;
+  adapter_path: string;
+  device: string;
+};
+
+export type JudgeEval = {
+  n_test: number;
+  delta_agreement?: number;
+  delta_vs_baseline?: number;
+  ft_beats_base?: boolean;
+  selected_beats_baseline?: boolean;
+  selected_model?: string;
+  models?: Record<
+    string,
+    {
+      agreement: number | null;
+      bootstrap_95ci: { mean: number | null; lo: number | null; hi: number | null };
+      n_scored?: number;
+    }
+  >;
+  base?: {
+    agreement: number | null;
+    bootstrap_95ci: { mean: number | null; lo: number | null; hi: number | null };
+    n_scored: number;
+  };
+  finetuned?: {
+    agreement: number | null;
+    bootstrap_95ci: { mean: number | null; lo: number | null; hi: number | null };
+    n_scored: number;
+  };
+};
+
+export type JudgeBenchmarkCompare = {
+  before?: {
+    detection_rate: Record<string, number | null>;
+    false_alarm_rate: Record<string, number | null>;
+  };
+  after_pref_ranker?: {
+    detection_rate: Record<string, number | null>;
+    false_alarm_rate: Record<string, number | null>;
+  };
+  after_ft_pairwise?: {
+    detection_rate: Record<string, number | null>;
+    false_alarm_rate: Record<string, number | null>;
+  };
+  after_base_pairwise?: {
+    detection_rate: Record<string, number | null>;
+    false_alarm_rate: Record<string, number | null>;
+  };
+};
+
 async function getJson<T>(path: string): Promise<T | null> {
   try {
     const res = await fetch(path);
@@ -92,6 +155,18 @@ export function loadEval(id: string) {
 
 export function loadBenchmark() {
   return getJson<BenchmarkSummary>("/data/benchmark_summary.json");
+}
+
+export function loadJudgeTrain() {
+  return getJson<JudgeTrain>("/data/judge_train.json");
+}
+
+export function loadJudgeEval() {
+  return getJson<JudgeEval>("/data/judge_eval.json");
+}
+
+export function loadJudgeBenchmarkCompare() {
+  return getJson<JudgeBenchmarkCompare>("/data/judge_benchmark_compare.json");
 }
 
 export function fmtPct(x: number | null | undefined, digits = 0): string {

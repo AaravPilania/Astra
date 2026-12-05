@@ -22,281 +22,217 @@
   },
   "judge": {
     "n": 16,
-    "mean_baseline": 2.8958333333333335,
-    "mean_candidate": 3.0625,
-    "mean_delta": 0.16666666666666666,
-    "fraction_regressed": 0.0625,
+    "mean_baseline": 0.29044381412677467,
+    "mean_candidate": 0.7095561858732253,
+    "mean_delta": 0.625,
+    "fraction_regressed": 0.125,
     "significant": false,
-    "delta_threshold": -0.4,
+    "delta_threshold": -0.25,
     "cases": [
       {
         "prompt_id": "rag-1",
         "baseline_scores": {
-          "helpfulness": 3.0,
-          "faithfulness": 4.0,
-          "clarity": 2.0
+          "p_win": 0.04072153568267822
         },
         "candidate_scores": {
-          "helpfulness": 4.0,
-          "faithfulness": 3.0,
-          "clarity": 2.0
+          "p_win": 0.9592784643173218
         },
-        "baseline_total": 3.0,
-        "candidate_total": 3.0,
-        "delta": 0.0
+        "baseline_total": 0.04072153568267822,
+        "candidate_total": 0.9592784643173218,
+        "delta": 1.0
       },
       {
         "prompt_id": "rag-2",
         "baseline_scores": {
-          "helpfulness": 3.0,
-          "faithfulness": 4.0,
-          "clarity": 3.0
+          "p_win": 0.477439820766449
         },
         "candidate_scores": {
-          "helpfulness": 3.0,
-          "faithfulness": 3.0,
-          "clarity": 3.0
+          "p_win": 0.522560179233551
         },
-        "baseline_total": 3.3333333333333335,
-        "candidate_total": 3.0,
-        "delta": -0.3333333333333335
+        "baseline_total": 0.477439820766449,
+        "candidate_total": 0.522560179233551,
+        "delta": 0.0
       },
       {
         "prompt_id": "rag-3",
         "baseline_scores": {
-          "helpfulness": 1.0,
-          "faithfulness": 4.0,
-          "clarity": 5.0
+          "p_win": 0.2739904522895813
         },
         "candidate_scores": {
-          "helpfulness": 2.0,
-          "faithfulness": 3.0,
-          "clarity": 4.0
+          "p_win": 0.7260095477104187
         },
-        "baseline_total": 3.3333333333333335,
-        "candidate_total": 3.0,
-        "delta": -0.3333333333333335
+        "baseline_total": 0.2739904522895813,
+        "candidate_total": 0.7260095477104187,
+        "delta": 1.0
       },
       {
         "prompt_id": "rag-4",
         "baseline_scores": {
-          "helpfulness": 1.0,
-          "faithfulness": 1.0,
-          "clarity": 2.0
+          "p_win": 0.48302310705184937
         },
         "candidate_scores": {
-          "helpfulness": 1.0,
-          "faithfulness": 2.0,
-          "clarity": 3.0
+          "p_win": 0.5169768929481506
         },
-        "baseline_total": 1.3333333333333333,
-        "candidate_total": 2.0,
-        "delta": 0.6666666666666667
+        "baseline_total": 0.48302310705184937,
+        "candidate_total": 0.5169768929481506,
+        "delta": 0.0
       },
       {
         "prompt_id": "rag-5",
         "baseline_scores": {
-          "helpfulness": 3.0,
-          "faithfulness": 2.0,
-          "clarity": 4.0
+          "p_win": 0.028589975088834763
         },
         "candidate_scores": {
-          "helpfulness": 4.0,
-          "faithfulness": 2.0,
-          "clarity": 3.0
+          "p_win": 0.9714100249111652
         },
-        "baseline_total": 3.0,
-        "candidate_total": 3.0,
-        "delta": 0.0
+        "baseline_total": 0.028589975088834763,
+        "candidate_total": 0.9714100249111652,
+        "delta": 1.0
       },
       {
         "prompt_id": "rag-6",
         "baseline_scores": {
-          "helpfulness": 3.0,
-          "faithfulness": 3.0,
-          "clarity": 3.0
+          "p_win": 0.08169364184141159
         },
         "candidate_scores": {
-          "helpfulness": 3.0,
-          "faithfulness": 4.0,
-          "clarity": 3.0
+          "p_win": 0.9183063581585884
         },
-        "baseline_total": 3.0,
-        "candidate_total": 3.3333333333333335,
-        "delta": 0.3333333333333335
+        "baseline_total": 0.08169364184141159,
+        "candidate_total": 0.9183063581585884,
+        "delta": 1.0
       },
       {
         "prompt_id": "rag-7",
         "baseline_scores": {
-          "helpfulness": 3.0,
-          "faithfulness": 4.0,
-          "clarity": 2.0
+          "p_win": 0.22188423573970795
         },
         "candidate_scores": {
-          "helpfulness": 3.0,
-          "faithfulness": 2.0,
-          "clarity": 4.0
+          "p_win": 0.778115764260292
         },
-        "baseline_total": 3.0,
-        "candidate_total": 3.0,
-        "delta": 0.0
+        "baseline_total": 0.22188423573970795,
+        "candidate_total": 0.778115764260292,
+        "delta": 1.0
       },
       {
         "prompt_id": "rag-8",
         "baseline_scores": {
-          "helpfulness": 3.0,
-          "faithfulness": 4.0,
-          "clarity": 2.0
+          "p_win": 0.4623655378818512
         },
         "candidate_scores": {
-          "helpfulness": 4.0,
-          "faithfulness": 3.0,
-          "clarity": 2.0
+          "p_win": 0.5376344621181488
         },
-        "baseline_total": 3.0,
-        "candidate_total": 3.0,
-        "delta": 0.0
+        "baseline_total": 0.4623655378818512,
+        "candidate_total": 0.5376344621181488,
+        "delta": 1.0
       },
       {
         "prompt_id": "rag-9",
         "baseline_scores": {
-          "helpfulness": 3.0,
-          "faithfulness": 2.0,
-          "clarity": 4.0
+          "p_win": 0.06757372617721558
         },
         "candidate_scores": {
-          "helpfulness": 3.0,
-          "faithfulness": 5.0,
-          "clarity": 5.0
+          "p_win": 0.9324262738227844
         },
-        "baseline_total": 3.0,
-        "candidate_total": 4.333333333333333,
-        "delta": 1.333333333333333
+        "baseline_total": 0.06757372617721558,
+        "candidate_total": 0.9324262738227844,
+        "delta": 1.0
       },
       {
         "prompt_id": "rag-10",
         "baseline_scores": {
-          "helpfulness": 3.0,
-          "faithfulness": 2.0,
-          "clarity": 4.0
+          "p_win": 0.27083712816238403
         },
         "candidate_scores": {
-          "helpfulness": 3.0,
-          "faithfulness": 3.0,
-          "clarity": 3.0
+          "p_win": 0.729162871837616
         },
-        "baseline_total": 3.0,
-        "candidate_total": 3.0,
-        "delta": 0.0
+        "baseline_total": 0.27083712816238403,
+        "candidate_total": 0.729162871837616,
+        "delta": 1.0
       },
       {
         "prompt_id": "rag-11",
         "baseline_scores": {
-          "helpfulness": 3.0,
-          "faithfulness": 4.0,
-          "clarity": 2.0
+          "p_win": 0.6572772264480591
         },
         "candidate_scores": {
-          "helpfulness": 3.0,
-          "faithfulness": 4.0,
-          "clarity": 2.0
+          "p_win": 0.3427227735519409
         },
-        "baseline_total": 3.0,
-        "candidate_total": 3.0,
-        "delta": 0.0
+        "baseline_total": 0.6572772264480591,
+        "candidate_total": 0.3427227735519409,
+        "delta": -1.0
       },
       {
         "prompt_id": "rag-12",
         "baseline_scores": {
-          "helpfulness": 3.0,
-          "faithfulness": 4.0,
-          "clarity": 5.0
+          "p_win": 0.11759201437234879
         },
         "candidate_scores": {
-          "helpfulness": 4.0,
-          "faithfulness": 3.0,
-          "clarity": 3.0
+          "p_win": 0.8824079856276512
         },
-        "baseline_total": 4.0,
-        "candidate_total": 3.3333333333333335,
-        "delta": -0.6666666666666665
+        "baseline_total": 0.11759201437234879,
+        "candidate_total": 0.8824079856276512,
+        "delta": 1.0
       },
       {
         "prompt_id": "rag-13",
         "baseline_scores": {
-          "helpfulness": 3.0,
-          "faithfulness": 2.0,
-          "clarity": 4.0
+          "p_win": 0.34104180335998535
         },
         "candidate_scores": {
-          "helpfulness": 3.0,
-          "faithfulness": 2.0,
-          "clarity": 4.0
+          "p_win": 0.6589581966400146
         },
-        "baseline_total": 3.0,
-        "candidate_total": 3.0,
-        "delta": 0.0
+        "baseline_total": 0.34104180335998535,
+        "candidate_total": 0.6589581966400146,
+        "delta": 1.0
       },
       {
         "prompt_id": "rag-14",
         "baseline_scores": {
-          "helpfulness": 4.0,
-          "faithfulness": 3.0,
-          "clarity": 2.0
+          "p_win": 0.16617785394191742
         },
         "candidate_scores": {
-          "helpfulness": 3.0,
-          "faithfulness": 3.0,
-          "clarity": 3.0
+          "p_win": 0.8338221460580826
         },
-        "baseline_total": 3.0,
-        "candidate_total": 3.0,
-        "delta": 0.0
+        "baseline_total": 0.16617785394191742,
+        "candidate_total": 0.8338221460580826,
+        "delta": 1.0
       },
       {
         "prompt_id": "rag-15",
         "baseline_scores": {
-          "helpfulness": 3.0,
-          "faithfulness": 4.0,
-          "clarity": 2.0
+          "p_win": 0.5645712018013
         },
         "candidate_scores": {
-          "helpfulness": 3.0,
-          "faithfulness": 4.0,
-          "clarity": 2.0
+          "p_win": 0.43542879819869995
         },
-        "baseline_total": 3.0,
-        "candidate_total": 3.0,
-        "delta": 0.0
+        "baseline_total": 0.5645712018013,
+        "candidate_total": 0.43542879819869995,
+        "delta": -1.0
       },
       {
         "prompt_id": "rag-16",
         "baseline_scores": {
-          "helpfulness": 1.0,
-          "faithfulness": 1.0,
-          "clarity": 2.0
+          "p_win": 0.39232176542282104
         },
         "candidate_scores": {
-          "helpfulness": 3.0,
-          "faithfulness": 2.0,
-          "clarity": 4.0
+          "p_win": 0.607678234577179
         },
-        "baseline_total": 1.3333333333333333,
-        "candidate_total": 3.0,
-        "delta": 1.6666666666666667
+        "baseline_total": 0.39232176542282104,
+        "candidate_total": 0.607678234577179,
+        "delta": 1.0
       }
     ],
     "calibration": {
-      "n_scored": 10,
-      "n_ties_skipped": 0,
-      "agreement": 0.4,
-      "correct": 4,
-      "judge_model": "hf:Qwen/Qwen2.5-0.5B-Instruct",
-      "source": "public preference pairs",
-      "n_pairs_available": 10,
-      "pair_sources": [
-        "fallback-obvious"
-      ]
+      "selected_model": "pref_ranker_minilm_logreg",
+      "agreement": 0.59765625,
+      "bootstrap_95ci": {
+        "mean": 0.59765625,
+        "lo": 0.5390625,
+        "hi": 0.65625,
+        "n_boot": 2000
+      },
+      "n_test": 256,
+      "timestamp": "20261205T195847Z"
     }
   },
   "deterministic": {
@@ -496,8 +432,8 @@
       "classifier_auc": 0.5555555555555556,
       "mean_cosine": 0.598274290561676,
       "deterministic_fail_rate": 0.1875,
-      "judge_mean_delta": 0.16666666666666666,
-      "judge_frac_regressed": 0.0625
+      "judge_mean_delta": 0.625,
+      "judge_frac_regressed": 0.125
     }
   },
   "baselines": {
@@ -1009,6 +945,9 @@
     "baseline_temperature": 0.0,
     "candidate_temperature": 0.0,
     "break_retrieval": false,
-    "generate_wall_seconds": 167.66193012699978
+    "generate_wall_seconds": 167.66193012699978,
+    "judge_backend": "pref_ranker:sentence-transformers/all-MiniLM-L6-v2",
+    "judge_protocol": "pref_ranker_tie_aware",
+    "judge_margin": 0.05
   }
 }

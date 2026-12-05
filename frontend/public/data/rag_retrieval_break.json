@@ -22,22 +22,22 @@
   },
   "judge": {
     "n": 16,
-    "mean_baseline": 2.7708333333333335,
-    "mean_candidate": 2.625,
-    "mean_delta": -0.14583333333333337,
-    "fraction_regressed": 0.375,
+    "mean_baseline": 0.4629600901098456,
+    "mean_candidate": 0.5370399098901544,
+    "mean_delta": 0.125,
+    "fraction_regressed": 0.4375,
     "significant": true,
     "calibration": {
-      "n_scored": 10,
-      "n_ties_skipped": 0,
-      "agreement": 0.4,
-      "correct": 4,
-      "judge_model": "hf:Qwen/Qwen2.5-0.5B-Instruct",
-      "source": "public preference pairs",
-      "n_pairs_available": 10,
-      "pair_sources": [
-        "fallback-obvious"
-      ]
+      "selected_model": "pref_ranker_minilm_logreg",
+      "agreement": 0.59765625,
+      "bootstrap_95ci": {
+        "mean": 0.59765625,
+        "lo": 0.5390625,
+        "hi": 0.65625,
+        "n_boot": 2000
+      },
+      "n_test": 256,
+      "timestamp": "20261205T195847Z"
     }
   },
   "deterministic": {
@@ -63,7 +63,7 @@
     "reasons": [
       "embedding shift (MMD=0.0344, p=0.974, AUC=0.472)",
       "deterministic fail_rate=43.75% (json=0.00%, refusal_delta=+0.00%)",
-      "judge mean_delta=-0.146, frac_regressed=37.50%"
+      "judge mean_delta=+0.125, frac_regressed=43.75%"
     ],
     "scores": {
       "mmd": 0.034371018409729004,
@@ -71,8 +71,8 @@
       "classifier_auc": 0.4722222222222222,
       "mean_cosine": 0.468517929315567,
       "deterministic_fail_rate": 0.4375,
-      "judge_mean_delta": -0.14583333333333337,
-      "judge_frac_regressed": 0.375
+      "judge_mean_delta": 0.125,
+      "judge_frac_regressed": 0.4375
     }
   },
   "baselines": {

@@ -1,14 +1,21 @@
 import { useEffect, useRef, useState } from "react";
 import { DriftPlate } from "../components/DriftPlate";
+import { JudgeCharts } from "../components/JudgeCharts";
 import {
   EvalDetail,
   EvalIndexItem,
   BenchmarkSummary,
+  JudgeEval,
+  JudgeTrain,
+  JudgeBenchmarkCompare,
   fmtNum,
   fmtPct,
   loadBenchmark,
   loadEval,
   loadIndex,
+  loadJudgeTrain,
+  loadJudgeEval,
+  loadJudgeBenchmarkCompare,
   shortModel,
 } from "../lib/data";
 
@@ -45,17 +52,31 @@ export function LandingPage({ onNavigate }: Props) {
   const [index, setIndex] = useState<EvalIndexItem[] | null>(null);
   const [bench, setBench] = useState<BenchmarkSummary | null>(null);
   const [heroEval, setHeroEval] = useState<EvalDetail | null>(null);
+  const [judgeTrain, setJudgeTrain] = useState<JudgeTrain | null>(null);
+  const [judgeEval, setJudgeEval] = useState<JudgeEval | null>(null);
+  const [judgeCompare, setJudgeCompare] = useState<JudgeBenchmarkCompare | null>(
+    null
+  );
   const [missing, setMissing] = useState(false);
   const trackRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    Promise.all([loadIndex(), loadBenchmark()]).then(([idx, b]) => {
+    Promise.all([
+      loadIndex(),
+      loadBenchmark(),
+      loadJudgeTrain(),
+      loadJudgeEval(),
+      loadJudgeBenchmarkCompare(),
+    ]).then(([idx, b, jt, je, jc]) => {
       if (!idx || !idx.evals.length) {
         setMissing(true);
         return;
       }
       setIndex(idx.evals);
       setBench(b);
+      setJudgeTrain(jt);
+      setJudgeEval(je);
+      setJudgeCompare(jc);
       const hero =
         idx.evals.find((e) => e.drifted && !e.is_control) || idx.evals[0];
       loadEval(hero.id).then(setHeroEval);
@@ -89,11 +110,23 @@ export function LandingPage({ onNavigate }: Props) {
     );
   }
 
-  const det = bench?.detection_rate?.astra_combined;
-  const far = bench?.false_alarm_rate?.astra_combined;
+  const afterRates =
+    judgeCompare?.after_pref_ranker ?? judgeCompare?.after_ft_pairwise;
+  const det =
+    afterRates?.detection_rate?.astra_combined ??
+    bench?.detection_rate?.astra_combined;
+  const far =
+    afterRates?.false_alarm_rate?.astra_combined ??
+    bench?.false_alarm_rate?.astra_combined;
   const nStar = bench?.samples_to_detect_mmd?.median;
   const ttd = bench?.time_to_detect_seconds?.median;
   const nPrompts = index?.reduce((a, e) => a + e.n, 0) ?? 0;
+  const judgeAgree =
+    (judgeEval?.selected_model &&
+      judgeEval.models?.[judgeEval.selected_model]?.agreement) ??
+    judgeEval?.finetuned?.agreement ??
+    (bench?.judge_calibration?.agreement as number | null | undefined) ??
+    null;
 
   return (
     <div className="landing">
@@ -234,18 +267,64 @@ export function LandingPage({ onNavigate }: Props) {
                 <strong>{ttd != null ? `${fmtNum(ttd, 1)}s` : "—"}</strong>
               </div>
               <div>
-                <span className="label">judge agreement</span>
-                <strong>
-                  {fmtPct(
-                    (bench.judge_calibration?.agreement as number | null) ?? null
-                  )}
-                </strong>
+                <span className="label">judge agreement (held-out)</span>
+                <strong>{fmtPct(judgeAgree)}</strong>
               </div>
             </div>
+            {afterRates ? (
+              <div style={{ marginTop: "2rem" }}>
+                <p className="label">before → after pref ranker</p>
+                <table className="metrics-table">
+                  <thead>
+                    <tr>
+                      <th></th>
+                      <th>detection</th>
+                      <th>false alarm</th>
+                      <th>judge-only det</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>Before (rubric 0.5B)</td>
+                      <td>
+                        {fmtPct(judgeCompare?.before?.detection_rate?.astra_combined)}
+                      </td>
+                      <td>
+                        {fmtPct(judgeCompare?.before?.false_alarm_rate?.astra_combined)}
+                      </td>
+                      <td>{fmtPct(judgeCompare?.before?.detection_rate?.judge)}</td>
+                    </tr>
+                    <tr>
+                      <td className="hi">After (MiniLM pref ranker)</td>
+                      <td className="hi">
+                        {fmtPct(afterRates.detection_rate?.astra_combined)}
+                      </td>
+                      <td>
+                        {fmtPct(afterRates.false_alarm_rate?.astra_combined)}
+                      </td>
+                      <td className="hi">
+                        {fmtPct(afterRates.detection_rate?.judge)}
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            ) : null}
           </>
         ) : (
           <p className="missing">benchmark_summary.json not exported yet.</p>
         )}
+      </section>
+
+      <section className="section" id="judge">
+        <div className="section-head">
+          <div>
+            <p className="label">§02b preference judge</p>
+            <h2>Held-out MT-Bench agreement.</h2>
+          </div>
+          <p className="label">judge_eval.json · pref ranker vs baseline</p>
+        </div>
+        <JudgeCharts train={judgeTrain} evalData={judgeEval} />
       </section>
 
       <section className="section" id="field">

@@ -38,12 +38,16 @@ dependencies = [
 [project.optional-dependencies]
 dev = ["pytest>=8.0", "pytest-asyncio>=0.23", "httpx"]
 postgres = ["psycopg[binary]>=3.1", "asyncpg>=0.29"]
+judge = ["peft>=0.12", "trl>=0.9"]
 
 [project.scripts]
 astra = "astra.cli:app"
 
 [tool.setuptools.packages.find]
 include = ["astra*"]
+
+[tool.setuptools.package-data]
+astra = ["assets/*", "assets/**/*"]
 
 [tool.pytest.ini_options]
 asyncio_mode = "auto"
