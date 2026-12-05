@@ -1,0 +1,75 @@
+name: CI
+
+on:
+  push:
+    branches: [ main, cursor/* ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.10", "3.11", "3.12"]
+
+    steps:
+    - uses: actions/checkout@v4
+
+    - name: Set up Python ${{ matrix.python-version }}
+      uses: actions/setup-python@v4
+      with:
+        python-version: ${{ matrix.python-version }}
+
+    - name: Cache pip packages
+      uses: actions/cache@v3
+      with:
+        path: ~/.cache/pip
+        key: ${{ runner.os }}-pip-${{ hashFiles('requirements-dev.txt') }}
+        restore-keys: |
+          ${{ runner.os }}-pip-
+
+    - name: Install dependencies
+      run: |
+        python -m pip install --upgrade pip
+        pip install -r requirements-dev.txt
+        pip install -e .
+
+    - name: Lint with ruff
+      run: |
+        ruff check astra/ tests/
+
+    - name: Format check with black
+      run: |
+        black --check astra/ tests/
+
+    - name: Type check with mypy
+      run: |
+        mypy astra/ || true
+
+    - name: Run unit tests
+      run: |
+        pytest tests/unit/ -v --cov=astra --cov-report=xml --cov-report=term
+
+    - name: Run integration tests
+      run: |
+        pytest tests/integration/ -v
+
+    - name: Upload coverage
+      uses: codecov/codecov-action@v3
+      with:
+        file: ./coverage.xml
+        fail_ci_if_error: false
+
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v4
+
+    - name: Build Docker image
+      run: |
+        docker build -t astra:test .
+
+    - name: Test Docker image
+      run: |
+        docker run --rm astra:test python -c "import astra; print(astra.__version__)"

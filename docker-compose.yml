@@ -1,0 +1,41 @@
+version: '3.8'
+
+services:
+  astra-api:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      - ASTRA_DATABASE_URL=postgresql://astra:astra@db:5432/astra
+      - ASTRA_JUDGE_MODEL=qwen2.5:0.5b
+      - ASTRA_JUDGE_PROVIDER=ollama
+    depends_on:
+      - db
+    volumes:
+      - ./astra.db:/app/astra.db
+    command: python -m astra.cli serve --host 0.0.0.0 --port 8000
+
+  db:
+    image: postgres:15-alpine
+    environment:
+      - POSTGRES_USER=astra
+      - POSTGRES_PASSWORD=astra
+      - POSTGRES_DB=astra
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    ports:
+      - "3000:3000"
+    environment:
+      - REACT_APP_API_URL=http://localhost:8000
+    depends_on:
+      - astra-api
+
+volumes:
+  postgres_data:
