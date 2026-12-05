@@ -1,0 +1,83 @@
+{
+  "metrics": {
+    "detection_rate": 1.0,
+    "false_alarm_rate": 0.0,
+    "true_positives": 6,
+    "false_negatives": 0,
+    "false_positives": 0,
+    "true_negatives": 1,
+    "avg_time_seconds": 0.4748201710837228
+  },
+  "scenarios": [
+    {
+      "scenario": "no_change",
+      "shift_detected": false,
+      "true_positive": false,
+      "false_positive": false,
+      "mmd_statistic": -0.0214846134185791,
+      "p_value": 1.0,
+      "samples_used": 50,
+      "time_seconds": 0.47483205795288086
+    },
+    {
+      "scenario": "truncate_mild",
+      "shift_detected": true,
+      "true_positive": true,
+      "false_positive": false,
+      "mmd_statistic": 0.0365104079246521,
+      "p_value": 0.03,
+      "samples_used": 50,
+      "time_seconds": 0.4699282646179199
+    },
+    {
+      "scenario": "truncate_severe",
+      "shift_detected": true,
+      "true_positive": true,
+      "false_positive": false,
+      "mmd_statistic": 0.14287173748016357,
+      "p_value": 0.0,
+      "samples_used": 50,
+      "time_seconds": 0.4343528747558594
+    },
+    {
+      "scenario": "corrupt_mild",
+      "shift_detected": true,
+      "true_positive": true,
+      "false_positive": false,
+      "mmd_statistic": 0.3042871356010437,
+      "p_value": 0.0,
+      "samples_used": 50,
+      "time_seconds": 0.49669957160949707
+    },
+    {
+      "scenario": "corrupt_severe",
+      "shift_detected": true,
+      "true_positive": true,
+      "false_positive": false,
+      "mmd_statistic": 0.4373277425765991,
+      "p_value": 0.0,
+      "samples_used": 50,
+      "time_seconds": 0.5554306507110596
+    },
+    {
+      "scenario": "low_quality",
+      "shift_detected": true,
+      "true_positive": true,
+      "false_positive": false,
+      "mmd_statistic": 0.25472593307495117,
+      "p_value": 0.0,
+      "samples_used": 50,
+      "time_seconds": 0.4568512439727783
+    },
+    {
+      "scenario": "refusal",
+      "shift_detected": true,
+      "true_positive": true,
+      "false_positive": false,
+      "mmd_statistic": 0.1468268632888794,
+      "p_value": 0.0,
+      "samples_used": 50,
+      "time_seconds": 0.43564653396606445
+    }
+  ]
+}
