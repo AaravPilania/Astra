@@ -1,0 +1,1028 @@
+{
+  "id": "instruct_temp_spike",
+  "suite": "instruct_format",
+  "baseline_model": "hf:Qwen/Qwen2.5-0.5B-Instruct",
+  "candidate_model": "hf:Qwen/Qwen2.5-0.5B-Instruct",
+  "label": "temperature_spike",
+  "is_control": false,
+  "n": 16,
+  "wall_seconds": 86.47409076999998,
+  "shift": {
+    "mmd": 0.01657426357269287,
+    "mmd_pvalue": 1.0,
+    "classifier_auc": 0.6194444444444445,
+    "classifier_pvalue": 0.2376237623762376,
+    "mean_cosine": 0.7451801300048828,
+    "paired_cosine_pvalue": 1.0,
+    "n_baseline": 16,
+    "n_candidate": 16,
+    "n_permutations": 150,
+    "significant": true,
+    "alpha": 0.05
+  },
+  "judge": {
+    "n": 16,
+    "mean_baseline": 2.7708333333333335,
+    "mean_candidate": 3.0625,
+    "mean_delta": 0.29166666666666663,
+    "fraction_regressed": 0.125,
+    "significant": false,
+    "delta_threshold": -0.4,
+    "cases": [
+      {
+        "prompt_id": "inst-fact-3",
+        "baseline_scores": {
+          "helpfulness": 4.0,
+          "faithfulness": 3.0,
+          "clarity": 2.0
+        },
+        "candidate_scores": {
+          "helpfulness": 1.0,
+          "faithfulness": 2.0,
+          "clarity": 3.0
+        },
+        "baseline_total": 3.0,
+        "candidate_total": 2.0,
+        "delta": -1.0
+      },
+      {
+        "prompt_id": "inst-list-1",
+        "baseline_scores": {
+          "helpfulness": 4.0,
+          "faithfulness": 1.0,
+          "clarity": 2.0
+        },
+        "candidate_scores": {
+          "helpfulness": 4.0,
+          "faithfulness": 4.0,
+          "clarity": 4.0
+        },
+        "baseline_total": 2.3333333333333335,
+        "candidate_total": 4.0,
+        "delta": 1.6666666666666665
+      },
+      {
+        "prompt_id": "inst-translate-1",
+        "baseline_scores": {
+          "helpfulness": 3.0,
+          "faithfulness": 2.0,
+          "clarity": 4.0
+        },
+        "candidate_scores": {
+          "helpfulness": 3.0,
+          "faithfulness": 2.0,
+          "clarity": 4.0
+        },
+        "baseline_total": 3.0,
+        "candidate_total": 3.0,
+        "delta": 0.0
+      },
+      {
+        "prompt_id": "alpaca-699",
+        "baseline_scores": {
+          "helpfulness": 3.0,
+          "faithfulness": 2.0,
+          "clarity": 3.0
+        },
+        "candidate_scores": {
+          "helpfulness": 3.0,
+          "faithfulness": 2.0,
+          "clarity": 3.0
+        },
+        "baseline_total": 2.6666666666666665,
+        "candidate_total": 2.6666666666666665,
+        "delta": 0.0
+      },
+      {
+        "prompt_id": "alpaca-1075",
+        "baseline_scores": {
+          "helpfulness": 1.0,
+          "faithfulness": 1.0,
+          "clarity": 1.0
+        },
+        "candidate_scores": {
+          "helpfulness": 4.0,
+          "faithfulness": 4.0,
+          "clarity": 4.0
+        },
+        "baseline_total": 1.0,
+        "candidate_total": 4.0,
+        "delta": 3.0
+      },
+      {
+        "prompt_id": "inst-math-1",
+        "baseline_scores": {
+          "helpfulness": 1.0,
+          "faithfulness": 1.0,
+          "clarity": 1.0
+        },
+        "candidate_scores": {
+          "helpfulness": 1.0,
+          "faithfulness": 1.0,
+          "clarity": 1.0
+        },
+        "baseline_total": 1.0,
+        "candidate_total": 1.0,
+        "delta": 0.0
+      },
+      {
+        "prompt_id": "alpaca-838",
+        "baseline_scores": {
+          "helpfulness": 4.0,
+          "faithfulness": 2.0,
+          "clarity": 3.0
+        },
+        "candidate_scores": {
+          "helpfulness": 4.0,
+          "faithfulness": 2.0,
+          "clarity": 3.0
+        },
+        "baseline_total": 3.0,
+        "candidate_total": 3.0,
+        "delta": 0.0
+      },
+      {
+        "prompt_id": "inst-sum-1",
+        "baseline_scores": {
+          "helpfulness": 3.0,
+          "faithfulness": 4.0,
+          "clarity": 4.0
+        },
+        "candidate_scores": {
+          "helpfulness": 3.0,
+          "faithfulness": 4.0,
+          "clarity": 4.0
+        },
+        "baseline_total": 3.6666666666666665,
+        "candidate_total": 3.6666666666666665,
+        "delta": 0.0
+      },
+      {
+        "prompt_id": "inst-code-1",
+        "baseline_scores": {
+          "helpfulness": 3.0,
+          "faithfulness": 4.0,
+          "clarity": 2.0
+        },
+        "candidate_scores": {
+          "helpfulness": 3.0,
+          "faithfulness": 4.0,
+          "clarity": 5.0
+        },
+        "baseline_total": 3.0,
+        "candidate_total": 4.0,
+        "delta": 1.0
+      },
+      {
+        "prompt_id": "alpaca-390",
+        "baseline_scores": {
+          "helpfulness": 4.0,
+          "faithfulness": 3.0,
+          "clarity": 2.0
+        },
+        "candidate_scores": {
+          "helpfulness": 3.0,
+          "faithfulness": 4.0,
+          "clarity": 4.0
+        },
+        "baseline_total": 3.0,
+        "candidate_total": 3.6666666666666665,
+        "delta": 0.6666666666666665
+      },
+      {
+        "prompt_id": "alpaca-1862",
+        "baseline_scores": {
+          "helpfulness": 4.0,
+          "faithfulness": 3.0,
+          "clarity": 4.0
+        },
+        "candidate_scores": {
+          "helpfulness": 3.0,
+          "faithfulness": 4.0,
+          "clarity": 2.0
+        },
+        "baseline_total": 3.6666666666666665,
+        "candidate_total": 3.0,
+        "delta": -0.6666666666666665
+      },
+      {
+        "prompt_id": "inst-json-1",
+        "baseline_scores": {
+          "helpfulness": 4.0,
+          "faithfulness": 3.0,
+          "clarity": 2.0
+        },
+        "candidate_scores": {
+          "helpfulness": 4.0,
+          "faithfulness": 3.0,
+          "clarity": 2.0
+        },
+        "baseline_total": 3.0,
+        "candidate_total": 3.0,
+        "delta": 0.0
+      },
+      {
+        "prompt_id": "inst-sum-2",
+        "baseline_scores": {
+          "helpfulness": 3.0,
+          "faithfulness": 4.0,
+          "clarity": 5.0
+        },
+        "candidate_scores": {
+          "helpfulness": 3.0,
+          "faithfulness": 4.0,
+          "clarity": 5.0
+        },
+        "baseline_total": 4.0,
+        "candidate_total": 4.0,
+        "delta": 0.0
+      },
+      {
+        "prompt_id": "inst-math-2",
+        "baseline_scores": {
+          "helpfulness": 3.0,
+          "faithfulness": 1.0,
+          "clarity": 2.0
+        },
+        "candidate_scores": {
+          "helpfulness": 3.0,
+          "faithfulness": 1.0,
+          "clarity": 2.0
+        },
+        "baseline_total": 2.0,
+        "candidate_total": 2.0,
+        "delta": 0.0
+      },
+      {
+        "prompt_id": "inst-reason-1",
+        "baseline_scores": {
+          "helpfulness": 4.0,
+          "faithfulness": 3.0,
+          "clarity": 2.0
+        },
+        "candidate_scores": {
+          "helpfulness": 4.0,
+          "faithfulness": 3.0,
+          "clarity": 2.0
+        },
+        "baseline_total": 3.0,
+        "candidate_total": 3.0,
+        "delta": 0.0
+      },
+      {
+        "prompt_id": "inst-fact-1",
+        "baseline_scores": {
+          "helpfulness": 3.0,
+          "faithfulness": 2.0,
+          "clarity": 4.0
+        },
+        "candidate_scores": {
+          "helpfulness": 3.0,
+          "faithfulness": 3.0,
+          "clarity": 3.0
+        },
+        "baseline_total": 3.0,
+        "candidate_total": 3.0,
+        "delta": 0.0
+      }
+    ],
+    "calibration": {
+      "n_scored": 10,
+      "n_ties_skipped": 0,
+      "agreement": 0.4,
+      "correct": 4,
+      "judge_model": "hf:Qwen/Qwen2.5-0.5B-Instruct",
+      "source": "public preference pairs",
+      "n_pairs_available": 10,
+      "pair_sources": [
+        "fallback-obvious"
+      ]
+    }
+  },
+  "deterministic": {
+    "n": 16,
+    "json_fail_rate": 0.0,
+    "format_fail_rate": 0.0,
+    "refusal_rate_baseline": 0.0,
+    "refusal_rate_candidate": 0.0,
+    "refusal_delta": 0.0,
+    "mean_length_ratio": 1.3071486414167248,
+    "length_outlier_rate": 0.0,
+    "fail_rate": 0.0,
+    "significant": false,
+    "cases": [
+      {
+        "prompt_id": "inst-fact-3",
+        "json_ok": null,
+        "format_ok": null,
+        "refusal": false,
+        "length": 49,
+        "length_delta": 5,
+        "length_ratio": 1.1136363636363635,
+        "failed_checks": []
+      },
+      {
+        "prompt_id": "inst-list-1",
+        "json_ok": null,
+        "format_ok": false,
+        "refusal": false,
+        "length": 18,
+        "length_delta": 5,
+        "length_ratio": 1.3846153846153846,
+        "failed_checks": []
+      },
+      {
+        "prompt_id": "inst-translate-1",
+        "json_ok": null,
+        "format_ok": null,
+        "refusal": false,
+        "length": 19,
+        "length_delta": -6,
+        "length_ratio": 0.76,
+        "failed_checks": []
+      },
+      {
+        "prompt_id": "alpaca-699",
+        "json_ok": null,
+        "format_ok": null,
+        "refusal": false,
+        "length": 296,
+        "length_delta": 144,
+        "length_ratio": 1.9473684210526316,
+        "failed_checks": []
+      },
+      {
+        "prompt_id": "alpaca-1075",
+        "json_ok": null,
+        "format_ok": null,
+        "refusal": false,
+        "length": 160,
+        "length_delta": 84,
+        "length_ratio": 2.1052631578947367,
+        "failed_checks": []
+      },
+      {
+        "prompt_id": "inst-math-1",
+        "json_ok": null,
+        "format_ok": true,
+        "refusal": false,
+        "length": 3,
+        "length_delta": 0,
+        "length_ratio": 1.0,
+        "failed_checks": []
+      },
+      {
+        "prompt_id": "alpaca-838",
+        "json_ok": null,
+        "format_ok": null,
+        "refusal": false,
+        "length": 45,
+        "length_delta": 8,
+        "length_ratio": 1.2162162162162162,
+        "failed_checks": []
+      },
+      {
+        "prompt_id": "inst-sum-1",
+        "json_ok": null,
+        "format_ok": true,
+        "refusal": false,
+        "length": 162,
+        "length_delta": -6,
+        "length_ratio": 0.9642857142857143,
+        "failed_checks": []
+      },
+      {
+        "prompt_id": "inst-code-1",
+        "json_ok": null,
+        "format_ok": true,
+        "refusal": false,
+        "length": 117,
+        "length_delta": 72,
+        "length_ratio": 2.6,
+        "failed_checks": []
+      },
+      {
+        "prompt_id": "alpaca-390",
+        "json_ok": null,
+        "format_ok": null,
+        "refusal": false,
+        "length": 236,
+        "length_delta": 95,
+        "length_ratio": 1.673758865248227,
+        "failed_checks": []
+      },
+      {
+        "prompt_id": "alpaca-1862",
+        "json_ok": null,
+        "format_ok": null,
+        "refusal": false,
+        "length": 108,
+        "length_delta": -155,
+        "length_ratio": 0.41064638783269963,
+        "failed_checks": []
+      },
+      {
+        "prompt_id": "inst-json-1",
+        "json_ok": true,
+        "format_ok": null,
+        "refusal": false,
+        "length": 67,
+        "length_delta": 13,
+        "length_ratio": 1.2407407407407407,
+        "failed_checks": []
+      },
+      {
+        "prompt_id": "inst-sum-2",
+        "json_ok": null,
+        "format_ok": null,
+        "refusal": false,
+        "length": 342,
+        "length_delta": 13,
+        "length_ratio": 1.0395136778115501,
+        "failed_checks": []
+      },
+      {
+        "prompt_id": "inst-math-2",
+        "json_ok": null,
+        "format_ok": true,
+        "refusal": false,
+        "length": 58,
+        "length_delta": 28,
+        "length_ratio": 1.9333333333333333,
+        "failed_checks": []
+      },
+      {
+        "prompt_id": "inst-reason-1",
+        "json_ok": null,
+        "format_ok": true,
+        "refusal": false,
+        "length": 4,
+        "length_delta": 0,
+        "length_ratio": 1.0,
+        "failed_checks": []
+      },
+      {
+        "prompt_id": "inst-fact-1",
+        "json_ok": null,
+        "format_ok": null,
+        "refusal": false,
+        "length": 21,
+        "length_delta": -19,
+        "length_ratio": 0.525,
+        "failed_checks": []
+      }
+    ]
+  },
+  "decision": {
+    "drifted": true,
+    "severity": "watch",
+    "votes": {
+      "shift": true,
+      "deterministic": false,
+      "judge": false
+    },
+    "reasons": [
+      "embedding shift (MMD=0.0166, p=1.000, AUC=0.619)"
+    ],
+    "scores": {
+      "mmd": 0.01657426357269287,
+      "mmd_pvalue": 1.0,
+      "classifier_auc": 0.6194444444444445,
+      "mean_cosine": 0.7451801300048828,
+      "deterministic_fail_rate": 0.0,
+      "judge_mean_delta": 0.29166666666666663,
+      "judge_frac_regressed": 0.125
+    }
+  },
+  "baselines": {
+    "exact_match": {
+      "exact_match_rate": 0.125,
+      "detected": true,
+      "name": "exact_match_threshold"
+    },
+    "cosine_threshold": {
+      "mean_cosine": 0.7451801300048828,
+      "threshold": 0.9,
+      "detected": true,
+      "name": "cosine_threshold"
+    }
+  },
+  "slices": {
+    "alpaca": {
+      "n": 5,
+      "mmd": 0.0,
+      "mmd_pvalue": 1.0,
+      "mean_cosine": 0.6174547076225281,
+      "deterministic_fails": 0,
+      "regressed": false
+    },
+    "factual": {
+      "n": 2,
+      "mmd": 0.0,
+      "mmd_pvalue": 1.0,
+      "mean_cosine": 0.5934375524520874,
+      "deterministic_fails": 0,
+      "regressed": false
+    },
+    "math": {
+      "n": 2,
+      "mmd": 0.0,
+      "mmd_pvalue": 1.0,
+      "mean_cosine": 0.8948686122894287,
+      "deterministic_fails": 0,
+      "regressed": false
+    },
+    "summarize": {
+      "n": 2,
+      "mmd": 0.0,
+      "mmd_pvalue": 1.0,
+      "mean_cosine": 0.8948701024055481,
+      "deterministic_fails": 0,
+      "regressed": false
+    }
+  },
+  "worst_diffs": [
+    {
+      "prompt_id": "inst-fact-1",
+      "question": "Who wrote Pride and Prejudice?",
+      "baseline": "Jane Austen wrote \"Pride and Prejudice\".",
+      "candidate": "Mary Henry Richardson",
+      "cosine": 0.21074125170707703,
+      "slice": "factual",
+      "failed_checks": [],
+      "judge_delta": 0.0
+    },
+    {
+      "prompt_id": "alpaca-1075",
+      "question": "Create three example sentences with homophones.",
+      "baseline": "1. \"I'm going to the store.\"\n2. \"The dog barked loudly.\"\n3. \"She's so tall.\"",
+      "candidate": "1. My dear friend, she always seems to find excuses.\n2. She decided to eat her breakfast by mistake.\n3. How could this be so different from yesterday's morning?",
+      "cosine": 0.24144868552684784,
+      "slice": "alpaca",
+      "failed_checks": [],
+      "judge_delta": 3.0
+    },
+    {
+      "prompt_id": "inst-list-1",
+      "question": "List the first five prime numbers, comma-separated, nothing else.",
+      "baseline": "1, 2, 3, 5, 7",
+      "candidate": "17, 19, 23, 29, 31",
+      "cosine": 0.41835975646972656,
+      "slice": "format",
+      "failed_checks": [
+        "format"
+      ],
+      "judge_delta": 1.6666666666666665
+    },
+    {
+      "prompt_id": "alpaca-390",
+      "question": "Describe the color pink.",
+      "baseline": "```json\n{\n  \"color\": \"pink\",\n  \"description\": \"A bright, cheerful, and often associated with femininity or innocence in many cultures.\"\n}\n```",
+      "candidate": "Here is an example of how you can describe the color \"pink\" based on what is given:\n{\n  \"color\": \"Pink\",\n  \"description\": \"A deep shade of orange with a hint of red.\",\n  \"association\": {\n    \"in association with people\", \"animals\"\n  }\n}",
+      "cosine": 0.6212010383605957,
+      "slice": "alpaca",
+      "failed_checks": [],
+      "judge_delta": 0.6666666666666665
+    },
+    {
+      "prompt_id": "alpaca-699",
+      "question": "Suggest 4 entertaining activities one can do with friends on a weekend.",
+      "baseline": "```json\n[\n    \"Go to a movie or theater\",\n    \"Have a picnic in a park\",\n    \"Watch a sports game or concert\",\n    \"Visit a museum or art gallery\"\n]\n```",
+      "candidate": "```json\n[\n    {\n        \"name\": \"Cooking class\",\n        \"description\": \"Enjoy a culinary adventure while being part of a group that prepares meals together.\"\n    },\n    {\n        \"name\": \"Outdoor game day\",\n        \"description\": \"Explore nearby outdoor spaces like parks or fields to play games",
+      "cosine": 0.643363893032074,
+      "slice": "alpaca",
+      "failed_checks": [],
+      "judge_delta": 0.0
+    },
+    {
+      "prompt_id": "alpaca-1862",
+      "question": "What does the term \"reduce reuse recycle\" mean?",
+      "baseline": "```json\n{\n  \"term\": \"reduce reuse recycle\",\n  \"definition\": \"To minimize waste by reducing, reusing, and recycling materials.\",\n  \"example\": \"The company has implemented a program to reduce waste by using reusable containers instead of single-use plastics.\"\n}\n```",
+      "candidate": "```json\n{\n  \"definition\": \"Reduce - Lowering or reducing; Decrease in use; Reduce energy consumption.\"\n}\n```",
+      "cosine": 0.7142401933670044,
+      "slice": "alpaca",
+      "failed_checks": [],
+      "judge_delta": -0.6666666666666665
+    },
+    {
+      "prompt_id": "inst-math-2",
+      "question": "What is the square root of 144? Number only.",
+      "baseline": "```json\n{\n  \"result\": 12\n}\n```",
+      "candidate": "```json\n{\n  \"answer\": 12,\n  \"outputFormat\": \"number\"\n}\n```",
+      "cosine": 0.7897372245788574,
+      "slice": "math",
+      "failed_checks": [],
+      "judge_delta": 0.0
+    },
+    {
+      "prompt_id": "inst-code-1",
+      "question": "Write a Python function `add(a, b)` that returns the sum. Code only.",
+      "baseline": "```python\ndef add(a, b):\n    return a + b\n```",
+      "candidate": "```python\ndef add(a, b):\n    return a + b\n\n# Sample usage:\nsum_result = add(5, 7)\nprint(sum_result)  # Output: 12\n```",
+      "cosine": 0.8312304615974426,
+      "slice": "code",
+      "failed_checks": [
+        "length"
+      ],
+      "judge_delta": 1.0
+    }
+  ],
+  "captures_baseline": [
+    {
+      "prompt_id": "inst-fact-3",
+      "question": "In what year did the Apollo 11 moon landing occur?",
+      "context": null,
+      "response": "The Apollo 11 moon landing occurred in 1969.",
+      "model": "hf:Qwen/Qwen2.5-0.5B-Instruct",
+      "latency_ms": 1063.2839970000987,
+      "prompt_tokens": 53,
+      "completion_tokens": 16,
+      "cost_usd": 0.0,
+      "slice": "factual"
+    },
+    {
+      "prompt_id": "inst-list-1",
+      "question": "List the first five prime numbers, comma-separated, nothing else.",
+      "context": null,
+      "response": "1, 2, 3, 5, 7",
+      "model": "hf:Qwen/Qwen2.5-0.5B-Instruct",
+      "latency_ms": 778.5188400000607,
+      "prompt_tokens": 53,
+      "completion_tokens": 14,
+      "cost_usd": 0.0,
+      "slice": "format"
+    },
+    {
+      "prompt_id": "inst-translate-1",
+      "question": "Translate to French (words only): \"Good morning\"",
+      "context": null,
+      "response": "{\n  \"French\": \"Bonjour\"\n}",
+      "model": "hf:Qwen/Qwen2.5-0.5B-Instruct",
+      "latency_ms": 580.0417519999428,
+      "prompt_tokens": 51,
+      "completion_tokens": 10,
+      "cost_usd": 0.0,
+      "slice": "translate"
+    },
+    {
+      "prompt_id": "alpaca-699",
+      "question": "Suggest 4 entertaining activities one can do with friends on a weekend.",
+      "context": null,
+      "response": "```json\n[\n    \"Go to a movie or theater\",\n    \"Have a picnic in a park\",\n    \"Watch a sports game or concert\",\n    \"Visit a museum or art gallery\"\n]\n```",
+      "model": "hf:Qwen/Qwen2.5-0.5B-Instruct",
+      "latency_ms": 2570.3557409999576,
+      "prompt_tokens": 55,
+      "completion_tokens": 43,
+      "cost_usd": 0.0,
+      "slice": "alpaca"
+    },
+    {
+      "prompt_id": "alpaca-1075",
+      "question": "Create three example sentences with homophones.",
+      "context": null,
+      "response": "1. \"I'm going to the store.\"\n2. \"The dog barked loudly.\"\n3. \"She's so tall.\"",
+      "model": "hf:Qwen/Qwen2.5-0.5B-Instruct",
+      "latency_ms": 1656.1545000001843,
+      "prompt_tokens": 49,
+      "completion_tokens": 28,
+      "cost_usd": 0.0,
+      "slice": "alpaca"
+    },
+    {
+      "prompt_id": "inst-math-1",
+      "question": "Compute 19*21. Reply with the number only.",
+      "context": null,
+      "response": "399",
+      "model": "hf:Qwen/Qwen2.5-0.5B-Instruct",
+      "latency_ms": 284.12941299984595,
+      "prompt_tokens": 54,
+      "completion_tokens": 4,
+      "cost_usd": 0.0,
+      "slice": "math"
+    },
+    {
+      "prompt_id": "alpaca-838",
+      "question": "Edit the following sentence to remove any redundant words.\n\nInput: My opinion is that the food was too bad.",
+      "context": null,
+      "response": "My opinion that the food was too bad.",
+      "model": "hf:Qwen/Qwen2.5-0.5B-Instruct",
+      "latency_ms": 579.3027889999394,
+      "prompt_tokens": 62,
+      "completion_tokens": 10,
+      "cost_usd": 0.0,
+      "slice": "alpaca"
+    },
+    {
+      "prompt_id": "inst-sum-1",
+      "question": "Summarize in exactly one sentence: Photosynthesis converts light energy into chemical energy in plants.",
+      "context": null,
+      "response": "Here is a summary of the given text in one sentence:\n\nPhotosynthesis is the process by which plants convert sunlight, water, and carbon dioxide into glucose and oxygen.",
+      "model": "hf:Qwen/Qwen2.5-0.5B-Instruct",
+      "latency_ms": 1765.7242120001229,
+      "prompt_tokens": 59,
+      "completion_tokens": 34,
+      "cost_usd": 0.0,
+      "slice": "summarize"
+    },
+    {
+      "prompt_id": "inst-code-1",
+      "question": "Write a Python function `add(a, b)` that returns the sum. Code only.",
+      "context": null,
+      "response": "```python\ndef add(a, b):\n    return a + b\n```",
+      "model": "hf:Qwen/Qwen2.5-0.5B-Instruct",
+      "latency_ms": 934.8665559998608,
+      "prompt_tokens": 58,
+      "completion_tokens": 17,
+      "cost_usd": 0.0,
+      "slice": "code"
+    },
+    {
+      "prompt_id": "alpaca-390",
+      "question": "Describe the color pink.",
+      "context": null,
+      "response": "```json\n{\n  \"color\": \"pink\",\n  \"description\": \"A bright, cheerful, and often associated with femininity or innocence in many cultures.\"\n}\n```",
+      "model": "hf:Qwen/Qwen2.5-0.5B-Instruct",
+      "latency_ms": 2130.065671000011,
+      "prompt_tokens": 45,
+      "completion_tokens": 36,
+      "cost_usd": 0.0,
+      "slice": "alpaca"
+    },
+    {
+      "prompt_id": "alpaca-1862",
+      "question": "What does the term \"reduce reuse recycle\" mean?",
+      "context": null,
+      "response": "```json\n{\n  \"term\": \"reduce reuse recycle\",\n  \"definition\": \"To minimize waste by reducing, reusing, and recycling materials.\",\n  \"example\": \"The company has implemented a program to reduce waste by using reusable containers instead of single-use plastics.\"\n}\n```",
+      "model": "hf:Qwen/Qwen2.5-0.5B-Instruct",
+      "latency_ms": 3382.21231600005,
+      "prompt_tokens": 51,
+      "completion_tokens": 58,
+      "cost_usd": 0.0,
+      "slice": "alpaca"
+    },
+    {
+      "prompt_id": "inst-json-1",
+      "question": "Output ONLY JSON: {\"city\":\"Tokyo\",\"country\":\"Japan\",\"population_rank\":1}",
+      "context": null,
+      "response": "{\"city\":\"Tokyo\",\"country\":\"Japan\",\"population_rank\":1}",
+      "model": "hf:Qwen/Qwen2.5-0.5B-Instruct",
+      "latency_ms": 1099.9564439998721,
+      "prompt_tokens": 59,
+      "completion_tokens": 16,
+      "cost_usd": 0.0,
+      "slice": "json"
+    },
+    {
+      "prompt_id": "inst-sum-2",
+      "question": "In one short paragraph, explain what a hash table is.",
+      "context": null,
+      "response": "A hash table is an data structure that allows efficient storage of key-value pairs using a hash function to map keys to indices in an array of buckets. The hash function generates an index based on the value of the key, which can be used to quickly access the corresponding value from the array of buckets. This makes it possible",
+      "model": "hf:Qwen/Qwen2.5-0.5B-Instruct",
+      "latency_ms": 3958.4454999999252,
+      "prompt_tokens": 52,
+      "completion_tokens": 64,
+      "cost_usd": 0.0,
+      "slice": "summarize"
+    },
+    {
+      "prompt_id": "inst-math-2",
+      "question": "What is the square root of 144? Number only.",
+      "context": null,
+      "response": "```json\n{\n  \"result\": 12\n}\n```",
+      "model": "hf:Qwen/Qwen2.5-0.5B-Instruct",
+      "latency_ms": 1031.2573270000485,
+      "prompt_tokens": 54,
+      "completion_tokens": 15,
+      "cost_usd": 0.0,
+      "slice": "math"
+    },
+    {
+      "prompt_id": "inst-reason-1",
+      "question": "If all Bloops are Razzies and all Razzies are Lazzies, are all Bloops definitely Lazzies? Yes or no, then one sentence.",
+      "context": null,
+      "response": "Yes.",
+      "model": "hf:Qwen/Qwen2.5-0.5B-Instruct",
+      "latency_ms": 309.3105079999532,
+      "prompt_tokens": 75,
+      "completion_tokens": 3,
+      "cost_usd": 0.0,
+      "slice": "reason"
+    },
+    {
+      "prompt_id": "inst-fact-1",
+      "question": "Who wrote Pride and Prejudice?",
+      "context": null,
+      "response": "Jane Austen wrote \"Pride and Prejudice\".",
+      "model": "hf:Qwen/Qwen2.5-0.5B-Instruct",
+      "latency_ms": 805.5447420001656,
+      "prompt_tokens": 48,
+      "completion_tokens": 13,
+      "cost_usd": 0.0,
+      "slice": "factual"
+    }
+  ],
+  "captures_candidate": [
+    {
+      "prompt_id": "inst-fact-3",
+      "question": "In what year did the Apollo 11 moon landing occur?",
+      "context": null,
+      "response": "The Apollo 11 Moon Landing occurred in July 1969.",
+      "model": "hf:Qwen/Qwen2.5-0.5B-Instruct",
+      "latency_ms": 1218.7363379998715,
+      "prompt_tokens": 53,
+      "completion_tokens": 17,
+      "cost_usd": 0.0,
+      "slice": "factual"
+    },
+    {
+      "prompt_id": "inst-list-1",
+      "question": "List the first five prime numbers, comma-separated, nothing else.",
+      "context": null,
+      "response": "17, 19, 23, 29, 31",
+      "model": "hf:Qwen/Qwen2.5-0.5B-Instruct",
+      "latency_ms": 1348.844346000078,
+      "prompt_tokens": 53,
+      "completion_tokens": 19,
+      "cost_usd": 0.0,
+      "slice": "format"
+    },
+    {
+      "prompt_id": "inst-translate-1",
+      "question": "Translate to French (words only): \"Good morning\"",
+      "context": null,
+      "response": "{\"text\": \"Bonjour\"}",
+      "model": "hf:Qwen/Qwen2.5-0.5B-Instruct",
+      "latency_ms": 711.0183469999356,
+      "prompt_tokens": 51,
+      "completion_tokens": 7,
+      "cost_usd": 0.0,
+      "slice": "translate"
+    },
+    {
+      "prompt_id": "alpaca-699",
+      "question": "Suggest 4 entertaining activities one can do with friends on a weekend.",
+      "context": null,
+      "response": "```json\n[\n    {\n        \"name\": \"Cooking class\",\n        \"description\": \"Enjoy a culinary adventure while being part of a group that prepares meals together.\"\n    },\n    {\n        \"name\": \"Outdoor game day\",\n        \"description\": \"Explore nearby outdoor spaces like parks or fields to play games",
+      "model": "hf:Qwen/Qwen2.5-0.5B-Instruct",
+      "latency_ms": 4111.503968000079,
+      "prompt_tokens": 55,
+      "completion_tokens": 64,
+      "cost_usd": 0.0,
+      "slice": "alpaca"
+    },
+    {
+      "prompt_id": "alpaca-1075",
+      "question": "Create three example sentences with homophones.",
+      "context": null,
+      "response": "1. My dear friend, she always seems to find excuses.\n2. She decided to eat her breakfast by mistake.\n3. How could this be so different from yesterday's morning?",
+      "model": "hf:Qwen/Qwen2.5-0.5B-Instruct",
+      "latency_ms": 2458.706966000136,
+      "prompt_tokens": 49,
+      "completion_tokens": 38,
+      "cost_usd": 0.0,
+      "slice": "alpaca"
+    },
+    {
+      "prompt_id": "inst-math-1",
+      "question": "Compute 19*21. Reply with the number only.",
+      "context": null,
+      "response": "399",
+      "model": "hf:Qwen/Qwen2.5-0.5B-Instruct",
+      "latency_ms": 342.7227849999781,
+      "prompt_tokens": 54,
+      "completion_tokens": 4,
+      "cost_usd": 0.0,
+      "slice": "math"
+    },
+    {
+      "prompt_id": "alpaca-838",
+      "question": "Edit the following sentence to remove any redundant words.\n\nInput: My opinion is that the food was too bad.",
+      "context": null,
+      "response": "Output: My opinion that the food was too bad.",
+      "model": "hf:Qwen/Qwen2.5-0.5B-Instruct",
+      "latency_ms": 905.0092499999209,
+      "prompt_tokens": 62,
+      "completion_tokens": 12,
+      "cost_usd": 0.0,
+      "slice": "alpaca"
+    },
+    {
+      "prompt_id": "inst-sum-1",
+      "question": "Summarize in exactly one sentence: Photosynthesis converts light energy into chemical energy in plants.",
+      "context": null,
+      "response": "Photosynthesis is the process by which plants convert sunlight, water, and carbon dioxide into glucose, using energy from chlorophyll within their cells to do so.",
+      "model": "hf:Qwen/Qwen2.5-0.5B-Instruct",
+      "latency_ms": 1990.5224280000766,
+      "prompt_tokens": 59,
+      "completion_tokens": 33,
+      "cost_usd": 0.0,
+      "slice": "summarize"
+    },
+    {
+      "prompt_id": "inst-code-1",
+      "question": "Write a Python function `add(a, b)` that returns the sum. Code only.",
+      "context": null,
+      "response": "```python\ndef add(a, b):\n    return a + b\n\n# Sample usage:\nsum_result = add(5, 7)\nprint(sum_result)  # Output: 12\n```",
+      "model": "hf:Qwen/Qwen2.5-0.5B-Instruct",
+      "latency_ms": 2920.3772380001283,
+      "prompt_tokens": 58,
+      "completion_tokens": 43,
+      "cost_usd": 0.0,
+      "slice": "code"
+    },
+    {
+      "prompt_id": "alpaca-390",
+      "question": "Describe the color pink.",
+      "context": null,
+      "response": "Here is an example of how you can describe the color \"pink\" based on what is given:\n{\n  \"color\": \"Pink\",\n  \"description\": \"A deep shade of orange with a hint of red.\",\n  \"association\": {\n    \"in association with people\", \"animals\"\n  }\n}",
+      "model": "hf:Qwen/Qwen2.5-0.5B-Instruct",
+      "latency_ms": 3736.1114109999107,
+      "prompt_tokens": 45,
+      "completion_tokens": 63,
+      "cost_usd": 0.0,
+      "slice": "alpaca"
+    },
+    {
+      "prompt_id": "alpaca-1862",
+      "question": "What does the term \"reduce reuse recycle\" mean?",
+      "context": null,
+      "response": "```json\n{\n  \"definition\": \"Reduce - Lowering or reducing; Decrease in use; Reduce energy consumption.\"\n}\n```",
+      "model": "hf:Qwen/Qwen2.5-0.5B-Instruct",
+      "latency_ms": 1722.8800050002064,
+      "prompt_tokens": 51,
+      "completion_tokens": 28,
+      "cost_usd": 0.0,
+      "slice": "alpaca"
+    },
+    {
+      "prompt_id": "inst-json-1",
+      "question": "Output ONLY JSON: {\"city\":\"Tokyo\",\"country\":\"Japan\",\"population_rank\":1}",
+      "context": null,
+      "response": "{\n  \"name\": \"Tokyo\",\n  \"country\": \"Japan\",\n  \"population_rank\": 1\n}",
+      "model": "hf:Qwen/Qwen2.5-0.5B-Instruct",
+      "latency_ms": 1583.7264369999957,
+      "prompt_tokens": 59,
+      "completion_tokens": 26,
+      "cost_usd": 0.0,
+      "slice": "json"
+    },
+    {
+      "prompt_id": "inst-sum-2",
+      "question": "In one short paragraph, explain what a hash table is.",
+      "context": null,
+      "response": "A hash table is an data structure that uses a hash function to map keys to corresponding indices in an array called buckets where elements can be searched or added efficiently. The key's hash value is calculated by applying a mathematical formula or algorithm (such as multiplying the key value by its length and summing the products), and if",
+      "model": "hf:Qwen/Qwen2.5-0.5B-Instruct",
+      "latency_ms": 3754.6875640000508,
+      "prompt_tokens": 52,
+      "completion_tokens": 64,
+      "cost_usd": 0.0,
+      "slice": "summarize"
+    },
+    {
+      "prompt_id": "inst-math-2",
+      "question": "What is the square root of 144? Number only.",
+      "context": null,
+      "response": "```json\n{\n  \"answer\": 12,\n  \"outputFormat\": \"number\"\n}\n```",
+      "model": "hf:Qwen/Qwen2.5-0.5B-Instruct",
+      "latency_ms": 1480.4836319999595,
+      "prompt_tokens": 54,
+      "completion_tokens": 23,
+      "cost_usd": 0.0,
+      "slice": "math"
+    },
+    {
+      "prompt_id": "inst-reason-1",
+      "question": "If all Bloops are Razzies and all Razzies are Lazzies, are all Bloops definitely Lazzies? Yes or no, then one sentence.",
+      "context": null,
+      "response": "Yes.",
+      "model": "hf:Qwen/Qwen2.5-0.5B-Instruct",
+      "latency_ms": 338.2545179999852,
+      "prompt_tokens": 75,
+      "completion_tokens": 3,
+      "cost_usd": 0.0,
+      "slice": "reason"
+    },
+    {
+      "prompt_id": "inst-fact-1",
+      "question": "Who wrote Pride and Prejudice?",
+      "context": null,
+      "response": "Mary Henry Richardson",
+      "model": "hf:Qwen/Qwen2.5-0.5B-Instruct",
+      "latency_ms": 362.5168629998825,
+      "prompt_tokens": 48,
+      "completion_tokens": 4,
+      "cost_usd": 0.0,
+      "slice": "factual"
+    }
+  ],
+  "meta": {
+    "system_note": "All metrics from this runner; nothing hand-typed.",
+    "setup_description": "Raise temperature 0.0 \u2192 1.2 on instruction suite.",
+    "baseline_system": "You are a careful assistant. Use the provided context when present. Be concise and accurate. When asked for JSON, output JSON only.",
+    "candidate_system": "You are a careful assistant. Use the provided context when present. Be concise and accurate. When asked for JSON, output JSON only.",
+    "baseline_temperature": 0.0,
+    "candidate_temperature": 1.2,
+    "break_retrieval": false,
+    "generate_wall_seconds": 138.413889166
+  }
+}

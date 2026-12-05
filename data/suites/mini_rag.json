@@ -1,0 +1,208 @@
+{
+  "name": "mini_rag",
+  "description": "Mini RAG golden suite over a public-domain Astra documentation corpus.",
+  "source": "astra-docs-mini",
+  "version": "1",
+  "cases": [
+    {
+      "id": "rag-1",
+      "question": "How is false-alarm rate measured?",
+      "context": "False-alarm rate is measured on no-change controls where baseline and candidate configs are identical.",
+      "reference": "no-change controls",
+      "slice": "rag",
+      "metadata": {
+        "corpus": "astra-docs-mini"
+      }
+    },
+    {
+      "id": "rag-2",
+      "question": "How many rubric dimensions does the judge use?",
+      "context": "LLM-as-judge scores helpfulness, faithfulness and clarity on a 1\u20135 scale and returns compact JSON.",
+      "reference": "3",
+      "slice": "rag",
+      "metadata": {
+        "corpus": "astra-docs-mini"
+      }
+    },
+    {
+      "id": "rag-3",
+      "question": "How are MMD p-values obtained?",
+      "context": "Permutation tests use at least 100 shuffles by default to produce p-values for MMD.",
+      "reference": "permutation",
+      "slice": "rag",
+      "metadata": {
+        "corpus": "astra-docs-mini"
+      }
+    },
+    {
+      "id": "rag-4",
+      "question": "What protocol streams live eval progress?",
+      "context": "SSE endpoints stream live eval progress events for generate, embed, shift, judge and complete phases.",
+      "reference": "SSE",
+      "slice": "rag",
+      "metadata": {
+        "corpus": "astra-docs-mini"
+      }
+    },
+    {
+      "id": "rag-5",
+      "question": "Where are experiment caveats logged?",
+      "context": "EXPERIMENTS.md logs every benchmark number with the script path that produced it and caveats.",
+      "reference": "EXPERIMENTS.md",
+      "slice": "rag",
+      "metadata": {
+        "corpus": "astra-docs-mini"
+      }
+    },
+    {
+      "id": "rag-6",
+      "question": "What is a drift plate?",
+      "context": "A drift plate is a 2D projection of baseline vs candidate embeddings shown in the dashboard.",
+      "reference": "2D projection of embeddings",
+      "slice": "rag",
+      "metadata": {
+        "corpus": "astra-docs-mini"
+      }
+    },
+    {
+      "id": "rag-7",
+      "question": "Name one naive baseline.",
+      "context": "Exact-match rate and mean cosine threshold are naive baselines reported alongside Astra's combined detector.",
+      "reference": "exact-match",
+      "slice": "rag",
+      "metadata": {
+        "corpus": "astra-docs-mini"
+      }
+    },
+    {
+      "id": "rag-8",
+      "question": "What does Astra detect?",
+      "context": "Astra is an open-source detector for drift and regressions in LLM applications. It captures prompts via a Python SDK or OpenAI-compatible proxy and runs golden-suite evals.",
+      "reference": "drift and regressions in LLM applications",
+      "slice": "rag",
+      "metadata": {
+        "corpus": "astra-docs-mini"
+      }
+    },
+    {
+      "id": "rag-9",
+      "question": "Name one deterministic check Astra runs.",
+      "context": "Deterministic checks cover JSON validity, regex/format expectations, refusal rate, and length ratios.",
+      "reference": "JSON",
+      "slice": "rag",
+      "metadata": {
+        "corpus": "astra-docs-mini"
+      }
+    },
+    {
+      "id": "rag-10",
+      "question": "Name one seeded regression type.",
+      "context": "Seeded regressions include model swaps, prompt degradation, temperature spikes and broken retrieval.",
+      "reference": "temperature",
+      "slice": "rag",
+      "metadata": {
+        "corpus": "astra-docs-mini"
+      }
+    },
+    {
+      "id": "rag-11",
+      "question": "What cost do local adapters report?",
+      "context": "Cost is tracked in USD for paid adapters; local HF and Ollama adapters report cost_usd=0.",
+      "reference": "0",
+      "slice": "rag",
+      "metadata": {
+        "corpus": "astra-docs-mini"
+      }
+    },
+    {
+      "id": "rag-12",
+      "question": "Which local model family is preferred without an API key?",
+      "context": "Local generation prefers Hugging Face transformers models such as Qwen2.5-0.5B-Instruct when no API key is set.",
+      "reference": "Qwen2.5",
+      "slice": "rag",
+      "metadata": {
+        "corpus": "astra-docs-mini"
+      }
+    },
+    {
+      "id": "rag-13",
+      "question": "Which path is the OpenAI-compatible chat endpoint?",
+      "context": "The FastAPI backend exposes /api/captures, /api/suites, /api/evals and OpenAI-compatible /v1/chat/completions.",
+      "reference": "/v1/chat/completions",
+      "slice": "rag",
+      "metadata": {
+        "corpus": "astra-docs-mini"
+      }
+    },
+    {
+      "id": "rag-14",
+      "question": "What does judge calibration report?",
+      "context": "Calibration compares the local judge against public preference pairs and reports agreement.",
+      "reference": "agreement",
+      "slice": "rag",
+      "metadata": {
+        "corpus": "astra-docs-mini"
+      }
+    },
+    {
+      "id": "rag-15",
+      "question": "What do slice-level reports show?",
+      "context": "Slice-level reports flag which golden-suite slices regressed after a change.",
+      "reference": "which slices regressed",
+      "slice": "rag",
+      "metadata": {
+        "corpus": "astra-docs-mini"
+      }
+    },
+    {
+      "id": "rag-16",
+      "question": "What database does Astra use without DATABASE_URL?",
+      "context": "PostgreSQL is used when DATABASE_URL is set; otherwise Astra falls back to SQLite.",
+      "reference": "SQLite",
+      "slice": "rag",
+      "metadata": {
+        "corpus": "astra-docs-mini"
+      }
+    },
+    {
+      "id": "rag-17",
+      "question": "Which script feeds the frontend?",
+      "context": "Export script scripts/export_frontend_data.py copies results JSON into frontend/public/data for the UI.",
+      "reference": "export_frontend_data.py",
+      "slice": "rag",
+      "metadata": {
+        "corpus": "astra-docs-mini"
+      }
+    },
+    {
+      "id": "rag-18",
+      "question": "Which license does Astra use?",
+      "context": "The MIT license applies to the Astra repository.",
+      "reference": "MIT",
+      "slice": "rag",
+      "metadata": {
+        "corpus": "astra-docs-mini"
+      }
+    },
+    {
+      "id": "rag-19",
+      "question": "What is the default embedding model?",
+      "context": "Sentence embeddings default to sentence-transformers/all-MiniLM-L6-v2, L2-normalised.",
+      "reference": "all-MiniLM-L6-v2",
+      "slice": "rag",
+      "metadata": {
+        "corpus": "astra-docs-mini"
+      }
+    },
+    {
+      "id": "rag-20",
+      "question": "Which kernel does Astra use for MMD?",
+      "context": "The MMD two-sample test compares baseline and candidate response embedding distributions using an RBF kernel with a permutation p-value.",
+      "reference": "RBF",
+      "slice": "rag",
+      "metadata": {
+        "corpus": "astra-docs-mini"
+      }
+    }
+  ]
+}

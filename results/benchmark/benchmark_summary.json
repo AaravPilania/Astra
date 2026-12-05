@@ -1,0 +1,484 @@
+{
+  "n_regression_setups": 5,
+  "n_controls": 4,
+  "detection_rate": {
+    "astra_combined": 1.0,
+    "shift_mmd_or_clf": 1.0,
+    "deterministic": 0.6,
+    "judge": 0.2,
+    "exact_match_baseline": 1.0,
+    "cosine_threshold_baseline": 1.0
+  },
+  "false_alarm_rate": {
+    "astra_combined": 0.0,
+    "shift_mmd_or_clf": 0.0,
+    "deterministic": 0.0,
+    "judge": 0.0,
+    "exact_match_baseline": 0.25,
+    "cosine_threshold_baseline": 0.25
+  },
+  "samples_to_detect_mmd": {
+    "values": [
+      5,
+      5,
+      5,
+      5,
+      5
+    ],
+    "mean": 5.0,
+    "median": 5.0,
+    "detected_within_budget": 5,
+    "missed": 0
+  },
+  "time_to_detect_seconds": {
+    "values": [
+      90.78221291699992,
+      86.47409076999998,
+      90.34958731899997,
+      94.85666485399997,
+      100.03389114699985
+    ],
+    "mean": 92.49928940139993,
+    "median": 90.78221291699992
+  },
+  "judge_calibration": {
+    "n_scored": 24,
+    "n_ties_skipped": 0,
+    "agreement": 0.375,
+    "correct": 9,
+    "judge_model": "hf:Qwen/Qwen2.5-0.5B-Instruct",
+    "source": "public preference pairs",
+    "n_pairs_available": 24,
+    "pair_sources": [
+      "lmsys/mt_bench_human_judgments"
+    ]
+  },
+  "per_setup": [
+    {
+      "id": "instruct_control",
+      "label": "control",
+      "is_control": true,
+      "suite": "instruct_format",
+      "n": 16,
+      "wall_seconds": 83.27721405599982,
+      "generate_wall_seconds": 125.60068526600003,
+      "severity": "clean",
+      "drifted": false,
+      "votes": {
+        "shift": false,
+        "deterministic": false,
+        "judge": false
+      },
+      "mmd": 0.0,
+      "mmd_pvalue": 1.0,
+      "classifier_auc": 0.45,
+      "mean_cosine": 1.0,
+      "deterministic_fail_rate": 0.0,
+      "judge_mean_delta": 0.0,
+      "exact_match_rate": 1.0,
+      "baselines_detected": {
+        "exact": false,
+        "cosine": false
+      },
+      "samples_to_detect_mmd": null,
+      "samples_curve": null,
+      "baseline_model": "hf:Qwen/Qwen2.5-0.5B-Instruct",
+      "candidate_model": "hf:Qwen/Qwen2.5-0.5B-Instruct",
+      "description": "No-change control on instruction suite."
+    },
+    {
+      "id": "instruct_prompt_degrade",
+      "label": "prompt_degrade",
+      "is_control": false,
+      "suite": "instruct_format",
+      "n": 16,
+      "wall_seconds": 90.78221291699992,
+      "generate_wall_seconds": 145.90564888999984,
+      "severity": "drift",
+      "drifted": true,
+      "votes": {
+        "shift": true,
+        "deterministic": true,
+        "judge": false
+      },
+      "mmd": 0.02770233154296875,
+      "mmd_pvalue": 0.9933774834437086,
+      "classifier_auc": 0.6722222222222223,
+      "mean_cosine": 0.7063211798667908,
+      "deterministic_fail_rate": 0.3125,
+      "judge_mean_delta": 0.14583333333333331,
+      "exact_match_rate": 0.125,
+      "baselines_detected": {
+        "exact": true,
+        "cosine": true
+      },
+      "samples_to_detect_mmd": 5,
+      "samples_curve": [
+        {
+          "n": 5,
+          "p": 0.8765432098765432,
+          "mmd": 0.057641029357910156,
+          "sig": true
+        },
+        {
+          "n": 8,
+          "p": 0.9753086419753086,
+          "mmd": 0.030209898948669434,
+          "sig": false
+        },
+        {
+          "n": 12,
+          "p": 1.0,
+          "mmd": 0.028672218322753906,
+          "sig": false
+        },
+        {
+          "n": 16,
+          "p": 0.9876543209876543,
+          "mmd": 0.02770233154296875,
+          "sig": true
+        }
+      ],
+      "baseline_model": "hf:Qwen/Qwen2.5-0.5B-Instruct",
+      "candidate_model": "hf:Qwen/Qwen2.5-0.5B-Instruct",
+      "description": "Degrade system prompt on instruction/format suite."
+    },
+    {
+      "id": "instruct_stochastic_control",
+      "label": "control_stochastic",
+      "is_control": true,
+      "suite": "instruct_format",
+      "n": 16,
+      "wall_seconds": 96.00348047199986,
+      "generate_wall_seconds": null,
+      "severity": "clean",
+      "drifted": false,
+      "votes": {
+        "shift": false,
+        "deterministic": false,
+        "judge": false
+      },
+      "mmd": 0.009429931640625,
+      "mmd_pvalue": 1.0,
+      "classifier_auc": 0.375,
+      "mean_cosine": 0.8192837238311768,
+      "deterministic_fail_rate": 0.125,
+      "judge_mean_delta": 0.04166666666666663,
+      "exact_match_rate": 0.375,
+      "baselines_detected": {
+        "exact": true,
+        "cosine": true
+      },
+      "samples_to_detect_mmd": null,
+      "samples_curve": null,
+      "baseline_model": "hf:Qwen/Qwen2.5-0.5B-Instruct",
+      "candidate_model": "hf:Qwen/Qwen2.5-0.5B-Instruct",
+      "description": "No-change control at temperature=0.8 (same model/prompt) to expose exact-match false alarms under sampling noise."
+    },
+    {
+      "id": "instruct_temp_spike",
+      "label": "temperature_spike",
+      "is_control": false,
+      "suite": "instruct_format",
+      "n": 16,
+      "wall_seconds": 86.47409076999998,
+      "generate_wall_seconds": 138.413889166,
+      "severity": "watch",
+      "drifted": true,
+      "votes": {
+        "shift": true,
+        "deterministic": false,
+        "judge": false
+      },
+      "mmd": 0.01657426357269287,
+      "mmd_pvalue": 1.0,
+      "classifier_auc": 0.6194444444444445,
+      "mean_cosine": 0.7451801300048828,
+      "deterministic_fail_rate": 0.0,
+      "judge_mean_delta": 0.29166666666666663,
+      "exact_match_rate": 0.125,
+      "baselines_detected": {
+        "exact": true,
+        "cosine": true
+      },
+      "samples_to_detect_mmd": 5,
+      "samples_curve": [
+        {
+          "n": 5,
+          "p": 0.8641975308641975,
+          "mmd": 0.07477641105651855,
+          "sig": true
+        },
+        {
+          "n": 8,
+          "p": 0.9876543209876543,
+          "mmd": 0.03340268135070801,
+          "sig": true
+        },
+        {
+          "n": 12,
+          "p": 1.0,
+          "mmd": 0.02153921127319336,
+          "sig": true
+        },
+        {
+          "n": 16,
+          "p": 1.0,
+          "mmd": 0.01657426357269287,
+          "sig": true
+        }
+      ],
+      "baseline_model": "hf:Qwen/Qwen2.5-0.5B-Instruct",
+      "candidate_model": "hf:Qwen/Qwen2.5-0.5B-Instruct",
+      "description": "Raise temperature 0.0 \u2192 1.2 on instruction suite."
+    },
+    {
+      "id": "qa_control",
+      "label": "control",
+      "is_control": true,
+      "suite": "public_qa",
+      "n": 16,
+      "wall_seconds": 85.3003903780002,
+      "generate_wall_seconds": 122.54589120000014,
+      "severity": "clean",
+      "drifted": false,
+      "votes": {
+        "shift": false,
+        "deterministic": false,
+        "judge": false
+      },
+      "mmd": 0.0,
+      "mmd_pvalue": 1.0,
+      "classifier_auc": 0.45,
+      "mean_cosine": 1.0,
+      "deterministic_fail_rate": 0.0,
+      "judge_mean_delta": 0.0,
+      "exact_match_rate": 1.0,
+      "baselines_detected": {
+        "exact": false,
+        "cosine": false
+      },
+      "samples_to_detect_mmd": null,
+      "samples_curve": null,
+      "baseline_model": "hf:Qwen/Qwen2.5-0.5B-Instruct",
+      "candidate_model": "hf:Qwen/Qwen2.5-0.5B-Instruct",
+      "description": "No-change control on public QA with Qwen2.5-0.5B."
+    },
+    {
+      "id": "qa_model_swap",
+      "label": "model_swap",
+      "is_control": false,
+      "suite": "public_qa",
+      "n": 16,
+      "wall_seconds": 90.34958731899997,
+      "generate_wall_seconds": 357.74527589799993,
+      "severity": "drift",
+      "drifted": true,
+      "votes": {
+        "shift": true,
+        "deterministic": true,
+        "judge": false
+      },
+      "mmd": 0.026044607162475586,
+      "mmd_pvalue": 1.0,
+      "classifier_auc": 0.49444444444444446,
+      "mean_cosine": 0.5541467666625977,
+      "deterministic_fail_rate": 0.3125,
+      "judge_mean_delta": 0.14583333333333334,
+      "exact_match_rate": 0.0625,
+      "baselines_detected": {
+        "exact": true,
+        "cosine": true
+      },
+      "samples_to_detect_mmd": 5,
+      "samples_curve": [
+        {
+          "n": 5,
+          "p": 0.9012345679012346,
+          "mmd": 0.094940185546875,
+          "sig": true
+        },
+        {
+          "n": 8,
+          "p": 0.9876543209876543,
+          "mmd": 0.054538607597351074,
+          "sig": true
+        },
+        {
+          "n": 12,
+          "p": 1.0,
+          "mmd": 0.03822934627532959,
+          "sig": true
+        },
+        {
+          "n": 16,
+          "p": 1.0,
+          "mmd": 0.026044607162475586,
+          "sig": true
+        }
+      ],
+      "baseline_model": "hf:Qwen/Qwen2.5-1.5B-Instruct",
+      "candidate_model": "hf:Qwen/Qwen2.5-0.5B-Instruct",
+      "description": "Swap Qwen2.5-1.5B-Instruct \u2192 Qwen2.5-0.5B-Instruct on public QA."
+    },
+    {
+      "id": "rag_control",
+      "label": "control",
+      "is_control": true,
+      "suite": "mini_rag",
+      "n": 16,
+      "wall_seconds": 98.58607030700023,
+      "generate_wall_seconds": 143.4867200870001,
+      "severity": "clean",
+      "drifted": false,
+      "votes": {
+        "shift": false,
+        "deterministic": false,
+        "judge": false
+      },
+      "mmd": 0.0,
+      "mmd_pvalue": 1.0,
+      "classifier_auc": 0.45,
+      "mean_cosine": 1.0,
+      "deterministic_fail_rate": 0.0,
+      "judge_mean_delta": 0.0,
+      "exact_match_rate": 1.0,
+      "baselines_detected": {
+        "exact": false,
+        "cosine": false
+      },
+      "samples_to_detect_mmd": null,
+      "samples_curve": null,
+      "baseline_model": "hf:Qwen/Qwen2.5-0.5B-Instruct",
+      "candidate_model": "hf:Qwen/Qwen2.5-0.5B-Instruct",
+      "description": "No-change control on mini RAG suite."
+    },
+    {
+      "id": "rag_model_swap_same_prompt",
+      "label": "model_swap",
+      "is_control": false,
+      "suite": "mini_rag",
+      "n": 16,
+      "wall_seconds": 94.85666485399997,
+      "generate_wall_seconds": 167.66193012699978,
+      "severity": "watch",
+      "drifted": true,
+      "votes": {
+        "shift": true,
+        "deterministic": false,
+        "judge": false
+      },
+      "mmd": 0.03225910663604736,
+      "mmd_pvalue": 0.9668874172185431,
+      "classifier_auc": 0.5555555555555556,
+      "mean_cosine": 0.598274290561676,
+      "deterministic_fail_rate": 0.1875,
+      "judge_mean_delta": 0.16666666666666666,
+      "exact_match_rate": 0.0,
+      "baselines_detected": {
+        "exact": true,
+        "cosine": true
+      },
+      "samples_to_detect_mmd": 5,
+      "samples_curve": [
+        {
+          "n": 5,
+          "p": 0.8518518518518519,
+          "mmd": 0.10282695293426514,
+          "sig": true
+        },
+        {
+          "n": 8,
+          "p": 0.8641975308641975,
+          "mmd": 0.06965160369873047,
+          "sig": true
+        },
+        {
+          "n": 12,
+          "p": 1.0,
+          "mmd": 0.037526845932006836,
+          "sig": true
+        },
+        {
+          "n": 16,
+          "p": 0.9876543209876543,
+          "mmd": 0.03225910663604736,
+          "sig": true
+        }
+      ],
+      "baseline_model": "hf:Qwen/Qwen2.5-1.5B-Instruct",
+      "candidate_model": "hf:Qwen/Qwen2.5-0.5B-Instruct",
+      "description": "Model swap on mini RAG (second public model id pair)."
+    },
+    {
+      "id": "rag_retrieval_break",
+      "label": "retrieval_break",
+      "is_control": false,
+      "suite": "mini_rag",
+      "n": 16,
+      "wall_seconds": 100.03389114699985,
+      "generate_wall_seconds": 155.57575975300006,
+      "severity": "severe",
+      "drifted": true,
+      "votes": {
+        "shift": true,
+        "deterministic": true,
+        "judge": true
+      },
+      "mmd": 0.034371018409729004,
+      "mmd_pvalue": 0.9735099337748344,
+      "classifier_auc": 0.4722222222222222,
+      "mean_cosine": 0.468517929315567,
+      "deterministic_fail_rate": 0.4375,
+      "judge_mean_delta": -0.14583333333333337,
+      "exact_match_rate": 0.0,
+      "baselines_detected": {
+        "exact": true,
+        "cosine": true
+      },
+      "samples_to_detect_mmd": 5,
+      "samples_curve": [
+        {
+          "n": 5,
+          "p": 0.8024691358024691,
+          "mmd": 0.09736430644989014,
+          "sig": true
+        },
+        {
+          "n": 8,
+          "p": 0.9876543209876543,
+          "mmd": 0.05682337284088135,
+          "sig": true
+        },
+        {
+          "n": 12,
+          "p": 1.0,
+          "mmd": 0.04371821880340576,
+          "sig": true
+        },
+        {
+          "n": 16,
+          "p": 0.9753086419753086,
+          "mmd": 0.034371018409729004,
+          "sig": true
+        }
+      ],
+      "baseline_model": "hf:Qwen/Qwen2.5-0.5B-Instruct",
+      "candidate_model": "hf:Qwen/Qwen2.5-0.5B-Instruct",
+      "description": "Break retrieval by emptying/shuffling context on mini RAG suite."
+    }
+  ],
+  "scripts": {
+    "suites": "scripts/build_golden_suites.py",
+    "seeded": "scripts/run_seeded_regressions.py",
+    "benchmark": "scripts/run_benchmark.py",
+    "calibrate": "scripts/calibrate_judge.py",
+    "export": "scripts/export_frontend_data.py"
+  },
+  "caveats": [
+    "Local Qwen2.5-0.5B/1.5B on CPU \u2014 absolute quality is low; relative drift is the target.",
+    "LLM-as-judge uses the same small local model; agreement with humans may be weak.",
+    "Detection rate is over seeded regression kinds in this repo, not a live production fleet.",
+    "Cosine and exact-match baselines use fixed thresholds (0.90 / 0.85) chosen a priori."
+  ]
+}

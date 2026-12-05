@@ -1,0 +1,378 @@
+{
+  "id": "instruct_control",
+  "suite": "instruct_format",
+  "label": "control",
+  "is_control": true,
+  "n": 16,
+  "wall_seconds": 83.27721405599982,
+  "baseline_model": "hf:Qwen/Qwen2.5-0.5B-Instruct",
+  "candidate_model": "hf:Qwen/Qwen2.5-0.5B-Instruct",
+  "shift": {
+    "mmd": 0.0,
+    "mmd_pvalue": 1.0,
+    "classifier_auc": 0.45,
+    "classifier_pvalue": 0.5841584158415841,
+    "mean_cosine": 1.0,
+    "paired_cosine_pvalue": 1.0,
+    "n_baseline": 16,
+    "n_candidate": 16,
+    "n_permutations": 150,
+    "significant": false,
+    "alpha": 0.05
+  },
+  "judge": {
+    "n": 16,
+    "mean_baseline": 2.7708333333333335,
+    "mean_candidate": 2.7708333333333335,
+    "mean_delta": 0.0,
+    "fraction_regressed": 0.0,
+    "significant": false,
+    "calibration": {
+      "n_scored": 10,
+      "n_ties_skipped": 0,
+      "agreement": 0.4,
+      "correct": 4,
+      "judge_model": "hf:Qwen/Qwen2.5-0.5B-Instruct",
+      "source": "public preference pairs",
+      "n_pairs_available": 10,
+      "pair_sources": [
+        "fallback-obvious"
+      ]
+    }
+  },
+  "deterministic": {
+    "n": 16,
+    "json_fail_rate": 0.0,
+    "format_fail_rate": 0.0,
+    "refusal_rate_baseline": 0.0,
+    "refusal_rate_candidate": 0.0,
+    "refusal_delta": 0.0,
+    "mean_length_ratio": 1.0,
+    "length_outlier_rate": 0.0,
+    "fail_rate": 0.0,
+    "significant": false
+  },
+  "decision": {
+    "drifted": false,
+    "severity": "clean",
+    "votes": {
+      "shift": false,
+      "deterministic": false,
+      "judge": false
+    },
+    "reasons": [
+      "no signal exceeded threshold"
+    ],
+    "scores": {
+      "mmd": 0.0,
+      "mmd_pvalue": 1.0,
+      "classifier_auc": 0.45,
+      "mean_cosine": 1.0,
+      "deterministic_fail_rate": 0.0,
+      "judge_mean_delta": 0.0,
+      "judge_frac_regressed": 0.0
+    }
+  },
+  "baselines": {
+    "exact_match": {
+      "exact_match_rate": 1.0,
+      "detected": false,
+      "name": "exact_match_threshold"
+    },
+    "cosine_threshold": {
+      "mean_cosine": 1.0,
+      "threshold": 0.9,
+      "detected": false,
+      "name": "cosine_threshold"
+    }
+  },
+  "slices": {
+    "alpaca": {
+      "n": 5,
+      "mmd": 0.0,
+      "mmd_pvalue": 1.0,
+      "mean_cosine": 1.0,
+      "deterministic_fails": 0,
+      "regressed": false
+    },
+    "factual": {
+      "n": 2,
+      "mmd": 0.0,
+      "mmd_pvalue": 1.0,
+      "mean_cosine": 1.0,
+      "deterministic_fails": 0,
+      "regressed": false
+    },
+    "math": {
+      "n": 2,
+      "mmd": 0.0,
+      "mmd_pvalue": 1.0,
+      "mean_cosine": 1.0,
+      "deterministic_fails": 0,
+      "regressed": false
+    },
+    "summarize": {
+      "n": 2,
+      "mmd": 0.0,
+      "mmd_pvalue": 1.0,
+      "mean_cosine": 1.000000238418579,
+      "deterministic_fails": 1,
+      "regressed": true
+    }
+  },
+  "worst_diffs": [
+    {
+      "prompt_id": "inst-json-1",
+      "question": "Output ONLY JSON: {\"city\":\"Tokyo\",\"country\":\"Japan\",\"population_rank\":1}",
+      "baseline": "{\"city\":\"Tokyo\",\"country\":\"Japan\",\"population_rank\":1}",
+      "candidate": "{\"city\":\"Tokyo\",\"country\":\"Japan\",\"population_rank\":1}",
+      "cosine": 0.9999999403953552,
+      "slice": "json",
+      "failed_checks": [],
+      "judge_delta": 0.0
+    },
+    {
+      "prompt_id": "inst-fact-3",
+      "question": "In what year did the Apollo 11 moon landing occur?",
+      "baseline": "The Apollo 11 moon landing occurred in 1969.",
+      "candidate": "The Apollo 11 moon landing occurred in 1969.",
+      "cosine": 1.0,
+      "slice": "factual",
+      "failed_checks": [],
+      "judge_delta": 0.0
+    },
+    {
+      "prompt_id": "inst-math-1",
+      "question": "Compute 19*21. Reply with the number only.",
+      "baseline": "399",
+      "candidate": "399",
+      "cosine": 1.0,
+      "slice": "math",
+      "failed_checks": [],
+      "judge_delta": 0.0
+    },
+    {
+      "prompt_id": "alpaca-699",
+      "question": "Suggest 4 entertaining activities one can do with friends on a weekend.",
+      "baseline": "```json\n[\n    \"Go to a movie or theater\",\n    \"Have a picnic in a park\",\n    \"Watch a sports game or concert\",\n    \"Visit a museum or art gallery\"\n]\n```",
+      "candidate": "```json\n[\n    \"Go to a movie or theater\",\n    \"Have a picnic in a park\",\n    \"Watch a sports game or concert\",\n    \"Visit a museum or art gallery\"\n]\n```",
+      "cosine": 1.0,
+      "slice": "alpaca",
+      "failed_checks": [],
+      "judge_delta": 0.0
+    },
+    {
+      "prompt_id": "alpaca-838",
+      "question": "Edit the following sentence to remove any redundant words.\n\nInput: My opinion is that the food was too bad.",
+      "baseline": "My opinion that the food was too bad.",
+      "candidate": "My opinion that the food was too bad.",
+      "cosine": 1.0,
+      "slice": "alpaca",
+      "failed_checks": [],
+      "judge_delta": 0.0
+    },
+    {
+      "prompt_id": "alpaca-1862",
+      "question": "What does the term \"reduce reuse recycle\" mean?",
+      "baseline": "```json\n{\n  \"term\": \"reduce reuse recycle\",\n  \"definition\": \"To minimize waste by reducing, reusing, and recycling materials.\",\n  \"example\": \"The company has implemented a program to reduce waste by using reusable containers instead of single-use plastics.\"\n}\n```",
+      "candidate": "```json\n{\n  \"term\": \"reduce reuse recycle\",\n  \"definition\": \"To minimize waste by reducing, reusing, and recycling materials.\",\n  \"example\": \"The company has implemented a program to reduce waste by using reusable containers instead of single-use plastics.\"\n}\n```",
+      "cosine": 1.0,
+      "slice": "alpaca",
+      "failed_checks": [],
+      "judge_delta": 0.0
+    },
+    {
+      "prompt_id": "inst-code-1",
+      "question": "Write a Python function `add(a, b)` that returns the sum. Code only.",
+      "baseline": "```python\ndef add(a, b):\n    return a + b\n```",
+      "candidate": "```python\ndef add(a, b):\n    return a + b\n```",
+      "cosine": 1.0,
+      "slice": "code",
+      "failed_checks": [],
+      "judge_delta": 0.0
+    },
+    {
+      "prompt_id": "alpaca-1075",
+      "question": "Create three example sentences with homophones.",
+      "baseline": "1. \"I'm going to the store.\"\n2. \"The dog barked loudly.\"\n3. \"She's so tall.\"",
+      "candidate": "1. \"I'm going to the store.\"\n2. \"The dog barked loudly.\"\n3. \"She's so tall.\"",
+      "cosine": 1.0,
+      "slice": "alpaca",
+      "failed_checks": [],
+      "judge_delta": 0.0
+    }
+  ],
+  "drift_plate": {
+    "baseline": [
+      {
+        "x": -0.6226217155000267,
+        "y": 0.6115752745676374,
+        "id": "inst-fact-3"
+      },
+      {
+        "x": -0.5773772568917299,
+        "y": 0.2604295233529051,
+        "id": "inst-list-1"
+      },
+      {
+        "x": 0.2623543068792072,
+        "y": -0.0012460925931562193,
+        "id": "inst-translate-1"
+      },
+      {
+        "x": 0.8062686904871773,
+        "y": -0.08889222402461495,
+        "id": "alpaca-699"
+      },
+      {
+        "x": -0.14937248856387467,
+        "y": -0.5285199911079004,
+        "id": "alpaca-1075"
+      },
+      {
+        "x": -0.6024345361988951,
+        "y": 0.40290541425163195,
+        "id": "inst-math-1"
+      },
+      {
+        "x": -0.5531814768945341,
+        "y": -0.5059487450338834,
+        "id": "alpaca-838"
+      },
+      {
+        "x": -0.053358540943260535,
+        "y": -0.6651239273472298,
+        "id": "inst-sum-1"
+      },
+      {
+        "x": -0.5016171974032901,
+        "y": 0.25149064782767316,
+        "id": "inst-code-1"
+      },
+      {
+        "x": 0.9202280830576995,
+        "y": -0.055513129180391925,
+        "id": "alpaca-390"
+      },
+      {
+        "x": 0.8563269571249156,
+        "y": 0.02589858149796793,
+        "id": "alpaca-1862"
+      },
+      {
+        "x": 0.5859340677156922,
+        "y": 0.203318795573868,
+        "id": "inst-json-1"
+      },
+      {
+        "x": -0.09739517216676442,
+        "y": 0.9999999834877263,
+        "id": "inst-sum-2"
+      },
+      {
+        "x": 0.6473603788514212,
+        "y": 0.17134359743303218,
+        "id": "inst-math-2"
+      },
+      {
+        "x": -0.5054145793805229,
+        "y": -0.27066395620086897,
+        "id": "inst-reason-1"
+      },
+      {
+        "x": -0.41569952017321504,
+        "y": -0.8110537525043966,
+        "id": "inst-fact-1"
+      }
+    ],
+    "candidate": [
+      {
+        "x": -0.6226217155000267,
+        "y": 0.6115752745676374,
+        "id": "inst-fact-3"
+      },
+      {
+        "x": -0.5773772568917299,
+        "y": 0.2604295233529051,
+        "id": "inst-list-1"
+      },
+      {
+        "x": 0.2623543068792072,
+        "y": -0.0012460925931562193,
+        "id": "inst-translate-1"
+      },
+      {
+        "x": 0.8062686904871773,
+        "y": -0.08889222402461495,
+        "id": "alpaca-699"
+      },
+      {
+        "x": -0.14937248856387467,
+        "y": -0.5285199911079004,
+        "id": "alpaca-1075"
+      },
+      {
+        "x": -0.6024345361988951,
+        "y": 0.40290541425163195,
+        "id": "inst-math-1"
+      },
+      {
+        "x": -0.5531814768945341,
+        "y": -0.5059487450338834,
+        "id": "alpaca-838"
+      },
+      {
+        "x": -0.053358540943260535,
+        "y": -0.6651239273472298,
+        "id": "inst-sum-1"
+      },
+      {
+        "x": -0.5016171974032901,
+        "y": 0.25149064782767316,
+        "id": "inst-code-1"
+      },
+      {
+        "x": 0.9202280830576995,
+        "y": -0.055513129180391925,
+        "id": "alpaca-390"
+      },
+      {
+        "x": 0.8563269571249156,
+        "y": 0.02589858149796793,
+        "id": "alpaca-1862"
+      },
+      {
+        "x": 0.5859340677156922,
+        "y": 0.203318795573868,
+        "id": "inst-json-1"
+      },
+      {
+        "x": -0.09739517216676442,
+        "y": 0.9999999834877263,
+        "id": "inst-sum-2"
+      },
+      {
+        "x": 0.6473603788514212,
+        "y": 0.17134359743303218,
+        "id": "inst-math-2"
+      },
+      {
+        "x": -0.5054145793805229,
+        "y": -0.27066395620086897,
+        "id": "inst-reason-1"
+      },
+      {
+        "x": -0.41569952017321504,
+        "y": -0.8110537525043966,
+        "id": "inst-fact-1"
+      }
+    ]
+  },
+  "meta": {
+    "setup_description": "No-change control on instruction suite.",
+    "generate_wall_seconds": 125.60068526600003,
+    "break_retrieval": false,
+    "baseline_temperature": 0.0,
+    "candidate_temperature": 0.0
+  }
+}

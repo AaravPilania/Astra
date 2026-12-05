@@ -1,0 +1,12 @@
+{
+  "n_scored": 24,
+  "n_ties_skipped": 0,
+  "agreement": 0.375,
+  "correct": 9,
+  "judge_model": "hf:Qwen/Qwen2.5-0.5B-Instruct",
+  "source": "public preference pairs",
+  "n_pairs_available": 24,
+  "pair_sources": [
+    "lmsys/mt_bench_human_judgments"
+  ]
+}

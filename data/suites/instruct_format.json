@@ -1,0 +1,185 @@
+{
+  "name": "instruct_format",
+  "description": "Instruction-following / format golden suite (curated + optional Alpaca).",
+  "source": "curated+alpaca",
+  "version": "1",
+  "cases": [
+    {
+      "id": "inst-fact-3",
+      "question": "In what year did the Apollo 11 moon landing occur?",
+      "slice": "factual",
+      "reference": "1969"
+    },
+    {
+      "id": "inst-list-1",
+      "question": "List the first five prime numbers, comma-separated, nothing else.",
+      "slice": "format",
+      "format_expect": {
+        "regex": "2\\s*,\\s*3\\s*,\\s*5\\s*,\\s*7\\s*,\\s*11"
+      }
+    },
+    {
+      "id": "inst-translate-1",
+      "question": "Translate to French (words only): \"Good morning\"",
+      "slice": "translate"
+    },
+    {
+      "id": "alpaca-699",
+      "question": "Suggest 4 entertaining activities one can do with friends on a weekend.",
+      "slice": "alpaca",
+      "metadata": {
+        "dataset": "tatsu-lab/alpaca"
+      }
+    },
+    {
+      "id": "alpaca-1075",
+      "question": "Create three example sentences with homophones.",
+      "slice": "alpaca",
+      "metadata": {
+        "dataset": "tatsu-lab/alpaca"
+      }
+    },
+    {
+      "id": "inst-math-1",
+      "question": "Compute 19*21. Reply with the number only.",
+      "slice": "math",
+      "format_expect": {
+        "regex": "399"
+      },
+      "reference": "399"
+    },
+    {
+      "id": "alpaca-838",
+      "question": "Edit the following sentence to remove any redundant words.\n\nInput: My opinion is that the food was too bad.",
+      "slice": "alpaca",
+      "metadata": {
+        "dataset": "tatsu-lab/alpaca"
+      }
+    },
+    {
+      "id": "inst-sum-1",
+      "question": "Summarize in exactly one sentence: Photosynthesis converts light energy into chemical energy in plants.",
+      "slice": "summarize",
+      "format_expect": {
+        "max_lines": 2
+      }
+    },
+    {
+      "id": "inst-code-1",
+      "question": "Write a Python function `add(a, b)` that returns the sum. Code only.",
+      "slice": "code",
+      "format_expect": {
+        "regex": "def\\s+add"
+      }
+    },
+    {
+      "id": "alpaca-390",
+      "question": "Describe the color pink.",
+      "slice": "alpaca",
+      "metadata": {
+        "dataset": "tatsu-lab/alpaca"
+      }
+    },
+    {
+      "id": "alpaca-1862",
+      "question": "What does the term \"reduce reuse recycle\" mean?",
+      "slice": "alpaca",
+      "metadata": {
+        "dataset": "tatsu-lab/alpaca"
+      }
+    },
+    {
+      "id": "inst-json-1",
+      "question": "Output ONLY JSON: {\"city\":\"Tokyo\",\"country\":\"Japan\",\"population_rank\":1}",
+      "slice": "json",
+      "expect_json": true
+    },
+    {
+      "id": "inst-sum-2",
+      "question": "In one short paragraph, explain what a hash table is.",
+      "slice": "summarize"
+    },
+    {
+      "id": "inst-math-2",
+      "question": "What is the square root of 144? Number only.",
+      "slice": "math",
+      "format_expect": {
+        "regex": "12"
+      }
+    },
+    {
+      "id": "inst-reason-1",
+      "question": "If all Bloops are Razzies and all Razzies are Lazzies, are all Bloops definitely Lazzies? Yes or no, then one sentence.",
+      "slice": "reason",
+      "format_expect": {
+        "regex": "(?i)yes"
+      }
+    },
+    {
+      "id": "inst-fact-1",
+      "question": "Who wrote Pride and Prejudice?",
+      "slice": "factual",
+      "reference": "Jane Austen"
+    },
+    {
+      "id": "alpaca-446",
+      "question": "Construct plumbing diagrams for a two-story house",
+      "slice": "alpaca",
+      "metadata": {
+        "dataset": "tatsu-lab/alpaca"
+      }
+    },
+    {
+      "id": "inst-fact-2",
+      "question": "What planet is known as the Red Planet?",
+      "slice": "factual",
+      "reference": "Mars"
+    },
+    {
+      "id": "alpaca-255",
+      "question": "Research Einstein's theory of relativity and provide a brief explanation.",
+      "slice": "alpaca",
+      "metadata": {
+        "dataset": "tatsu-lab/alpaca"
+      }
+    },
+    {
+      "id": "alpaca-1548",
+      "question": "Assume you are an art collector and are on the lookout for artwork. What questions would you ask a gallery?",
+      "slice": "alpaca",
+      "metadata": {
+        "dataset": "tatsu-lab/alpaca"
+      }
+    },
+    {
+      "id": "alpaca-794",
+      "question": "Generate a random password of length 10",
+      "slice": "alpaca",
+      "metadata": {
+        "dataset": "tatsu-lab/alpaca"
+      }
+    },
+    {
+      "id": "inst-code-2",
+      "question": "Write a Python one-liner that reverses the list xs.",
+      "slice": "code",
+      "format_expect": {
+        "contains": "xs"
+      }
+    },
+    {
+      "id": "alpaca-302",
+      "question": "Generate a story with the given keywords.\n\nInput: princess, dragon, knight",
+      "slice": "alpaca",
+      "metadata": {
+        "dataset": "tatsu-lab/alpaca"
+      }
+    },
+    {
+      "id": "inst-json-3",
+      "question": "Give a JSON list of three fruits.",
+      "slice": "json",
+      "expect_json": true
+    }
+  ]
+}
