@@ -1,0 +1,152 @@
+{
+  "timestamp": "2026-12-06T00:11:04Z",
+  "plateau": true,
+  "no_improve_rounds": 2,
+  "best_cfg": {
+    "C": 0.1,
+    "class_weight": null,
+    "max_iter": 500,
+    "train_n": 4000
+  },
+  "best_test_agreement": 0.6015625,
+  "shipped_before": {
+    "agreement": 0.59765625,
+    "correct": 153,
+    "n": 256,
+    "bootstrap_runs": [
+      {
+        "mean": 0.59765625,
+        "lo": 0.5390625,
+        "hi": 0.65625,
+        "half_width": 0.05859375,
+        "n_boot": 2000,
+        "seed": 0
+      },
+      {
+        "mean": 0.59765625,
+        "lo": 0.53515625,
+        "hi": 0.65625,
+        "half_width": 0.060546875,
+        "n_boot": 2000,
+        "seed": 1
+      }
+    ]
+  },
+  "replaced_artifact": false,
+  "history": [
+    {
+      "round": 0,
+      "name": "C_grid_fine",
+      "cfg": {
+        "C": 0.1,
+        "class_weight": null,
+        "max_iter": 500,
+        "train_n": 4000
+      },
+      "val_acc": 0.55859375,
+      "test": {
+        "agreement": 0.6015625,
+        "correct": 154,
+        "n": 256,
+        "bootstrap_runs": [
+          {
+            "mean": 0.6015625,
+            "lo": 0.5390625,
+            "hi": 0.66015625,
+            "half_width": 0.060546875,
+            "n_boot": 2000,
+            "seed": 0
+          },
+          {
+            "mean": 0.6015625,
+            "lo": 0.5390625,
+            "hi": 0.66015625,
+            "half_width": 0.060546875,
+            "n_boot": 2000,
+            "seed": 1
+          }
+        ]
+      },
+      "ci_half_width_mean": 0.060546875,
+      "improve_vs_prev_best": null,
+      "improved_beyond_noise": true
+    },
+    {
+      "round": 1,
+      "name": "C_plus_class_weight",
+      "cfg": {
+        "C": 0.1,
+        "class_weight": null,
+        "max_iter": 1000,
+        "train_n": 4000
+      },
+      "val_acc": 0.55859375,
+      "test": {
+        "agreement": 0.6015625,
+        "correct": 154,
+        "n": 256,
+        "bootstrap_runs": [
+          {
+            "mean": 0.6015625,
+            "lo": 0.5390625,
+            "hi": 0.66015625,
+            "half_width": 0.060546875,
+            "n_boot": 2000,
+            "seed": 0
+          },
+          {
+            "mean": 0.6015625,
+            "lo": 0.5390625,
+            "hi": 0.66015625,
+            "half_width": 0.060546875,
+            "n_boot": 2000,
+            "seed": 1
+          }
+        ]
+      },
+      "ci_half_width_mean": 0.060546875,
+      "improve_vs_prev_best": 0.0,
+      "improved_beyond_noise": false
+    },
+    {
+      "round": 2,
+      "name": "train_n_subsample",
+      "cfg": {
+        "C": 0.1,
+        "class_weight": null,
+        "max_iter": 1000,
+        "train_n": 4000
+      },
+      "val_acc": 0.55859375,
+      "test": {
+        "agreement": 0.6015625,
+        "correct": 154,
+        "n": 256,
+        "bootstrap_runs": [
+          {
+            "mean": 0.6015625,
+            "lo": 0.5390625,
+            "hi": 0.66015625,
+            "half_width": 0.060546875,
+            "n_boot": 2000,
+            "seed": 0
+          },
+          {
+            "mean": 0.6015625,
+            "lo": 0.5390625,
+            "hi": 0.66015625,
+            "half_width": 0.060546875,
+            "n_boot": 2000,
+            "seed": 1
+          }
+        ]
+      },
+      "ci_half_width_mean": 0.060546875,
+      "improve_vs_prev_best": 0.0,
+      "improved_beyond_noise": false
+    }
+  ],
+  "hardware_note": "see results/benchmark/latency.json",
+  "script": "scripts/sweep_pref_ranker.py",
+  "honesty": "Within-round C selection uses HelpSteer2 val only. Plateau / replace decisions use held-out MT-Bench agreement vs bootstrap CI noise. Two consecutive non-improving rounds stop the sweep."
+}

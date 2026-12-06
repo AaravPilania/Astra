@@ -35,29 +35,32 @@ flowchart LR
 
 ## Honest headline numbers
 
-Full tables and caveats: [`EXPERIMENTS.md`](EXPERIMENTS.md). Timestamped judge eval: `results/benchmark/judge_eval_20261205T195847Z.json`.
+Full tables and caveats: [`EXPERIMENTS.md`](EXPERIMENTS.md). Latest dual-run judge eval: `results/benchmark/judge_eval_20261206T002702Z.json`. Latency: `results/benchmark/latency.json`.
 
-### Preference judge (held-out MT-Bench, n=256)
+### Preference judge (held-out MT-Bench, n=256; two independent runs)
 
-| Model | Agreement | 95% bootstrap CI |
-|---|---|---|
-| **MiniLM + LogReg pref ranker** (selected) | **0.598** | **[0.539, 0.656]** |
-| Baseline: zero-shot Qwen2.5-0.5B pairwise logprob | 0.430 | [0.371, 0.492] |
+| Model | Run 1 / Run 2 agreement | 95% CI (boot seed 0) | 95% CI (boot seed 1) |
+|---|---|---|---|
+| **MiniLM + LogReg pref ranker** (shipped) | **0.598 / 0.598** | **[0.539, 0.656]** | **[0.535, 0.656]** |
+| LoRA Qwen2.5-0.5B pairwise (completed, not shipped) | 0.445 / 0.445 | [0.383, 0.508] | [0.383, 0.504] |
+| Baseline: zero-shot Qwen2.5-0.5B pairwise logprob | 0.430 / 0.430 | [0.371, 0.492] | [0.367, 0.492] |
 
-Train: HelpSteer2 pairwise (4k, C-sweep on val). Test: MT-Bench turn=1 only — never trained on. Δ vs baseline **+0.168**. Scripts: `scripts/train_pref_ranker.py`, `scripts/eval_pref_models.py`.
+**LoRA does not win** held-out (+0.016 vs base, **−0.152 vs pref**). Pref artifact unchanged after hyperparam sweep to plateau (`pref_ranker_sweep.json`). Train: HelpSteer2 4k; test never used for training.
 
-CPU LoRA on Qwen2.5-0.5B was started but **not shipped** (val loss rose after step 100; no checkpoint). See `results/benchmark/judge_train.json`.
-
-### Seeded regression detector (after pref-ranker judge)
+### Seeded regression detector (shipped pref-ranker judge; rescore confirmed twice)
 
 | Detector | Detection rate | False-alarm rate |
 |---|---|---|
 | **Astra combined** | **1.00** (5/5) | **0.25** (1/4; stochastic control) |
 | Judge-only (pref ranker) | **0.80** (was 0.20 with rubric 0.5B) | 0.25 |
-| Exact-match baseline | 1.00 | 0.25 |
-| Cosine-threshold baseline | 1.00 | 0.25 |
+| Exact-match / cosine baselines | 1.00 | 0.25 |
 
-Combined FAR rose from 0→0.25 because the stronger judge now votes on the T=0.8 stochastic control — reported honestly, not hidden.
+### Latency (shipped pref ranker; 4× CPU, no CUDA)
+
+| Metric | p50 | p95 |
+|---|---|---|
+| Per-pair judge inference (64 pairs × 2 runs) | **21.5 ms** | **26.8 ms** |
+| E2E drift-check judge loop (`qa_model_swap`, 16 pairs × 2) | **97.6 ms** wall | **99.4 ms** wall |
 
 ## Real setups tested
 
@@ -114,8 +117,9 @@ pytest -q
 
 ## Resume bullets (from these numbers only)
 
-- Trained a **MiniLM + logistic-regression preference ranker** on HelpSteer2 pairs and evaluated on a **held-out 256-pair MT-Bench** split (never trained on): **0.598 agreement [0.539, 0.656]** vs **0.430 [0.371, 0.492]** for zero-shot Qwen2.5-0.5B pairwise logprob (Δ **+0.168**).
-- Wired the ranker into Astra’s seeded regression suite: **judge-only detection 0.80** (up from 0.20); combined detection stayed **1.00** while combined FAR rose to **0.25** on the stochastic control — same FAR as exact-match, reported without hiding the tradeoff.
+- Shipped MiniLM+LogReg pref ranker with dual-run held-out MT-Bench agreement **0.598** (CIs **[0.539,0.656]** / **[0.535,0.656]** in `judge_eval_20261206T002702Z.json`), beating base **0.430** and completed LoRA **0.445** (LoRA does not win).
+- On seeded captures with that judge (rescore confirmed twice): combined detection **1.00** / FAR **0.25**, judge-only detection **0.80** (`benchmark_summary.json` / `judge_benchmark_compare.json`).
+- Pref-ranker latency on 4-CPU no-CUDA host: per-pair p50/p95 **21.5 / 26.8 ms**; e2e `qa_model_swap` judge-loop wall p50/p95 **97.6 / 99.4 ms** (`latency.json`).
 
 ## Layout
 

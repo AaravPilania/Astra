@@ -48,10 +48,11 @@
       "mean": 0.59765625,
       "lo": 0.5390625,
       "hi": 0.65625,
-      "n_boot": 2000
+      "n_boot": 2000,
+      "seed": 0
     },
     "n_test": 256,
-    "timestamp": "20261205T195847Z"
+    "timestamp": "20261206T002702Z"
   },
   "per_setup": [
     {
@@ -482,5 +483,5 @@
     "Cosine and exact-match baselines use fixed thresholds (0.90 / 0.85) chosen a priori."
   ],
   "judge_backend": "pref_ranker:sentence-transformers/all-MiniLM-L6-v2",
-  "updated_by": "tie-aware pref ranker rescore"
+  "updated_by": "scripts/rescore_with_pref_ranker.py"
 }

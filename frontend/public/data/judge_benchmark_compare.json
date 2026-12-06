@@ -1,7 +1,6 @@
 {
-  "script": "scripts/rescore_with_pref_ranker.py (tie-aware)",
+  "script": "scripts/rescore_with_pref_ranker.py",
   "judge": "pref_ranker:sentence-transformers/all-MiniLM-L6-v2",
-  "judge_margin": 0.05,
   "before": {
     "detection_rate": {
       "astra_combined": 1.0,
@@ -160,7 +159,8 @@
         },
         "judge_frac_regressed": 0.4375
       }
-    ]
+    ],
+    "wall_seconds": 5.381756960996427
   },
   "after_ft_pairwise": {
     "n_regression_setups": 5,
@@ -290,7 +290,18 @@
         },
         "judge_frac_regressed": 0.4375
       }
-    ]
+    ],
+    "wall_seconds": 5.381756960996427
   },
-  "timestamp": "2026-12-05T20:00:00Z"
+  "timestamp": "2026-12-06T00:48:34Z",
+  "judge_margin": 0.05,
+  "heldout_selected": "pref_ranker_minilm_logreg",
+  "heldout_agreements": {
+    "pref_ranker_minilm_logreg": 0.59765625,
+    "base_pairwise_logprob": 0.4296875,
+    "lora_qwen05b_pairwise": 0.4453125
+  },
+  "dual_run_seeded_rescore_match": true,
+  "latency_ref": "results/benchmark/latency.json",
+  "note": "before = rubric 0.5B judge era; after = MiniLM pref ranker (shipped). LoRA completed but lost held-out (0.445 vs pref 0.598); not shipped as judge."
 }

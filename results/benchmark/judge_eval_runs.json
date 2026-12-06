@@ -1,0 +1,88 @@
+{
+  "runs": [
+    {
+      "run": 1,
+      "bootstrap_seed": 0,
+      "selected_model": "pref_ranker_minilm_logreg",
+      "agreements": {
+        "pref_ranker_minilm_logreg": 0.59765625,
+        "base_pairwise_logprob": 0.4296875,
+        "lora_qwen05b_pairwise": 0.4453125
+      },
+      "cis": {
+        "pref_ranker_minilm_logreg": {
+          "mean": 0.59765625,
+          "lo": 0.5390625,
+          "hi": 0.65625,
+          "n_boot": 2000,
+          "seed": 0
+        },
+        "base_pairwise_logprob": {
+          "mean": 0.4296875,
+          "lo": 0.37109375,
+          "hi": 0.4921875,
+          "n_boot": 2000,
+          "seed": 0
+        },
+        "lora_qwen05b_pairwise": {
+          "mean": 0.4453125,
+          "lo": 0.3828125,
+          "hi": 0.5078125,
+          "n_boot": 2000,
+          "seed": 0
+        }
+      }
+    },
+    {
+      "run": 2,
+      "bootstrap_seed": 1,
+      "selected_model": "pref_ranker_minilm_logreg",
+      "agreements": {
+        "pref_ranker_minilm_logreg": 0.59765625,
+        "base_pairwise_logprob": 0.4296875,
+        "lora_qwen05b_pairwise": 0.4453125
+      },
+      "cis": {
+        "pref_ranker_minilm_logreg": {
+          "mean": 0.59765625,
+          "lo": 0.53515625,
+          "hi": 0.65625,
+          "n_boot": 2000,
+          "seed": 1
+        },
+        "base_pairwise_logprob": {
+          "mean": 0.4296875,
+          "lo": 0.3671875,
+          "hi": 0.4921875,
+          "n_boot": 2000,
+          "seed": 1
+        },
+        "lora_qwen05b_pairwise": {
+          "mean": 0.4453125,
+          "lo": 0.3828125,
+          "hi": 0.50390625,
+          "n_boot": 2000,
+          "seed": 1
+        }
+      }
+    }
+  ],
+  "consistency": {
+    "pref_ranker_minilm_logreg": {
+      "run1": 0.59765625,
+      "run2": 0.59765625,
+      "match": true
+    },
+    "base_pairwise_logprob": {
+      "run1": 0.4296875,
+      "run2": 0.4296875,
+      "match": true
+    },
+    "lora_qwen05b_pairwise": {
+      "run1": 0.4453125,
+      "run2": 0.4453125,
+      "match": true
+    }
+  },
+  "selected": "pref_ranker_minilm_logreg"
+}

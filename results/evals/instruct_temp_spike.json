@@ -229,10 +229,11 @@
         "mean": 0.59765625,
         "lo": 0.5390625,
         "hi": 0.65625,
-        "n_boot": 2000
+        "n_boot": 2000,
+        "seed": 0
       },
       "n_test": 256,
-      "timestamp": "20261205T195847Z"
+      "timestamp": "20261206T002702Z"
     }
   },
   "deterministic": {
@@ -962,7 +963,7 @@
     "break_retrieval": false,
     "generate_wall_seconds": 138.413889166,
     "judge_backend": "pref_ranker:sentence-transformers/all-MiniLM-L6-v2",
-    "judge_protocol": "pref_ranker_tie_aware",
+    "judge_protocol": "pref_ranker_minilm_logreg",
     "judge_margin": 0.05
   }
 }

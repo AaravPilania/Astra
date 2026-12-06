@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -40,9 +41,13 @@ def test_judge_calibration_from_mt_bench():
     assert 0.0 <= data["agreement"] <= 1.0
 
 
-def test_heldout_pref_ranker_beats_baseline():
-    stamped = sorted((ROOT / "results" / "benchmark").glob("judge_eval_*.json"))
-    assert stamped, "expected timestamped judge_eval_*.json"
+def test_heldout_pref_ranker_beats_baseline_and_lora():
+    stamped = sorted(
+        p
+        for p in (ROOT / "results" / "benchmark").glob("judge_eval_*.json")
+        if re.fullmatch(r"judge_eval_\d{8}T\d{6}Z\.json", p.name)
+    )
+    assert stamped, "expected timestamped judge_eval_<UTC>.json"
     data = json.loads(stamped[-1].read_text())
     assert data["n_test"] == 256
     assert "lmsys/mt_bench" in data["test_source"]
@@ -51,6 +56,21 @@ def test_heldout_pref_ranker_beats_baseline():
     base = models["base_pairwise_logprob"]["agreement"]
     assert pref > base
     assert data["selected_model"] == "pref_ranker_minilm_logreg"
-    assert abs(data["delta_vs_baseline"] - (pref - base)) < 1e-9
-    # Pref ranker artifact present
+    # LoRA completed but must not silently beat selection without updating selected_model
+    if "lora_qwen05b_pairwise" in models:
+        assert models["lora_qwen05b_pairwise"]["agreement"] < pref
+    # Dual-run consistency if present
+    if data.get("dual_run_consistency"):
+        for name, row in data["dual_run_consistency"].items():
+            assert row["match"], name
     assert (ROOT / "astra" / "assets" / "pref_ranker.joblib").exists()
+
+
+def test_latency_artifact_has_two_runs_and_hardware():
+    path = ROOT / "results" / "benchmark" / "latency.json"
+    assert path.exists()
+    data = json.loads(path.read_text())
+    assert data["hardware"]["cpu_count"] >= 1
+    assert data["per_pair"]["n_runs"] >= 2
+    assert data["per_pair"]["pooled_p50"] is not None
+    assert data["e2e_drift_check"]["wall_p50"] is not None

@@ -1,31 +1,103 @@
 {
-  "timestamp": "20261205T195847Z",
-  "iso_time": "2026-12-05T19:58:47Z",
+  "timestamp": "20261206T002702Z",
+  "iso_time": "2026-12-06T00:27:02Z",
   "n_test": 256,
   "test_file": "data/judge/test.jsonl",
   "test_source": "lmsys/mt_bench_human_judgments turn=1 decisive (held out, never trained on)",
   "train_sources": [
     "nvidia/HelpSteer2:train"
   ],
-  "protocol": "pairwise preference accuracy vs human winner; bootstrap 95% CI over pairs",
+  "protocol": "pairwise preference accuracy vs human winner; two independent inference passes + bootstrap 95% CI with seeds 0 and 1",
   "baseline": "base_pairwise_logprob",
   "selected_model": "pref_ranker_minilm_logreg",
-  "historical_rubric_24pair": {
-    "n_scored": 24,
-    "n_ties_skipped": 0,
-    "agreement": 0.375,
-    "correct": 9,
-    "judge_model": "hf:Qwen/Qwen2.5-0.5B-Instruct",
-    "source": "public preference pairs",
-    "n_pairs_available": 24,
-    "pair_sources": [
-      "lmsys/mt_bench_human_judgments"
-    ]
-  },
-  "lora_note": "CPU LoRA on Qwen2.5-0.5B was mid-run (~step 160) with best val_loss=0.6976 at step 100 then degraded (val_loss=0.876 at step 150). No checkpoint was saved; run killed to finish lean eval under budget. Pref ranker + base pairwise shipped instead.",
-  "script": "inline eval in resume run; artifacts via scripts/train_pref_ranker.py + astra.eval.pairwise_judge",
   "selected_beats_baseline": true,
   "delta_vs_baseline": 0.16796875,
+  "dual_run_consistency": {
+    "pref_ranker_minilm_logreg": {
+      "run1": 0.59765625,
+      "run2": 0.59765625,
+      "match": true
+    },
+    "base_pairwise_logprob": {
+      "run1": 0.4296875,
+      "run2": 0.4296875,
+      "match": true
+    },
+    "lora_qwen05b_pairwise": {
+      "run1": 0.4453125,
+      "run2": 0.4453125,
+      "match": true
+    }
+  },
+  "runs": [
+    {
+      "run": 1,
+      "bootstrap_seed": 0,
+      "selected_model": "pref_ranker_minilm_logreg",
+      "agreements": {
+        "pref_ranker_minilm_logreg": 0.59765625,
+        "base_pairwise_logprob": 0.4296875,
+        "lora_qwen05b_pairwise": 0.4453125
+      },
+      "cis": {
+        "pref_ranker_minilm_logreg": {
+          "mean": 0.59765625,
+          "lo": 0.5390625,
+          "hi": 0.65625,
+          "n_boot": 2000,
+          "seed": 0
+        },
+        "base_pairwise_logprob": {
+          "mean": 0.4296875,
+          "lo": 0.37109375,
+          "hi": 0.4921875,
+          "n_boot": 2000,
+          "seed": 0
+        },
+        "lora_qwen05b_pairwise": {
+          "mean": 0.4453125,
+          "lo": 0.3828125,
+          "hi": 0.5078125,
+          "n_boot": 2000,
+          "seed": 0
+        }
+      }
+    },
+    {
+      "run": 2,
+      "bootstrap_seed": 1,
+      "selected_model": "pref_ranker_minilm_logreg",
+      "agreements": {
+        "pref_ranker_minilm_logreg": 0.59765625,
+        "base_pairwise_logprob": 0.4296875,
+        "lora_qwen05b_pairwise": 0.4453125
+      },
+      "cis": {
+        "pref_ranker_minilm_logreg": {
+          "mean": 0.59765625,
+          "lo": 0.53515625,
+          "hi": 0.65625,
+          "n_boot": 2000,
+          "seed": 1
+        },
+        "base_pairwise_logprob": {
+          "mean": 0.4296875,
+          "lo": 0.3671875,
+          "hi": 0.4921875,
+          "n_boot": 2000,
+          "seed": 1
+        },
+        "lora_qwen05b_pairwise": {
+          "mean": 0.4453125,
+          "lo": 0.3828125,
+          "hi": 0.50390625,
+          "n_boot": 2000,
+          "seed": 1
+        }
+      }
+    }
+  ],
+  "script": "scripts/eval_all_judges.py",
   "models": {
     "pref_ranker_minilm_logreg": {
       "agreement": 0.59765625,
@@ -35,11 +107,23 @@
         "mean": 0.59765625,
         "lo": 0.5390625,
         "hi": 0.65625,
-        "n_boot": 2000
+        "n_boot": 2000,
+        "seed": 0
       },
-      "wall_seconds": 15.549044180999772,
+      "wall_seconds": 9.199230979000276,
       "judge_model": "pref_ranker:sentence-transformers/all-MiniLM-L6-v2",
-      "method": "minilm_logreg"
+      "method": "minilm_logreg",
+      "run2_bootstrap_95ci": {
+        "mean": 0.59765625,
+        "lo": 0.53515625,
+        "hi": 0.65625,
+        "n_boot": 2000,
+        "seed": 1
+      },
+      "run_agreements": [
+        0.59765625,
+        0.59765625
+      ]
     },
     "base_pairwise_logprob": {
       "agreement": 0.4296875,
@@ -49,11 +133,49 @@
         "mean": 0.4296875,
         "lo": 0.37109375,
         "hi": 0.4921875,
-        "n_boot": 2000
+        "n_boot": 2000,
+        "seed": 0
       },
-      "wall_seconds": 241.13105621400064,
+      "wall_seconds": 145.21891836400027,
       "judge_model": "base:Qwen/Qwen2.5-0.5B-Instruct",
-      "method": "logprob_A_vs_B"
+      "method": "logprob_A_vs_B",
+      "run2_bootstrap_95ci": {
+        "mean": 0.4296875,
+        "lo": 0.3671875,
+        "hi": 0.4921875,
+        "n_boot": 2000,
+        "seed": 1
+      },
+      "run_agreements": [
+        0.4296875,
+        0.4296875
+      ]
+    },
+    "lora_qwen05b_pairwise": {
+      "agreement": 0.4453125,
+      "correct": 114,
+      "n_scored": 256,
+      "bootstrap_95ci": {
+        "mean": 0.4453125,
+        "lo": 0.3828125,
+        "hi": 0.5078125,
+        "n_boot": 2000,
+        "seed": 0
+      },
+      "wall_seconds": 160.97658918600064,
+      "judge_model": "ft:/agent/repos/Astra/astra/assets/judge_lora",
+      "method": "logprob_A_vs_B",
+      "run2_bootstrap_95ci": {
+        "mean": 0.4453125,
+        "lo": 0.3828125,
+        "hi": 0.50390625,
+        "n_boot": 2000,
+        "seed": 1
+      },
+      "run_agreements": [
+        0.4453125,
+        0.4453125
+      ]
     }
   }
 }

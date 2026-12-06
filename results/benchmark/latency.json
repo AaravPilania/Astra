@@ -1,0 +1,63 @@
+{
+  "timestamp": "2026-12-06T00:27:11Z",
+  "hardware": {
+    "platform": "Linux-6.12.115+-x86_64-with-glibc2.39",
+    "machine": "x86_64",
+    "processor": "x86_64",
+    "python": "3.12.3",
+    "torch": "2.15.0+cu132",
+    "cuda_available": false,
+    "cuda_device": null,
+    "cpu_count": 4
+  },
+  "judge": "pref_ranker:sentence-transformers/all-MiniLM-L6-v2",
+  "which": "pref",
+  "per_pair": {
+    "n_pairs": 64,
+    "source": "data/judge/test.jsonl prefix",
+    "n_runs": 2,
+    "n_pairs_per_run": [
+      64,
+      64
+    ],
+    "per_run": [
+      {
+        "p50": 0.02107949700075551,
+        "p95": 0.027575637800509867,
+        "mean": 0.021007646031421245
+      },
+      {
+        "p50": 0.02160408050076512,
+        "p95": 0.026430682451245958,
+        "mean": 0.02069631578103781
+      }
+    ],
+    "pooled_p50": 0.021497504498256603,
+    "pooled_p95": 0.026775423300932744,
+    "pooled_mean": 0.020851980906229528,
+    "units": "seconds"
+  },
+  "e2e_drift_check": {
+    "setup": "qa_model_swap",
+    "definition": "Wall time to re-score all baseline/candidate pairs in the committed capture qa_model_swap.json with the shipped judge (judge loop only; excludes regeneration and embedding shift).",
+    "runs": [
+      {
+        "run": 1,
+        "wall_seconds": 0.09955054599777213,
+        "n_pairs": 16,
+        "per_pair_p50": 0.005677844001183985,
+        "per_pair_p95": 0.008551273750526889
+      },
+      {
+        "run": 2,
+        "wall_seconds": 0.09560333600165904,
+        "n_pairs": 16,
+        "per_pair_p50": 0.005407594500866253,
+        "per_pair_p95": 0.008454760998574784
+      }
+    ],
+    "wall_p50": 0.09757694099971559,
+    "wall_p95": 0.09935318549796648
+  },
+  "script": "scripts/measure_latency.py"
+}
