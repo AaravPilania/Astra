@@ -1,0 +1,59 @@
+{
+  "timestamp": "20261205T195847Z",
+  "iso_time": "2026-12-05T19:58:47Z",
+  "n_test": 256,
+  "test_file": "data/judge/test.jsonl",
+  "test_source": "lmsys/mt_bench_human_judgments turn=1 decisive (held out, never trained on)",
+  "train_sources": [
+    "nvidia/HelpSteer2:train"
+  ],
+  "protocol": "pairwise preference accuracy vs human winner; bootstrap 95% CI over pairs",
+  "baseline": "base_pairwise_logprob",
+  "selected_model": "pref_ranker_minilm_logreg",
+  "models": {
+    "pref_ranker_minilm_logreg": {
+      "agreement": 0.59765625,
+      "correct": 153,
+      "n_scored": 256,
+      "bootstrap_95ci": {
+        "mean": 0.59765625,
+        "lo": 0.5390625,
+        "hi": 0.65625,
+        "n_boot": 2000
+      },
+      "wall_seconds": 15.549044180999772,
+      "judge_model": "pref_ranker:sentence-transformers/all-MiniLM-L6-v2",
+      "method": "minilm_logreg"
+    },
+    "base_pairwise_logprob": {
+      "agreement": 0.4296875,
+      "correct": 110,
+      "n_scored": 256,
+      "bootstrap_95ci": {
+        "mean": 0.4296875,
+        "lo": 0.37109375,
+        "hi": 0.4921875,
+        "n_boot": 2000
+      },
+      "wall_seconds": 241.13105621400064,
+      "judge_model": "base:Qwen/Qwen2.5-0.5B-Instruct",
+      "method": "logprob_A_vs_B"
+    }
+  },
+  "historical_rubric_24pair": {
+    "n_scored": 24,
+    "n_ties_skipped": 0,
+    "agreement": 0.375,
+    "correct": 9,
+    "judge_model": "hf:Qwen/Qwen2.5-0.5B-Instruct",
+    "source": "public preference pairs",
+    "n_pairs_available": 24,
+    "pair_sources": [
+      "lmsys/mt_bench_human_judgments"
+    ]
+  },
+  "lora_note": "CPU LoRA on Qwen2.5-0.5B was mid-run (~step 160) with best val_loss=0.6976 at step 100 then degraded (val_loss=0.876 at step 150). No checkpoint was saved; run killed to finish lean eval under budget. Pref ranker + base pairwise shipped instead.",
+  "script": "inline eval in resume run; artifacts via scripts/train_pref_ranker.py + astra.eval.pairwise_judge",
+  "selected_beats_baseline": true,
+  "delta_vs_baseline": 0.16796875
+}

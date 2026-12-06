@@ -1,0 +1,14 @@
+{
+  "base_model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "lora_r": 8,
+  "train_n": 2500,
+  "val_n": 256,
+  "epochs": 1,
+  "max_length": 512,
+  "lr": 0.0001,
+  "device": "cpu",
+  "grad_accum": 8,
+  "seed": 0,
+  "best_val_loss": 0.6910806477535516,
+  "best_step": 250
+}

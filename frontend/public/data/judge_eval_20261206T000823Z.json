@@ -1,0 +1,181 @@
+{
+  "timestamp": "20261206T000823Z",
+  "iso_time": "2026-12-06T00:08:23Z",
+  "n_test": 256,
+  "test_file": "data/judge/test.jsonl",
+  "test_source": "lmsys/mt_bench_human_judgments turn=1 decisive (held out, never trained on)",
+  "train_sources": [
+    "nvidia/HelpSteer2:train"
+  ],
+  "protocol": "pairwise preference accuracy vs human winner; two independent inference passes + bootstrap 95% CI with seeds 0 and 1",
+  "baseline": "base_pairwise_logprob",
+  "selected_model": "pref_ranker_minilm_logreg",
+  "selected_beats_baseline": true,
+  "delta_vs_baseline": 0.16796875,
+  "models": {
+    "pref_ranker_minilm_logreg": {
+      "agreement": 0.59765625,
+      "correct": 153,
+      "n_scored": 256,
+      "bootstrap_95ci": {
+        "mean": 0.59765625,
+        "lo": 0.5390625,
+        "hi": 0.65625,
+        "n_boot": 2000,
+        "seed": 0
+      },
+      "wall_seconds": 14.122699308998563,
+      "judge_model": "pref_ranker:sentence-transformers/all-MiniLM-L6-v2",
+      "method": "minilm_logreg",
+      "run2_bootstrap_95ci": {
+        "mean": 0.59765625,
+        "lo": 0.53515625,
+        "hi": 0.65625,
+        "n_boot": 2000,
+        "seed": 1
+      },
+      "run_agreements": [
+        0.59765625,
+        0.59765625
+      ]
+    },
+    "base_pairwise_logprob": {
+      "agreement": 0.4296875,
+      "correct": 110,
+      "n_scored": 256,
+      "bootstrap_95ci": {
+        "mean": 0.4296875,
+        "lo": 0.37109375,
+        "hi": 0.4921875,
+        "n_boot": 2000,
+        "seed": 0
+      },
+      "wall_seconds": 145.6970165010025,
+      "judge_model": "base:Qwen/Qwen2.5-0.5B-Instruct",
+      "method": "logprob_A_vs_B",
+      "run2_bootstrap_95ci": {
+        "mean": 0.4296875,
+        "lo": 0.3671875,
+        "hi": 0.4921875,
+        "n_boot": 2000,
+        "seed": 1
+      },
+      "run_agreements": [
+        0.4296875,
+        0.4296875
+      ]
+    },
+    "lora_qwen05b_pairwise": {
+      "agreement": 0.4453125,
+      "correct": 114,
+      "n_scored": 256,
+      "bootstrap_95ci": {
+        "mean": 0.4453125,
+        "lo": 0.3828125,
+        "hi": 0.5078125,
+        "n_boot": 2000,
+        "seed": 0
+      },
+      "wall_seconds": 162.19375189600032,
+      "judge_model": "ft:/agent/repos/Astra/astra/assets/judge_lora",
+      "method": "logprob_A_vs_B",
+      "run2_bootstrap_95ci": {
+        "mean": 0.4453125,
+        "lo": 0.3828125,
+        "hi": 0.50390625,
+        "n_boot": 2000,
+        "seed": 1
+      },
+      "run_agreements": [
+        0.4453125,
+        0.4453125
+      ]
+    }
+  },
+  "dual_run_consistency": {
+    "pref_ranker_minilm_logreg": {
+      "run1": 0.59765625,
+      "run2": 0.59765625,
+      "match": true
+    },
+    "base_pairwise_logprob": {
+      "run1": 0.4296875,
+      "run2": 0.4296875,
+      "match": true
+    },
+    "lora_qwen05b_pairwise": {
+      "run1": 0.4453125,
+      "run2": 0.4453125,
+      "match": true
+    }
+  },
+  "runs": [
+    {
+      "run": 1,
+      "bootstrap_seed": 0,
+      "selected_model": "pref_ranker_minilm_logreg",
+      "agreements": {
+        "pref_ranker_minilm_logreg": 0.59765625,
+        "base_pairwise_logprob": 0.4296875,
+        "lora_qwen05b_pairwise": 0.4453125
+      },
+      "cis": {
+        "pref_ranker_minilm_logreg": {
+          "mean": 0.59765625,
+          "lo": 0.5390625,
+          "hi": 0.65625,
+          "n_boot": 2000,
+          "seed": 0
+        },
+        "base_pairwise_logprob": {
+          "mean": 0.4296875,
+          "lo": 0.37109375,
+          "hi": 0.4921875,
+          "n_boot": 2000,
+          "seed": 0
+        },
+        "lora_qwen05b_pairwise": {
+          "mean": 0.4453125,
+          "lo": 0.3828125,
+          "hi": 0.5078125,
+          "n_boot": 2000,
+          "seed": 0
+        }
+      }
+    },
+    {
+      "run": 2,
+      "bootstrap_seed": 1,
+      "selected_model": "pref_ranker_minilm_logreg",
+      "agreements": {
+        "pref_ranker_minilm_logreg": 0.59765625,
+        "base_pairwise_logprob": 0.4296875,
+        "lora_qwen05b_pairwise": 0.4453125
+      },
+      "cis": {
+        "pref_ranker_minilm_logreg": {
+          "mean": 0.59765625,
+          "lo": 0.53515625,
+          "hi": 0.65625,
+          "n_boot": 2000,
+          "seed": 1
+        },
+        "base_pairwise_logprob": {
+          "mean": 0.4296875,
+          "lo": 0.3671875,
+          "hi": 0.4921875,
+          "n_boot": 2000,
+          "seed": 1
+        },
+        "lora_qwen05b_pairwise": {
+          "mean": 0.4453125,
+          "lo": 0.3828125,
+          "hi": 0.50390625,
+          "n_boot": 2000,
+          "seed": 1
+        }
+      }
+    }
+  ],
+  "script": "scripts/eval_all_judges.py"
+}

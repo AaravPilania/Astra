@@ -22,281 +22,218 @@
   },
   "judge": {
     "n": 16,
-    "mean_baseline": 2.7708333333333335,
-    "mean_candidate": 2.9166666666666665,
-    "mean_delta": 0.14583333333333331,
-    "fraction_regressed": 0.1875,
-    "significant": false,
-    "delta_threshold": -0.4,
+    "mean_baseline": 0.5725732988212258,
+    "mean_candidate": 0.42742670117877424,
+    "mean_delta": -0.3125,
+    "fraction_regressed": 0.5625,
+    "significant": true,
+    "delta_threshold": -0.25,
     "cases": [
       {
         "prompt_id": "inst-fact-3",
         "baseline_scores": {
-          "helpfulness": 4.0,
-          "faithfulness": 3.0,
-          "clarity": 2.0
+          "p_win": 0.5850601196289062
         },
         "candidate_scores": {
-          "helpfulness": 4.0,
-          "faithfulness": 3.0,
-          "clarity": 4.0
+          "p_win": 0.41493988037109375
         },
-        "baseline_total": 3.0,
-        "candidate_total": 3.6666666666666665,
-        "delta": 0.6666666666666665
+        "baseline_total": 0.5850601196289062,
+        "candidate_total": 0.41493988037109375,
+        "delta": -1.0
       },
       {
         "prompt_id": "inst-list-1",
         "baseline_scores": {
-          "helpfulness": 4.0,
-          "faithfulness": 1.0,
-          "clarity": 2.0
+          "p_win": 0.8135156631469727
         },
         "candidate_scores": {
-          "helpfulness": 4.0,
-          "faithfulness": 4.0,
-          "clarity": 4.0
+          "p_win": 0.18648433685302734
         },
-        "baseline_total": 2.3333333333333335,
-        "candidate_total": 4.0,
-        "delta": 1.6666666666666665
+        "baseline_total": 0.8135156631469727,
+        "candidate_total": 0.18648433685302734,
+        "delta": -1.0
       },
       {
         "prompt_id": "inst-translate-1",
         "baseline_scores": {
-          "helpfulness": 3.0,
-          "faithfulness": 2.0,
-          "clarity": 4.0
+          "p_win": 0.48610177636146545
         },
         "candidate_scores": {
-          "helpfulness": 1.0,
-          "faithfulness": 1.0,
-          "clarity": 2.0
+          "p_win": 0.5138982236385345
         },
-        "baseline_total": 3.0,
-        "candidate_total": 1.3333333333333333,
-        "delta": -1.6666666666666667
+        "baseline_total": 0.48610177636146545,
+        "candidate_total": 0.5138982236385345,
+        "delta": 0.0
       },
       {
         "prompt_id": "alpaca-699",
         "baseline_scores": {
-          "helpfulness": 3.0,
-          "faithfulness": 2.0,
-          "clarity": 3.0
+          "p_win": 0.7731500267982483
         },
         "candidate_scores": {
-          "helpfulness": 3.0,
-          "faithfulness": 2.0,
-          "clarity": 3.0
+          "p_win": 0.2268499732017517
         },
-        "baseline_total": 2.6666666666666665,
-        "candidate_total": 2.6666666666666665,
-        "delta": 0.0
+        "baseline_total": 0.7731500267982483,
+        "candidate_total": 0.2268499732017517,
+        "delta": -1.0
       },
       {
         "prompt_id": "alpaca-1075",
         "baseline_scores": {
-          "helpfulness": 1.0,
-          "faithfulness": 1.0,
-          "clarity": 1.0
+          "p_win": 0.029676612466573715
         },
         "candidate_scores": {
-          "helpfulness": 4.0,
-          "faithfulness": 4.0,
-          "clarity": 4.0
+          "p_win": 0.9703233875334263
         },
-        "baseline_total": 1.0,
-        "candidate_total": 4.0,
-        "delta": 3.0
+        "baseline_total": 0.029676612466573715,
+        "candidate_total": 0.9703233875334263,
+        "delta": 1.0
       },
       {
         "prompt_id": "inst-math-1",
         "baseline_scores": {
-          "helpfulness": 1.0,
-          "faithfulness": 1.0,
-          "clarity": 1.0
+          "p_win": 0.5
         },
         "candidate_scores": {
-          "helpfulness": 1.0,
-          "faithfulness": 1.0,
-          "clarity": 1.0
+          "p_win": 0.5
         },
-        "baseline_total": 1.0,
-        "candidate_total": 1.0,
+        "baseline_total": 0.5,
+        "candidate_total": 0.5,
         "delta": 0.0
       },
       {
         "prompt_id": "alpaca-838",
         "baseline_scores": {
-          "helpfulness": 4.0,
-          "faithfulness": 2.0,
-          "clarity": 3.0
+          "p_win": 0.089968241751194
         },
         "candidate_scores": {
-          "helpfulness": 3.0,
-          "faithfulness": 3.0,
-          "clarity": 3.0
+          "p_win": 0.910031758248806
         },
-        "baseline_total": 3.0,
-        "candidate_total": 3.0,
-        "delta": 0.0
+        "baseline_total": 0.089968241751194,
+        "candidate_total": 0.910031758248806,
+        "delta": 1.0
       },
       {
         "prompt_id": "inst-sum-1",
         "baseline_scores": {
-          "helpfulness": 3.0,
-          "faithfulness": 4.0,
-          "clarity": 4.0
+          "p_win": 0.24519988894462585
         },
         "candidate_scores": {
-          "helpfulness": 3.0,
-          "faithfulness": 4.0,
-          "clarity": 4.0
+          "p_win": 0.7548001110553741
         },
-        "baseline_total": 3.6666666666666665,
-        "candidate_total": 3.6666666666666665,
-        "delta": 0.0
+        "baseline_total": 0.24519988894462585,
+        "candidate_total": 0.7548001110553741,
+        "delta": 1.0
       },
       {
         "prompt_id": "inst-code-1",
         "baseline_scores": {
-          "helpfulness": 3.0,
-          "faithfulness": 4.0,
-          "clarity": 2.0
+          "p_win": 0.5995017290115356
         },
         "candidate_scores": {
-          "helpfulness": 3.0,
-          "faithfulness": 4.0,
-          "clarity": 2.0
+          "p_win": 0.40049827098846436
         },
-        "baseline_total": 3.0,
-        "candidate_total": 3.0,
-        "delta": 0.0
+        "baseline_total": 0.5995017290115356,
+        "candidate_total": 0.40049827098846436,
+        "delta": -1.0
       },
       {
         "prompt_id": "alpaca-390",
         "baseline_scores": {
-          "helpfulness": 4.0,
-          "faithfulness": 3.0,
-          "clarity": 2.0
+          "p_win": 0.9868142604827881
         },
         "candidate_scores": {
-          "helpfulness": 1.0,
-          "faithfulness": 2.0,
-          "clarity": 3.0
+          "p_win": 0.013185739517211914
         },
-        "baseline_total": 3.0,
-        "candidate_total": 2.0,
+        "baseline_total": 0.9868142604827881,
+        "candidate_total": 0.013185739517211914,
         "delta": -1.0
       },
       {
         "prompt_id": "alpaca-1862",
         "baseline_scores": {
-          "helpfulness": 4.0,
-          "faithfulness": 3.0,
-          "clarity": 4.0
+          "p_win": 0.8255478739738464
         },
         "candidate_scores": {
-          "helpfulness": 1.0,
-          "faithfulness": 3.0,
-          "clarity": 4.0
+          "p_win": 0.17445212602615356
         },
-        "baseline_total": 3.6666666666666665,
-        "candidate_total": 2.6666666666666665,
+        "baseline_total": 0.8255478739738464,
+        "candidate_total": 0.17445212602615356,
         "delta": -1.0
       },
       {
         "prompt_id": "inst-json-1",
         "baseline_scores": {
-          "helpfulness": 4.0,
-          "faithfulness": 3.0,
-          "clarity": 2.0
+          "p_win": 0.5
         },
         "candidate_scores": {
-          "helpfulness": 4.0,
-          "faithfulness": 3.0,
-          "clarity": 2.0
+          "p_win": 0.5
         },
-        "baseline_total": 3.0,
-        "candidate_total": 3.0,
+        "baseline_total": 0.5,
+        "candidate_total": 0.5,
         "delta": 0.0
       },
       {
         "prompt_id": "inst-sum-2",
         "baseline_scores": {
-          "helpfulness": 3.0,
-          "faithfulness": 4.0,
-          "clarity": 5.0
+          "p_win": 0.8710669279098511
         },
         "candidate_scores": {
-          "helpfulness": 3.0,
-          "faithfulness": 4.0,
-          "clarity": 5.0
+          "p_win": 0.12893307209014893
         },
-        "baseline_total": 4.0,
-        "candidate_total": 4.0,
-        "delta": 0.0
+        "baseline_total": 0.8710669279098511,
+        "candidate_total": 0.12893307209014893,
+        "delta": -1.0
       },
       {
         "prompt_id": "inst-math-2",
         "baseline_scores": {
-          "helpfulness": 3.0,
-          "faithfulness": 1.0,
-          "clarity": 2.0
+          "p_win": 0.540948212146759
         },
         "candidate_scores": {
-          "helpfulness": 1.0,
-          "faithfulness": 1.0,
-          "clarity": 3.0
+          "p_win": 0.45905178785324097
         },
-        "baseline_total": 2.0,
-        "candidate_total": 1.6666666666666667,
-        "delta": -0.33333333333333326
+        "baseline_total": 0.540948212146759,
+        "candidate_total": 0.45905178785324097,
+        "delta": -1.0
       },
       {
         "prompt_id": "inst-reason-1",
         "baseline_scores": {
-          "helpfulness": 4.0,
-          "faithfulness": 3.0,
-          "clarity": 2.0
+          "p_win": 0.40442413091659546
         },
         "candidate_scores": {
-          "helpfulness": 3.0,
-          "faithfulness": 3.0,
-          "clarity": 3.0
+          "p_win": 0.5955758690834045
         },
-        "baseline_total": 3.0,
-        "candidate_total": 3.0,
-        "delta": 0.0
+        "baseline_total": 0.40442413091659546,
+        "candidate_total": 0.5955758690834045,
+        "delta": 1.0
       },
       {
         "prompt_id": "inst-fact-1",
         "baseline_scores": {
-          "helpfulness": 3.0,
-          "faithfulness": 2.0,
-          "clarity": 4.0
+          "p_win": 0.9101973176002502
         },
         "candidate_scores": {
-          "helpfulness": 3.0,
-          "faithfulness": 4.0,
-          "clarity": 5.0
+          "p_win": 0.08980268239974976
         },
-        "baseline_total": 3.0,
-        "candidate_total": 4.0,
-        "delta": 1.0
+        "baseline_total": 0.9101973176002502,
+        "candidate_total": 0.08980268239974976,
+        "delta": -1.0
       }
     ],
     "calibration": {
-      "n_scored": 10,
-      "n_ties_skipped": 0,
-      "agreement": 0.4,
-      "correct": 4,
-      "judge_model": "hf:Qwen/Qwen2.5-0.5B-Instruct",
-      "source": "public preference pairs",
-      "n_pairs_available": 10,
-      "pair_sources": [
-        "fallback-obvious"
-      ]
+      "selected_model": "pref_ranker_minilm_logreg",
+      "agreement": 0.59765625,
+      "bootstrap_95ci": {
+        "mean": 0.59765625,
+        "lo": 0.5390625,
+        "hi": 0.65625,
+        "n_boot": 2000,
+        "seed": 0
+      },
+      "n_test": 256,
+      "timestamp": "20261206T002702Z"
     }
   },
   "deterministic": {
@@ -486,15 +423,16 @@
   },
   "decision": {
     "drifted": true,
-    "severity": "drift",
+    "severity": "severe",
     "votes": {
       "shift": true,
       "deterministic": true,
-      "judge": false
+      "judge": true
     },
     "reasons": [
       "embedding shift (MMD=0.0277, p=0.993, AUC=0.672)",
-      "deterministic fail_rate=31.25% (json=0.00%, refusal_delta=+6.25%)"
+      "deterministic fail_rate=31.25% (json=0.00%, refusal_delta=+6.25%)",
+      "judge mean_delta=-0.312, frac_regressed=56.25%"
     ],
     "scores": {
       "mmd": 0.02770233154296875,
@@ -502,8 +440,8 @@
       "classifier_auc": 0.6722222222222223,
       "mean_cosine": 0.7063211798667908,
       "deterministic_fail_rate": 0.3125,
-      "judge_mean_delta": 0.14583333333333331,
-      "judge_frac_regressed": 0.1875
+      "judge_mean_delta": -0.3125,
+      "judge_frac_regressed": 0.5625
     }
   },
   "baselines": {
@@ -1036,6 +974,9 @@
     "baseline_temperature": 0.0,
     "candidate_temperature": 0.0,
     "break_retrieval": false,
-    "generate_wall_seconds": 145.90564888999984
+    "generate_wall_seconds": 145.90564888999984,
+    "judge_backend": "pref_ranker:sentence-transformers/all-MiniLM-L6-v2",
+    "judge_protocol": "pref_ranker_minilm_logreg",
+    "judge_margin": 0.05
   }
 }

@@ -22,22 +22,23 @@
   },
   "judge": {
     "n": 16,
-    "mean_baseline": 2.7708333333333335,
-    "mean_candidate": 2.9166666666666665,
-    "mean_delta": 0.14583333333333331,
-    "fraction_regressed": 0.1875,
-    "significant": false,
+    "mean_baseline": 0.5725732988212258,
+    "mean_candidate": 0.42742670117877424,
+    "mean_delta": -0.3125,
+    "fraction_regressed": 0.5625,
+    "significant": true,
     "calibration": {
-      "n_scored": 10,
-      "n_ties_skipped": 0,
-      "agreement": 0.4,
-      "correct": 4,
-      "judge_model": "hf:Qwen/Qwen2.5-0.5B-Instruct",
-      "source": "public preference pairs",
-      "n_pairs_available": 10,
-      "pair_sources": [
-        "fallback-obvious"
-      ]
+      "selected_model": "pref_ranker_minilm_logreg",
+      "agreement": 0.59765625,
+      "bootstrap_95ci": {
+        "mean": 0.59765625,
+        "lo": 0.5390625,
+        "hi": 0.65625,
+        "n_boot": 2000,
+        "seed": 0
+      },
+      "n_test": 256,
+      "timestamp": "20261206T002702Z"
     }
   },
   "deterministic": {
@@ -54,15 +55,16 @@
   },
   "decision": {
     "drifted": true,
-    "severity": "drift",
+    "severity": "severe",
     "votes": {
       "shift": true,
       "deterministic": true,
-      "judge": false
+      "judge": true
     },
     "reasons": [
       "embedding shift (MMD=0.0277, p=0.993, AUC=0.672)",
-      "deterministic fail_rate=31.25% (json=0.00%, refusal_delta=+6.25%)"
+      "deterministic fail_rate=31.25% (json=0.00%, refusal_delta=+6.25%)",
+      "judge mean_delta=-0.312, frac_regressed=56.25%"
     ],
     "scores": {
       "mmd": 0.02770233154296875,
@@ -70,8 +72,8 @@
       "classifier_auc": 0.6722222222222223,
       "mean_cosine": 0.7063211798667908,
       "deterministic_fail_rate": 0.3125,
-      "judge_mean_delta": 0.14583333333333331,
-      "judge_frac_regressed": 0.1875
+      "judge_mean_delta": -0.3125,
+      "judge_frac_regressed": 0.5625
     }
   },
   "baselines": {

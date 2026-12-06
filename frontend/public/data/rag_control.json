@@ -22,22 +22,23 @@
   },
   "judge": {
     "n": 16,
-    "mean_baseline": 3.0625,
-    "mean_candidate": 3.0625,
+    "mean_baseline": 0.5,
+    "mean_candidate": 0.5,
     "mean_delta": 0.0,
     "fraction_regressed": 0.0,
     "significant": false,
     "calibration": {
-      "n_scored": 10,
-      "n_ties_skipped": 0,
-      "agreement": 0.4,
-      "correct": 4,
-      "judge_model": "hf:Qwen/Qwen2.5-0.5B-Instruct",
-      "source": "public preference pairs",
-      "n_pairs_available": 10,
-      "pair_sources": [
-        "fallback-obvious"
-      ]
+      "selected_model": "pref_ranker_minilm_logreg",
+      "agreement": 0.59765625,
+      "bootstrap_95ci": {
+        "mean": 0.59765625,
+        "lo": 0.5390625,
+        "hi": 0.65625,
+        "n_boot": 2000,
+        "seed": 0
+      },
+      "n_test": 256,
+      "timestamp": "20261206T002702Z"
     }
   },
   "deterministic": {

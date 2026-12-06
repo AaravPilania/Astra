@@ -3,17 +3,17 @@
   "n_controls": 4,
   "detection_rate": {
     "astra_combined": 1.0,
+    "judge": 0.8,
     "shift_mmd_or_clf": 1.0,
     "deterministic": 0.6,
-    "judge": 0.2,
     "exact_match_baseline": 1.0,
     "cosine_threshold_baseline": 1.0
   },
   "false_alarm_rate": {
-    "astra_combined": 0.0,
+    "astra_combined": 0.25,
+    "judge": 0.25,
     "shift_mmd_or_clf": 0.0,
     "deterministic": 0.0,
-    "judge": 0.0,
     "exact_match_baseline": 0.25,
     "cosine_threshold_baseline": 0.25
   },
@@ -42,16 +42,17 @@
     "median": 90.78221291699992
   },
   "judge_calibration": {
-    "n_scored": 24,
-    "n_ties_skipped": 0,
-    "agreement": 0.375,
-    "correct": 9,
-    "judge_model": "hf:Qwen/Qwen2.5-0.5B-Instruct",
-    "source": "public preference pairs",
-    "n_pairs_available": 24,
-    "pair_sources": [
-      "lmsys/mt_bench_human_judgments"
-    ]
+    "selected_model": "pref_ranker_minilm_logreg",
+    "agreement": 0.59765625,
+    "bootstrap_95ci": {
+      "mean": 0.59765625,
+      "lo": 0.5390625,
+      "hi": 0.65625,
+      "n_boot": 2000,
+      "seed": 0
+    },
+    "n_test": 256,
+    "timestamp": "20261206T002702Z"
   },
   "per_setup": [
     {
@@ -480,5 +481,7 @@
     "LLM-as-judge uses the same small local model; agreement with humans may be weak.",
     "Detection rate is over seeded regression kinds in this repo, not a live production fleet.",
     "Cosine and exact-match baselines use fixed thresholds (0.90 / 0.85) chosen a priori."
-  ]
+  ],
+  "judge_backend": "pref_ranker:sentence-transformers/all-MiniLM-L6-v2",
+  "updated_by": "scripts/rescore_with_pref_ranker.py"
 }

@@ -1,0 +1,219 @@
+{
+  "base_model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "lora_r": 8,
+  "train_n": 2500,
+  "val_n": 256,
+  "epochs": 1,
+  "max_length": 512,
+  "lr": 0.0001,
+  "device": "cpu",
+  "grad_accum": 8,
+  "seed": 0,
+  "adapter_path": "astra/assets/judge_lora",
+  "ckpt_path": "astra/assets/judge_lora_ckpt",
+  "status": "completed",
+  "global_steps": 312,
+  "batch_size": 1,
+  "effective_batch": 8,
+  "final_val_loss": 0.6994786205468699,
+  "best_val_loss": 0.6910806477535516,
+  "best_step": 250,
+  "wall_seconds": 7339.765709955,
+  "history": [
+    {
+      "step": 10,
+      "epoch": 0,
+      "train_loss": 1.0442289209980118,
+      "wall_seconds": 209.509693815
+    },
+    {
+      "step": 20,
+      "epoch": 0,
+      "train_loss": 0.7093705110251903,
+      "wall_seconds": 415.65266881299976
+    },
+    {
+      "step": 30,
+      "epoch": 0,
+      "train_loss": 0.7096540156751872,
+      "wall_seconds": 612.2451699499998
+    },
+    {
+      "step": 40,
+      "epoch": 0,
+      "train_loss": 0.7009050235152244,
+      "wall_seconds": 814.437447923001
+    },
+    {
+      "step": 50,
+      "epoch": 0,
+      "train_loss": 0.7310455335304141,
+      "wall_seconds": 1006.9141638010005,
+      "val_loss": 0.7667748674866743
+    },
+    {
+      "step": 60,
+      "epoch": 0,
+      "train_loss": 0.7279696222394705,
+      "wall_seconds": 1392.1515846900002
+    },
+    {
+      "step": 70,
+      "epoch": 0,
+      "train_loss": 0.6847820833325386,
+      "wall_seconds": 1563.0024859210007
+    },
+    {
+      "step": 80,
+      "epoch": 0,
+      "train_loss": 0.6968995224684477,
+      "wall_seconds": 1769.4164283540013
+    },
+    {
+      "step": 90,
+      "epoch": 0,
+      "train_loss": 0.7301069688051939,
+      "wall_seconds": 1952.0619836550013
+    },
+    {
+      "step": 100,
+      "epoch": 0,
+      "train_loss": 0.7417615663260222,
+      "wall_seconds": 2142.5370472370014,
+      "val_loss": 0.6970612001605332
+    },
+    {
+      "step": 110,
+      "epoch": 0,
+      "train_loss": 0.6986389923840761,
+      "wall_seconds": 2516.7595175330007
+    },
+    {
+      "step": 120,
+      "epoch": 0,
+      "train_loss": 0.7135489862412214,
+      "wall_seconds": 2735.9217227770005
+    },
+    {
+      "step": 130,
+      "epoch": 0,
+      "train_loss": 0.7261259362101555,
+      "wall_seconds": 2941.9693788290006
+    },
+    {
+      "step": 140,
+      "epoch": 0,
+      "train_loss": 0.7172746390104294,
+      "wall_seconds": 3144.3726616720014
+    },
+    {
+      "step": 150,
+      "epoch": 0,
+      "train_loss": 0.7286356303840875,
+      "wall_seconds": 3324.161275620001,
+      "val_loss": 0.7036544936709106
+    },
+    {
+      "step": 160,
+      "epoch": 0,
+      "train_loss": 0.7098982624709607,
+      "wall_seconds": 3759.070603317001
+    },
+    {
+      "step": 170,
+      "epoch": 0,
+      "train_loss": 0.7086488507688046,
+      "wall_seconds": 3954.403596088001
+    },
+    {
+      "step": 180,
+      "epoch": 0,
+      "train_loss": 0.7043306268751621,
+      "wall_seconds": 4145.290285111001
+    },
+    {
+      "step": 190,
+      "epoch": 0,
+      "train_loss": 0.7273306302726269,
+      "wall_seconds": 4346.209149768001
+    },
+    {
+      "step": 200,
+      "epoch": 0,
+      "train_loss": 0.7036120250821114,
+      "wall_seconds": 4541.167960944,
+      "val_loss": 0.6987851045560092
+    },
+    {
+      "step": 210,
+      "epoch": 0,
+      "train_loss": 0.7139997452497482,
+      "wall_seconds": 4921.150596065001
+    },
+    {
+      "step": 220,
+      "epoch": 0,
+      "train_loss": 0.7154591456055641,
+      "wall_seconds": 5116.100494962
+    },
+    {
+      "step": 230,
+      "epoch": 0,
+      "train_loss": 0.7086816620081663,
+      "wall_seconds": 5307.723955079
+    },
+    {
+      "step": 240,
+      "epoch": 0,
+      "train_loss": 0.6929404355585576,
+      "wall_seconds": 5486.118501922001
+    },
+    {
+      "step": 250,
+      "epoch": 0,
+      "train_loss": 0.7130452014505864,
+      "wall_seconds": 5660.106151258,
+      "val_loss": 0.6910806477535516
+    },
+    {
+      "step": 260,
+      "epoch": 0,
+      "train_loss": 0.7895517367869616,
+      "wall_seconds": 6027.1275868130015
+    },
+    {
+      "step": 270,
+      "epoch": 0,
+      "train_loss": 0.705706312507391,
+      "wall_seconds": 6200.267619148
+    },
+    {
+      "step": 280,
+      "epoch": 0,
+      "train_loss": 0.6906219899654389,
+      "wall_seconds": 6389.581556363
+    },
+    {
+      "step": 290,
+      "epoch": 0,
+      "train_loss": 0.7124046809971333,
+      "wall_seconds": 6560.695664871999
+    },
+    {
+      "step": 300,
+      "epoch": 0,
+      "train_loss": 0.708900261297822,
+      "wall_seconds": 6732.808730096001,
+      "val_loss": 0.7064102304866537
+    },
+    {
+      "step": 310,
+      "epoch": 0,
+      "train_loss": 0.702179117128253,
+      "wall_seconds": 7096.692187630002
+    }
+  ],
+  "trainable_note": "LoRA on q/k/v/o/gate/up/down projections",
+  "script": "scripts/train_judge.py",
+  "prior_incomplete_note": "Earlier CPU run had no checkpoint (killed ~step 160, best val 0.6976@100). This run started fresh with periodic checkpoints + early stopping."
+}

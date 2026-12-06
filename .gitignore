@@ -31,10 +31,20 @@ models/
 *.gguf
 *.pt
 *.pth
+# Allow committed judge artifacts (small)
+!astra/assets/judge_lora/**
+!astra/assets/judge_lora/**/*.safetensors
+!astra/assets/pref_ranker.joblib
+# Resume checkpoints / sweep backups can be large — keep local unless explicitly added
+astra/assets/judge_lora_ckpt/
+astra/assets/judge_lora_baseline_bak/
 
 # Large raw downloads
 data/raw/
 data/astra.db
+# Prefer JSONL under data/judge; ignore any unpacked caches
+data/judge/*.arrow
+data/judge/cache/
 
 # OS / IDE
 .DS_Store

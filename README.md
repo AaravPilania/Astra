@@ -35,15 +35,32 @@ flowchart LR
 
 ## Honest headline numbers
 
-Produced by `scripts/run_seeded_regressions.py` + `scripts/run_benchmark.py`. Full tables and caveats: [`EXPERIMENTS.md`](EXPERIMENTS.md).
+Full tables and caveats: [`EXPERIMENTS.md`](EXPERIMENTS.md). Latest dual-run judge eval: `results/benchmark/judge_eval_20261206T002702Z.json`. Latency: `results/benchmark/latency.json`.
+
+### Preference judge (held-out MT-Bench, n=256; two independent runs)
+
+| Model | Run 1 / Run 2 agreement | 95% CI (boot seed 0) | 95% CI (boot seed 1) |
+|---|---|---|---|
+| **MiniLM + LogReg pref ranker** (shipped) | **0.598 / 0.598** | **[0.539, 0.656]** | **[0.535, 0.656]** |
+| LoRA Qwen2.5-0.5B pairwise (completed, not shipped) | 0.445 / 0.445 | [0.383, 0.508] | [0.383, 0.504] |
+| Baseline: zero-shot Qwen2.5-0.5B pairwise logprob | 0.430 / 0.430 | [0.371, 0.492] | [0.367, 0.492] |
+
+**LoRA does not win** held-out (+0.016 vs base, **−0.152 vs pref**). Pref artifact unchanged after hyperparam sweep to plateau (`pref_ranker_sweep.json`). Train: HelpSteer2 4k; test never used for training.
+
+### Seeded regression detector (shipped pref-ranker judge; rescore confirmed twice)
 
 | Detector | Detection rate | False-alarm rate |
 |---|---|---|
-| **Astra combined** | **1.00** (5/5 seeded regressions) | **0.00** (0/4 controls) |
-| Exact-match baseline | 1.00 | 0.25 |
-| Cosine-threshold baseline | 1.00 | 0.25 |
+| **Astra combined** | **1.00** (5/5) | **0.25** (1/4; stochastic control) |
+| Judge-only (pref ranker) | **0.80** (was 0.20 with rubric 0.5B) | 0.25 |
+| Exact-match / cosine baselines | 1.00 | 0.25 |
 
-Median samples for the shift signal to fire: **5**. Median post-generate eval wall: **90.8 s** (includes local judge). Local judge agreement vs MT-Bench human winners: **0.375** (weak — reported, not hidden).
+### Latency (shipped pref ranker; 4× CPU, no CUDA)
+
+| Metric | p50 | p95 |
+|---|---|---|
+| Per-pair judge inference (64 pairs × 2 runs) | **21.5 ms** | **26.8 ms** |
+| E2E drift-check judge loop (`qa_model_swap`, 16 pairs × 2) | **97.6 ms** wall | **99.4 ms** wall |
 
 ## Real setups tested
 
@@ -89,9 +106,10 @@ Docker: `docker compose up --build` (SQLite by default; set `DATABASE_URL` for P
 
 ```bash
 python scripts/build_golden_suites.py
-python scripts/calibrate_judge.py
-python scripts/run_seeded_regressions.py --max-cases 16 --n-perm 100 --max-tokens 64
-python scripts/run_benchmark.py
+python scripts/build_judge_dataset.py
+python scripts/train_pref_ranker.py --train-n 4000
+python scripts/eval_pref_models.py
+python scripts/rescore_with_pref_ranker.py
 python scripts/export_frontend_data.py
 cd frontend && npm ci && npm run build
 pytest -q
@@ -99,8 +117,9 @@ pytest -q
 
 ## Resume bullets (from these numbers only)
 
-- Built **Astra**, an LLM regression detector combining paired-cosine / MMD shift tests, deterministic checks and a local LLM judge; on 5 seeded regressions across SQuAD, instruction and RAG suites it reached **100% detection with 0% false alarms**, vs exact-match and cosine-threshold baselines that false-alarmed on a T=0.8 no-change control (**25% FAR**).
-- Ran end-to-end capture + eval on **Qwen2.5-1.5B and 0.5B** (no API keys) across 9 real setups, calibrated the judge on **24 MT-Bench human judgments** (agreement 0.375), and shipped a dashboard that renders only committed eval JSON.
+- Shipped MiniLM+LogReg pref ranker with dual-run held-out MT-Bench agreement **0.598** (CIs **[0.539,0.656]** / **[0.535,0.656]** in `judge_eval_20261206T002702Z.json`), beating base **0.430** and completed LoRA **0.445** (LoRA does not win).
+- On seeded captures with that judge (rescore confirmed twice): combined detection **1.00** / FAR **0.25**, judge-only detection **0.80** (`benchmark_summary.json` / `judge_benchmark_compare.json`).
+- Pref-ranker latency on 4-CPU no-CUDA host: per-pair p50/p95 **21.5 / 26.8 ms**; e2e `qa_model_swap` judge-loop wall p50/p95 **97.6 / 99.4 ms** (`latency.json`).
 
 ## Layout
 
